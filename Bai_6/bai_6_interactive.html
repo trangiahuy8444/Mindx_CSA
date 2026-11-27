@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 6: Trực quan hóa dữ liệu & Kể chuyện bằng dữ liệu</title>
+<style>
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #102440;
+    --teal: #2E86AB;
+    --teal-light: #EBF5FA;
+    --green: #16A34A;
+    --green-bg: #ECFDF5;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --red: #DC2626;
+    --red-bg: #FEF2F2;
+    --purple: #6D28D9;
+    --purple-bg: #F5F3FF;
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #1E293B;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Header & Navigation */
+  header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, #244C7E);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+  }
+  .header-top {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 12px 18px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-badge {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .brand h1 { font-size: 17px; font-weight: 700; }
+  .header-sub { font-size: 12px; opacity: 0.85; }
+
+  nav.tabs {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 14px 10px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  nav.tabs::-webkit-scrollbar { height: 4px; }
+  nav.tabs::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 4px; }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: rgba(255,255,255,0.1);
+    color: #E2E8F0;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 14px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.2); color: #fff; }
+  .tab-btn.active {
+    background: #FFFFFF;
+    color: var(--navy);
+    border-color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1220px;
+    margin: 20px auto 48px;
+    padding: 0 16px;
+  }
+  .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+  .tab-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .card-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-5-7 { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: start; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  /* Buttons & Pills */
+  .sub-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .pill-btn {
+    background: #FFFFFF;
+    color: var(--text);
+    border: 1px solid #CBD5E1;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .pill-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .pill-btn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: #236B8A; }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--navy-dark); }
+  .btn-outline { background: #fff; color: var(--navy); border-color: #CBD5E1; }
+  .btn-outline:hover { border-color: var(--navy); background: #F8FAFC; }
+  .btn-danger { background: var(--red-bg); color: var(--red); border-color: #FECACA; }
+  .btn-danger:hover { background: #FEE2E2; }
+  .btn-sm { padding: 5px 10px; font-size: 12.5px; }
+
+  /* Google Colab Cell Styling */
+  .colab-cell {
+    border: 1px solid #DADCE0;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 12px 0;
+    background: #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .colab-bar {
+    background: #F1F3F4;
+    border-bottom: 1px solid #E0E0E0;
+    padding: 5px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #5F6368;
+  }
+  .colab-brand { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .colab-logo {
+    background: #F9AB00;
+    color: #fff;
+    font-weight: 800;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .colab-input {
+    background: #F7F7F7;
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+  .colab-play {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 50%;
+    border: none;
+    background: #3C4043;
+    color: #fff;
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, background 0.15s;
+    margin-top: 2px;
+  }
+  .colab-play:hover { background: #1A73E8; transform: scale(1.06); }
+  .colab-play.ran { background: #1E8E3E; }
+  .colab-status { font-size: 11px; color: #1E8E3E; font-weight: 600; margin-left: 4px; }
+  .colab-code {
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #202124;
+    white-space: pre-wrap;
+    word-break: break-word;
+    flex: 1;
+    overflow-x: auto;
+  }
+  .colab-output {
+    background: #FFFFFF;
+    border-top: 1px solid #EAECEF;
+    padding: 10px 14px 10px 48px;
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #334155;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .kw { color: #AF00DB; font-weight: 600; }
+  .fn { color: #795E26; }
+  .str { color: #A31515; }
+  .num { color: #098658; }
+  .cm { color: #008000; font-style: italic; }
+  .hl-warn { background: #FEF3C7; color: #92400E; padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+  .hl-ok { background: #DCFCE7; color: #166534; padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+
+  /* Reveal Cards (Tab 1) */
+  .reveal-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    background: #F8FAFC;
+  }
+  .reveal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .reveal-title { font-weight: 700; font-size: 14.5px; color: var(--navy); }
+  .reveal-body {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #CBD5E1;
+    font-size: 14px;
+    display: none;
+  }
+  .reveal-body.open { display: block; }
+
+  /* Callout boxes */
+  .callout {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border-left: 4px solid var(--teal);
+    background: var(--teal-light);
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .callout.amber { border-left-color: var(--amber); background: var(--amber-bg); }
+  .callout.green { border-left-color: var(--green); background: var(--green-bg); }
+  .callout.purple { border-left-color: var(--purple); background: var(--purple-bg); }
+  .callout.red { border-left-color: var(--red); background: var(--red-bg); }
+
+  /* Charts */
+  .chart-wrap {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    position: relative;
+  }
+  .chart-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .stat-card {
+    background: #F8FAFC;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--navy); }
+  .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.data-tbl th {
+    background: var(--navy);
+    color: #fff;
+    padding: 8px 10px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  table.data-tbl td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.data-tbl tr:nth-child(even) { background: #F8FAFC; }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    background: rgba(15, 23, 42, 0.94);
+    color: #fff;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    pointer-events: none;
+    z-index: 999;
+    display: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  /* Story Steps */
+  .story-step {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    background: #fff;
+    transition: all 0.18s;
+  }
+  .story-step:hover { border-color: var(--teal); }
+  .story-step.active {
+    border-color: var(--navy);
+    background: var(--teal-light);
+    box-shadow: 0 2px 8px rgba(27,54,93,0.1);
+  }
+  .step-num {
+    display: inline-block;
+    background: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+
+  /* Quiz */
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    margin: 7px 0;
+    border-radius: 9px;
+    border: 1.5px solid #CBD5E1;
+    background: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--teal); background: #F8FAFC; }
+  .quiz-opt.correct { border-color: var(--green); background: var(--green-bg); color: #14532D; font-weight: 600; }
+  .quiz-opt.wrong { border-color: var(--red); background: var(--red-bg); color: #7F1D1D; }
+  .progress-bar {
+    height: 8px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 16px;
+  }
+  .progress-fill { height: 100%; background: var(--teal); transition: width 0.3s; }
+
+  /* Mini Project Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 8px;
+    background: #fff;
+    cursor: pointer;
+  }
+  .check-item input { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--green); }
+  .check-item.done { background: var(--green-bg); border-color: #A7F3D0; }
+
+  /* Prompt Card */
+  .prompt-card {
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .prompt-text {
+    font-family: "SFMono-Regular", Consolas, monospace;
+    font-size: 12.8px;
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 8px 0;
+    color: #334155;
+  }
+
+  /* FAQ Accordion (Tab 7) */
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #FFFFFF;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.18s, box-shadow 0.18s;
+  }
+  .faq-item.open {
+    border-color: var(--teal);
+    box-shadow: 0 2px 8px rgba(46, 134, 171, 0.12);
+  }
+  .faq-q {
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--navy);
+    transition: background 0.15s;
+  }
+  .faq-q:hover { background: #F8FAFC; }
+  .faq-q-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+  }
+  .faq-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--teal-light);
+    color: var(--teal);
+    white-space: nowrap;
+  }
+  .faq-tag.charts { background: var(--amber-bg); color: var(--amber); }
+  .faq-tag.project { background: var(--purple-bg); color: var(--purple); }
+  .faq-icon {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--teal);
+    min-width: 20px;
+    text-align: center;
+    line-height: 1;
+  }
+  .faq-a {
+    display: none;
+    padding: 12px 16px 14px;
+    border-top: 1px dashed #CBD5E1;
+    background: #F8FAFC;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .faq-item.open .faq-a { display: block; }
+  .faq-a code {
+    background: #E2E8F0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12.8px;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .grid-2, .grid-5-7, .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .brand h1 { font-size: 15px; }
+    .card { padding: 14px; }
+    .colab-output { padding-left: 14px; font-size: 11.5px; }
+    .colab-code { font-size: 12px; }
+    .tab-btn { padding: 7px 11px; font-size: 12.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="tooltip" class="tooltip"></div>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <span class="brand-badge">CS ADVANCED</span>
+      <div>
+        <h1>Bài 6: Trực quan hóa dữ liệu &amp; Kể chuyện bằng dữ liệu</h1>
+        <div class="header-sub">Làm sạch dữ liệu → 5 Biểu đồ cốt lõi → Kể chuyện &amp; Dùng AI → Trắc nghiệm → Mini Project 1</div>
+      </div>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('tab1', this)">1. Làm sạch dữ liệu</button>
+    <button class="tab-btn" onclick="switchTab('tab2', this)">2. 5 Biểu đồ cốt lõi</button>
+    <button class="tab-btn" onclick="switchTab('tab3', this)">3. Kể chuyện mẫu (Spotify)</button>
+    <button class="tab-btn" onclick="switchTab('tab4', this)">4. Cách kể chuyện &amp; AI</button>
+    <button class="tab-btn" onclick="switchTab('tab5', this)">5. Trắc nghiệm 10 câu</button>
+    <button class="tab-btn" onclick="switchTab('tab6', this)">6. Mini Project 1</button>
+    <button class="tab-btn" onclick="switchTab('tab7', this)">7. Đọc thêm (Hỏi – Đáp)</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ==================== TAB 1: DATA CLEANING REVIEW ==================== -->
+<section id="tab1" class="tab-panel active">
+  <div class="card">
+    <div class="card-title">Khám phá &amp; Làm sạch dữ liệu <code style="background:#F1F5F9;padding:2px 8px;border-radius:6px;font-size:15px;">spotify.csv</code></div>
+    <p class="card-sub">Quan sát kết quả chạy thực tế trên Google Colab ở cột trái, sau đó phân tích theo 3 câu hỏi: <strong>Ta thấy gì? → Kết luận gì? → Giải pháp là gì?</strong></p>
+
+    <div class="sub-nav">
+      <button class="pill-btn active" onclick="switchCleanStep('info', this)">Bước 1: df.info()</button>
+      <button class="pill-btn" onclick="switchCleanStep('dup', this)">Bước 2: duplicated() &amp; describe()</button>
+      <button class="pill-btn" onclick="switchCleanStep('null', this)">Bước 3: isnull().sum() &amp; Bẫy NaN</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- Left: Colab Output -->
+      <div id="clean-left"></div>
+      <!-- Right: 3 Q&A Reveal Cards -->
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="color:var(--navy);">Phân tích &amp; Chốt giải pháp</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="toggleAllReveals(true)">Hiện tất cả</button>
+            <button class="btn btn-outline btn-sm" onclick="toggleAllReveals(false)">Ẩn tất cả</button>
+          </div>
+        </div>
+        <div id="clean-right"></div>
+      </div>
+    </div>
+
+    <!-- NaN Trap Simulator (shown on Step 3) -->
+    <div id="nan-simulator" style="display:none; margin-top:18px; border-top:2px solid var(--border); padding-top:16px;">
+      <div class="card-title" style="font-size:16px;">Thí nghiệm trực quan: Bẫy xử lý giá trị thiếu (NaN) trên Spotify</div>
+      <p class="card-sub">Bấm thử 3 cách xử lý khác nhau để xem dữ liệu thật thay đổi thế nào:</p>
+      <div class="sub-nav">
+        <button class="pill-btn active" id="nan-btn-keep" onclick="renderNanSim('keep')">1. Giữ nguyên NaN (Cách đúng)</button>
+        <button class="pill-btn" id="nan-btn-dropna" onclick="renderNanSim('dropna')">2. Thử dùng df.dropna()</button>
+        <button class="pill-btn" id="nan-btn-fillna0" onclick="renderNanSim('fillna0')">3. Thử dùng df.fillna(0)</button>
+      </div>
+      <div id="nan-sim-output"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 2: 5 CORE CHARTS ==================== -->
+<section id="tab2" class="tab-panel">
+  <div class="sub-nav">
+    <button class="pill-btn active" onclick="switchChart('c-why', this)">0. Tại sao cần biểu đồ?</button>
+    <button class="pill-btn" onclick="switchChart('c-line', this)">1. Line Chart</button>
+    <button class="pill-btn" onclick="switchChart('c-bar', this)">2. Bar Chart</button>
+    <button class="pill-btn" onclick="switchChart('c-hist', this)">3. Histogram</button>
+    <button class="pill-btn" onclick="switchChart('c-scatter', this)">4. Scatter Plot &amp; Tương quan</button>
+    <button class="pill-btn" onclick="switchChart('c-box', this)">5. Box Plot</button>
+  </div>
+
+  <!-- 0. Why Charts? -->
+  <div id="c-why" class="chart-section card">
+    <div class="card-title">0. Tại sao chúng ta cần Trực quan hóa dữ liệu?</div>
+    <p class="card-sub">Hãy thử nhìn vào bảng số liệu thô của Spotify bên dưới và trả lời trong <strong>10 giây</strong>: <em>(1) Bài nào đạt đỉnh cao nhất và vào tháng mấy? (2) Khi nào Despacito vượt Shape of You? (3) Xu hướng nửa cuối năm ra sao?</em></p>
+    <div class="chart-controls">
+      <button class="btn btn-navy" id="why-btn-table" onclick="toggleWhyMode('table')">1. Xem Bảng dữ liệu thô</button>
+      <button class="btn btn-primary" id="why-btn-chart" onclick="toggleWhyMode('chart')">2. Biến thành Biểu đồ (Giải pháp!)</button>
+    </div>
+    <div id="why-table-view"></div>
+    <div id="why-chart-view" style="display:none;">
+      <div class="chart-wrap"><svg id="svg-why" viewBox="0 0 760 330"></svg></div>
+      <div class="callout green" style="margin-top:14px;">
+        <strong>Kết luận:</strong> Não người xử lý hình ảnh nhanh hơn bảng số rất nhiều! Chỉ cần <strong>1 biểu đồ đường</strong>, ta thấy ngay cả 3 câu trả lời trong tích tắc: <em>Despacito</em> đạt đỉnh ~23.2M vào cuối tháng 05/2017 (26/05/2017), vượt <em>Shape of You</em> từ giữa tháng 04/2017, và cả 3 bài đều giảm dần về cuối năm.
+      </div>
+      <button class="btn btn-navy" onclick="switchChart('c-line', document.querySelectorAll('#tab2 .pill-btn')[1])">Tiếp tục sang 1. Line Chart →</button>
+    </div>
+  </div>
+
+  <!-- 1. Line Chart -->
+  <div id="c-line" class="chart-section card" style="display:none;">
+    <div class="card-title">1. Biểu đồ đường (Line Chart)</div>
+    <div class="callout">
+      <strong>Khi nào cần vẽ biểu đồ này?</strong> Dùng để kết nối các điểm dữ liệu riêng lẻ tạo thành đường liên tục, biểu diễn <strong>xu hướng thay đổi theo thời gian</strong> của một hoặc nhiều chuỗi dữ liệu.
+    </div>
+    <div class="chart-controls" id="line-toggles"></div>
+    <div class="chart-wrap"><svg id="svg-line" viewBox="0 0 760 330"></svg></div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="callout amber" style="margin:0;">
+        <strong>Câu hỏi thảo luận:</strong>
+        <ol style="margin:6px 0 8px 18px; font-size:13.5px;">
+          <li>Trục X, trục Y biểu diễn thông tin gì?</li>
+          <li>Các đường màu khác nhau biểu diễn thông tin gì?</li>
+          <li>Bài nào đạt đỉnh cao nhất? Xu hướng chung sau khi đạt đỉnh là gì?</li>
+        </ol>
+        <button class="btn btn-outline btn-sm" onclick="toggleEl('ans-line')">Xem / Ẩn nhận xét mẫu</button>
+        <div id="ans-line" style="display:none; margin-top:8px; font-size:13.5px; border-top:1px dashed #D97706; padding-top:8px;">
+          • Trục X là <strong>Thời gian (Date)</strong>, trục Y là <strong>Lượt nghe/ngày (Triệu lượt)</strong>.<br>
+          • Mỗi màu là 1 bài hát. <em>Despacito</em> đạt đỉnh cao nhất (~23.2M), <em>Shape of You</em> đạt đỉnh sớm (~19.8M). Sau đỉnh, tất cả đều hạ nhiệt dần.
+        </div>
+      </div>
+      <div id="code-line"></div>
+    </div>
+  </div>
+
+  <!-- 2. Bar Chart -->
+  <div id="c-bar" class="chart-section card" style="display:none;">
+    <div class="card-title">2. Biểu đồ cột (Bar Chart)</div>
+    <div class="callout">
+      <strong>Khi nào cần vẽ biểu đồ này?</strong> Biểu diễn thông tin riêng lẻ, rõ ràng theo từng <strong>nhóm/danh mục (định tính)</strong>, giúp tập trung so sánh độ lớn giữa các cột.
+    </div>
+    <div class="chart-controls">
+      <button class="btn btn-navy btn-sm" id="bar-mode-bar" onclick="renderBarChart('bar')">Xem Bar Chart (Đúng)</button>
+      <button class="btn btn-danger btn-sm" id="bar-mode-line" onclick="renderBarChart('line')">Thử đổi sang Line Chart?</button>
+    </div>
+    <div id="bar-warning" class="callout red" style="display:none;">
+      <strong>Tại sao đổi sang Line Chart là SAI?</strong> Tên bài hát là <strong>biến định tính rời rạc</strong>, không có thứ tự liên tục như thời gian. Việc nối đỉnh các bài hát thành đường chéo đi xuống tạo ra ảo giác "xu hướng" hoàn toàn vô nghĩa!
+    </div>
+    <div class="chart-wrap"><svg id="svg-bar" viewBox="0 0 760 310"></svg></div>
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="callout amber" style="margin:0;">
+        <strong>Câu hỏi thảo luận:</strong>
+        <ol style="margin:6px 0 8px 18px; font-size:13.5px;">
+          <li>Trục X, trục Y biểu diễn thông tin gì?</li>
+          <li>Chiều cao cột biểu diễn dữ liệu định lượng hay định tính?</li>
+          <li>Có thể thay biểu đồ cột này bằng biểu đồ đường không? Vì sao?</li>
+        </ol>
+        <button class="btn btn-outline btn-sm" onclick="toggleEl('ans-bar')">Xem / Ẩn nhận xét mẫu</button>
+        <div id="ans-bar" style="display:none; margin-top:8px; font-size:13.5px; border-top:1px dashed #D97706; padding-top:8px;">
+          • Trục X là tên bài hát (<strong>định tính</strong>), chiều cao cột là lượt nghe trung bình/ngày (<strong>định lượng</strong>).<br>
+          • Không thể thay bằng Line Chart vì tên bài hát là danh mục rời rạc, không liên tục theo thời gian.
+        </div>
+      </div>
+      <div id="code-bar"></div>
+    </div>
+  </div>
+
+  <!-- 3. Histogram -->
+  <div id="c-hist" class="chart-section card" style="display:none;">
+    <div class="card-title">3. Biểu đồ tần suất (Histogram)</div>
+    <div class="callout">
+      <strong>Khi nào cần vẽ biểu đồ này?</strong> Chỉ nhìn vào <strong>1 cột số duy nhất</strong> để xem phân phối: <em>"Bài hát này thường xuyên đạt mức mấy triệu lượt nghe/ngày?"</em> Giống như <strong>phổ điểm thi của cả lớp</strong> — trục X chia thành các ngăn liên tiếp (<code>bins</code>), trục Y đếm <strong>có bao nhiêu ngày</strong> rơi vào từng ngăn.
+    </div>
+    <div class="chart-controls">
+      <label style="font-weight:700; color:var(--navy);">Số cột (bins): <span id="bins-val" style="color:var(--teal);font-size:16px;">15</span></label>
+      <input type="range" id="bins-slider" min="5" max="30" value="15" oninput="renderHistogram(this.value)" style="width:200px; accent-color:var(--teal);">
+      <span style="font-size:12.5px; color:var(--muted);">(Kéo thanh trượt để quan sát độ chi tiết thay đổi!)</span>
+    </div>
+    <div class="chart-wrap"><svg id="svg-hist" viewBox="0 0 760 310"></svg></div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Cách đọc 3 yếu tố trên Histogram</div>
+        <ul style="margin-left:18px; font-size:13.5px; color:var(--text);">
+          <li><strong>Trục X (<code>bins</code>):</strong> Chia dải giá trị từ thấp nhất (3.5M) đến cao nhất (19.76M) thành các khoảng bằng nhau <strong>dính liền nhau</strong>.</li>
+          <li><strong>Trục Y (Tần suất):</strong> Số ngày rơi vào từng khoảng — cột càng cao nghĩa là mức lượt nghe đó xuất hiện càng nhiều ngày.</li>
+          <li><strong>Thử đổi <code>bins</code>:</strong> Ít quá (5) thì gom thô mất chi tiết; nhiều quá (30) thì vụn khó nhìn dáng chung; <code>10–15</code> là vừa đẹp.</li>
+        </ul>
+      </div>
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:8px;">Phân biệt nhanh Bar Chart vs Histogram</div>
+        <div class="table-wrap">
+          <table class="data-tbl">
+            <thead><tr><th>Tiêu chí</th><th>Bar Chart</th><th>Histogram</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Đầu vào</strong></td><td>Danh mục chữ + Số</td><td>Chỉ 1 cột số liên tục</td></tr>
+              <tr><td><strong>Trục X</strong></td><td>Nhóm rời rạc (tách rời)</td><td>Khoảng số (dính liền)</td></tr>
+              <tr><td><strong>Mục đích</strong></td><td>So sánh ai lớn hơn</td><td>Xem tập trung / lệch về đâu</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="callout amber" style="margin:0;">
+        <strong>Câu hỏi thảo luận:</strong>
+        <ol style="margin:6px 0 8px 18px; font-size:13.5px;">
+          <li>Trục X, trục Y biểu diễn thông tin gì?</li>
+          <li>Chuyện gì xảy ra khi thay đổi số lượng <code>bins</code>?</li>
+          <li>Nhận xét gì về phân phối lượt nghe của <em>Shape of You</em>?</li>
+        </ol>
+        <button class="btn btn-outline btn-sm" onclick="toggleEl('ans-hist')">Xem / Ẩn nhận xét mẫu</button>
+        <div id="ans-hist" style="display:none; margin-top:8px; font-size:13.5px; border-top:1px dashed #D97706; padding-top:8px;">
+          • Phân phối <strong>lệch phải (right-skewed)</strong> với <strong>2 cụm rõ rệt</strong>: cụm thấp 4–6M (nửa cuối năm khi hạ nhiệt, nhiều ngày nhất) và cụm cao 12–16M (lúc mới ra mắt).<br>
+          • Do một ít ngày đỉnh cực cao kéo đuôi sang phải nên <strong>Trung bình (8.18M) &gt; Trung vị (6.63M)</strong>.
+        </div>
+      </div>
+      <div id="code-hist"></div>
+    </div>
+  </div>
+
+  <!-- 4. Scatter Plot & Correlation -->
+  <div id="c-scatter" class="chart-section card" style="display:none;">
+    <div class="card-title">4. Biểu đồ phân tán (Scatter Plot) &amp; Khái niệm Tương quan (r)</div>
+    <div class="callout">
+      <strong>Khi nào cần vẽ biểu đồ này?</strong> Kiểm tra <strong>mối quan hệ (tương quan)</strong> giữa 2 biến định lượng X và Y, quan sát vùng tập trung điểm dữ liệu và phát hiện điểm ngoại lai (outlier).
+    </div>
+    <div class="sub-nav">
+      <button class="pill-btn active" onclick="setScatterMode('sjlt', this)">A. Tương quan dương mạnh (r = +0.93)</button>
+      <button class="pill-btn" onclick="setScatterMode('des', this)">B. Không tuyến tính rõ rệt (r = +0.11)</button>
+      <button class="pill-btn" onclick="setScatterMode('time', this)">C. Mở sang Bài 7: Hồi quy đơn biến (r = -0.92)</button>
+      <button class="pill-btn" onclick="setScatterMode('draw', this)">D. Tự bấm thêm điểm &amp; Outlier</button>
+    </div>
+
+    <div id="scatter-extra-controls" class="chart-controls"></div>
+    <div class="chart-wrap"><svg id="svg-scatter" viewBox="0 0 760 330"></svg></div>
+    <div id="scatter-stats" class="stat-row"></div>
+
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="callout amber" style="margin:0;">
+        <strong>Câu hỏi thảo luận &amp; Lưu ý quan trọng:</strong>
+        <ol style="margin:6px 0 8px 18px; font-size:13.5px;">
+          <li>Khi X tăng thì Y có xu hướng tăng, giảm, hay tản mát?</li>
+          <li><strong>Tương quan ≠ Nhân quả:</strong> Tại sao <em>Shape of You</em> và <em>Something Just Like This</em> có r = +0.93?</li>
+          <li>Ở chế độ C (<em>Ngày thứ</em> vs <em>Lượt nghe</em>), nếu tìm được phương trình đường thẳng <code>y = ax + b</code>, ta có thể làm gì?</li>
+        </ol>
+        <button class="btn btn-outline btn-sm" onclick="toggleEl('ans-scatter')">Xem / Ẩn nhận xét mẫu</button>
+        <div id="ans-scatter" style="display:none; margin-top:8px; font-size:13.5px; border-top:1px dashed #D97706; padding-top:8px;">
+          • Hai bài hát có r = +0.93 vì cả hai cùng phát hành gần nhau và cùng hạ nhiệt theo thời gian (biến ẩn là thời gian).<br>
+          • Ở chế độ C (r = -0.92), đường thẳng <code>y = ax + b</code> giúp <strong>dự đoán</strong> lượt nghe tương lai — đó là nội dung <strong>Bài 7: Hồi quy tuyến tính đơn biến</strong>!
+        </div>
+      </div>
+      <div id="code-scatter"></div>
+    </div>
+  </div>
+
+  <!-- 5. Box Plot -->
+  <div id="c-box" class="chart-section card" style="display:none;">
+    <div class="card-title">5. Biểu đồ hộp (Box Plot)</div>
+    <div class="callout">
+      <strong>Khi nào cần vẽ biểu đồ này?</strong> Tưởng tượng xếp <strong>366 ngày</strong> từ bé đến lớn thành hàng ngang rồi chia làm <strong>4 phần bằng nhau (mỗi phần 25%)</strong> để nén thành 1 chiếc hộp — giúp <strong>so sánh nhiều nhóm cạnh nhau</strong> và <strong>bắt ngay các điểm ngoại lai (Outliers)</strong>.
+    </div>
+    <div class="chart-wrap"><svg id="svg-box" viewBox="0 0 760 320"></svg></div>
+    <div class="stat-row" id="box-stats-row"></div>
+    <div class="stat-row" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
+      <div class="stat-card" style="text-align:left;"><div style="font-weight:700;color:var(--navy);font-size:13.5px;">1. Cạnh dưới (Q<sub>1</sub> — 25%)</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">25% số ngày có lượt nghe thấp hơn mức này.</div></div>
+      <div class="stat-card" style="text-align:left;"><div style="font-weight:700;color:var(--red);font-size:13.5px;">2. Vạch đỏ (Trung vị — 50%)</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">Con số đứng chính giữa hàng (50% cao hơn, 50% thấp hơn).</div></div>
+      <div class="stat-card" style="text-align:left;"><div style="font-weight:700;color:var(--navy);font-size:13.5px;">3. Cạnh trên (Q<sub>3</sub> — 75%)</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">75% số ngày thấp hơn mức này (chỉ 25% ngày đỉnh vượt qua).</div></div>
+      <div class="stat-card" style="text-align:left;"><div style="font-weight:700;color:var(--teal);font-size:13.5px;">4. Thân hộp (IQR = Q<sub>3</sub> − Q<sub>1</sub>)</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">Chứa 50% ngày ở giữa — <strong>hộp càng dài, biến động càng mạnh</strong>.</div></div>
+      <div class="stat-card" style="text-align:left;"><div style="font-weight:700;color:var(--amber);font-size:13.5px;">5. Râu &amp; Chấm đỏ (Outliers)</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">Râu giới hạn vùng bình thường (1.5 × IQR); chấm tròn ngoài râu là <strong>ngày đột biến bất thường</strong>.</div></div>
+    </div>
+    <div class="callout purple" style="margin-top:8px;">
+      <strong>Mẹo nhớ nhanh:</strong> <strong>Histogram</strong> cho thấy <em>"hình dáng chi tiết"</em> của 1 biến; <strong>Box Plot</strong> tóm gọn thành <em>"5 mốc trong 1 chiếc hộp"</em> để so sánh nhiều nhóm &amp; bắt Outliers. <em>(Lưu ý code: phải dùng <code>.dropna()</code> riêng từng cột vì Matplotlib sẽ không vẽ được hộp nếu còn <code>NaN</code>.)</em>
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="callout amber" style="margin:0;">
+        <strong>Câu hỏi thảo luận:</strong>
+        <ol style="margin:6px 0 8px 18px; font-size:13.5px;">
+          <li>Đường gạch đỏ bên trong mỗi hộp biểu diễn chỉ số nào?</li>
+          <li>Bài hát nào có độ biến động lượt nghe lớn nhất (hộp dài nhất)?</li>
+          <li>Các chấm tròn nằm ngoài râu ở bài <em>HUMBLE.</em> có ý nghĩa gì?</li>
+        </ol>
+        <button class="btn btn-outline btn-sm" onclick="toggleEl('ans-box')">Xem / Ẩn nhận xét mẫu</button>
+        <div id="ans-box" style="display:none; margin-top:8px; font-size:13.5px; border-top:1px dashed #D97706; padding-top:8px;">
+          • Đường gạch đỏ là <strong>Trung vị (Median)</strong>. Vì vạch đỏ nằm lệch xuống gần đáy hộp nên dữ liệu <strong>lệch phải</strong> (khớp với Histogram).<br>
+          • <em>Despacito</em> biến động mạnh nhất (hộp dài nhất, IQR = 10.26M).<br>
+          • <em>HUMBLE.</em> có <strong>3 điểm ngoại lai</strong> (11.96M, 11.97M, 13.14M) vượt ngưỡng râu trên (11.76M) — ứng với 3 ngày bùng nổ đột biến ngay tuần đầu mới ra mắt.
+        </div>
+      </div>
+      <div id="code-box"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 3: SAMPLE STORY (SPOTIFY) ==================== -->
+<section id="tab3" class="tab-panel">
+  <div class="card">
+    <div class="card-title">Câu chuyện dữ liệu mẫu: "Vòng đời của một bản siêu hit trên Spotify 2017"</div>
+    <p class="card-sub">Thực hành mẫu trọn vẹn <strong>Quy trình 5 bước kể chuyện dữ liệu (B1 → B5)</strong> để học sinh làm theo ở Mini Project 1. Bấm từng bước bên trái để xem minh họa tương ứng bên phải.</p>
+    <div class="grid-5-7">
+      <div id="story-steps-list"></div>
+      <div>
+        <div id="story-chart-tabs" class="sub-nav" style="display:none; margin-bottom:10px;"></div>
+        <div class="chart-wrap"><svg id="svg-story" viewBox="0 0 760 330"></svg></div>
+        <div id="story-takeaway" class="callout green" style="margin-top:12px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 4: DATA STORYTELLING & AI ==================== -->
+<section id="tab4" class="tab-panel">
+  <div class="card">
+    <div class="card-title">1. So sánh 2 cách biểu diễn dữ liệu (20% vs 41%)</div>
+    <p class="card-sub">Cùng một dữ liệu về tỷ lệ trẻ em có mẹ ở nhà nội trợ truyền thống (1970: 41% → 2012: 20%), nhưng 2 cách trình bày phục vụ 2 mục tiêu khác nhau:</p>
+    <div class="grid-2">
+      <div style="border:1px solid var(--border); border-radius:10px; padding:16px; background:#F8FAFC;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:8px;">Biểu diễn 1: Biểu đồ cột (Bar Chart)</div>
+        <svg viewBox="0 0 340 180" style="width:100%; max-width:340px; display:block; margin:0 auto;">
+          <line x1="50" y1="145" x2="290" y2="145" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="85" y="42" width="65" height="103" fill="#1B365D" rx="4"/>
+          <text x="117" y="34" text-anchor="middle" font-weight="700" font-size="14" fill="#1B365D">41%</text>
+          <text x="117" y="164" text-anchor="middle" font-size="13" fill="#334155">1970</text>
+          <rect x="190" y="95" width="65" height="50" fill="#2E86AB" rx="4"/>
+          <text x="222" y="87" text-anchor="middle" font-weight="700" font-size="14" fill="#2E86AB">20%</text>
+          <text x="222" y="164" text-anchor="middle" font-size="13" fill="#334155">2012</text>
+        </svg>
+        <p style="font-size:13.5px; color:var(--muted); margin-top:8px;"><strong>Điểm mạnh:</strong> Cung cấp ngữ cảnh so sánh trực quan độ cao giữa 2 mốc thời gian — phù hợp cho <strong>báo cáo phân tích</strong>.</p>
+      </div>
+      <div style="border:1px solid var(--border); border-radius:10px; padding:16px; background:#F8FAFC; display:flex; flex-direction:column; justify-content:center;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:8px;">Biểu diễn 2: Con số nổi bật (Big Number)</div>
+        <div style="text-align:center; padding:18px 10px; background:#fff; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:56px; font-weight:900; color:var(--teal); line-height:1;">20%</div>
+          <div style="font-size:14px; color:var(--text); margin-top:8px;">trẻ em có mẹ nội trợ truyền thống năm 2012<br><span style="color:var(--muted);">(so với 41% vào năm 1970)</span></div>
+        </div>
+        <p style="font-size:13.5px; color:var(--muted); margin-top:10px;"><strong>Điểm mạnh:</strong> Tạo ấn tượng thị giác tức thì, buộc người xem nhớ ngay con số cốt lõi — phù hợp <strong>mở đầu thuyết trình hoặc KPI</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">2. Quy trình 5 bước kể chuyện bằng dữ liệu (Data Storytelling)</div>
+    <div class="stat-row" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+      <div class="stat-card" style="text-align:left;"><span class="step-num">B1</span><div style="font-weight:700;color:var(--navy);">Xác định khán giả</div><div style="font-size:12.5px;color:var(--muted);">Ai sẽ nghe/đọc câu chuyện này?</div></div>
+      <div class="stat-card" style="text-align:left;"><span class="step-num">B2</span><div style="font-weight:700;color:var(--navy);">Xác định dữ liệu</div><div style="font-size:12.5px;color:var(--muted);">Khám phá &amp; làm sạch dữ liệu cần dùng.</div></div>
+      <div class="stat-card" style="text-align:left;"><span class="step-num">B3</span><div style="font-weight:700;color:var(--navy);">Phác thảo cốt truyện</div><div style="font-size:12.5px;color:var(--muted);">Đặt 1–2 câu hỏi thống kê rõ ràng.</div></div>
+      <div class="stat-card" style="text-align:left;"><span class="step-num">B4</span><div style="font-weight:700;color:var(--navy);">Tạo bản thiết kế</div><div style="font-size:12.5px;color:var(--muted);">Chọn đúng biểu đồ để trả lời câu hỏi.</div></div>
+      <div class="stat-card" style="text-align:left;"><span class="step-num">B5</span><div style="font-weight:700;color:var(--navy);">Xem lại &amp; Chia sẻ</div><div style="font-size:12.5px;color:var(--muted);">Chốt insight có số liệu &amp; chọn hình thức (Infographic / Dashboard / Blog).</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">3. Hướng dẫn sử dụng AI (Gemini / ChatGPT) hỗ trợ học &amp; làm dự án</div>
+    <p class="card-sub">Bấm nút <strong>Sao chép</strong> để dùng thử các câu lệnh mẫu khi làm Mini Project 1:</p>
+    <div class="grid-3">
+      <div class="prompt-card">
+        <strong style="color:var(--navy);">1. Gợi ý câu hỏi phân tích</strong>
+        <div class="prompt-text" id="pr-1">Mình có file CSV gồm các cột Rank, Name, Net Worth, Age, Country | Territory, Industry. Gợi ý giúp mình 3 câu hỏi thống kê thú vị để vẽ biểu đồ bằng matplotlib.</div>
+        <button class="btn btn-outline btn-sm" onclick="copyText('pr-1', this)">Sao chép câu lệnh</button>
+      </div>
+      <div class="prompt-card">
+        <strong style="color:var(--navy);">2. Sửa lỗi code Pandas / Matplotlib</strong>
+        <div class="prompt-text" id="pr-2">Đoạn code Python dưới đây bị lỗi [dán dòng lỗi đỏ]. Hãy giải thích ngắn gọn nguyên nhân và sửa giúp mình theo cách đơn giản nhất.</div>
+        <button class="btn btn-outline btn-sm" onclick="copyText('pr-2', this)">Sao chép câu lệnh</button>
+      </div>
+      <div class="prompt-card">
+        <strong style="color:var(--navy);">3. Góp ý cho câu chuyện dữ liệu</strong>
+        <div class="prompt-text" id="pr-3">Mình vừa vẽ biểu đồ thấy Mỹ có 734 tỷ phú, Việt Nam có 6 tỷ phú, còn tương quan giữa Tuổi và Tài sản là r = 0.067. Gợi ý giúp mình 3 câu mở đầu thu hút cho bài trình bày.</div>
+        <button class="btn btn-outline btn-sm" onclick="copyText('pr-3', this)">Sao chép câu lệnh</button>
+      </div>
+    </div>
+    <div class="callout purple">
+      <strong>3 Nguyên tắc vàng khi dùng AI:</strong>
+      <ol style="margin:6px 0 0 18px;">
+        <li><strong>Hiểu trước khi chạy:</strong> Không copy-paste những đoạn code quá dài mà em không hiểu nó làm gì.</li>
+        <li><strong>Tự kiểm chứng số liệu:</strong> Luôn đối chiếu con số AI viết với kết quả thật chạy ra trên Google Colab.</li>
+        <li><strong>Làm chủ câu chuyện:</strong> AI chỉ gợi ý cách diễn đạt, còn câu hỏi và góc nhìn phân tích vẫn là của em.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 5: 10-QUESTION QUIZ ==================== -->
+<section id="tab5" class="tab-panel">
+  <div class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <div class="card-title" style="margin-bottom:2px;">Trắc nghiệm ôn tập nhanh (10 câu)</div>
+        <div style="font-size:13.5px; color:var(--muted);">Chọn đáp án đúng nhất để kiểm tra kiến thức trước khi bắt tay vào Mini Project 1!</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span style="font-weight:700; color:var(--navy); background:var(--teal-light); padding:6px 12px; border-radius:8px;">Điểm: <span id="quiz-score">0</span> / 10</span>
+        <button class="btn btn-outline btn-sm" onclick="resetQuiz()">Làm lại</button>
+      </div>
+    </div>
+    <div class="progress-bar"><div id="quiz-progress" class="progress-fill" style="width:0%;"></div></div>
+    <div id="quiz-container"></div>
+  </div>
+</section>
+
+<!-- ==================== TAB 6: MINI PROJECT 1 ==================== -->
+<section id="tab6" class="tab-panel">
+  <div class="card" style="background:linear-gradient(135deg, #1B365D, #2E86AB); color:#fff;">
+    <div style="font-size:19px; font-weight:800; margin-bottom:4px;">Mini Project 1: Bản đồ Tỷ phú Thế giới (Billionaires.csv)</div>
+    <div style="font-size:14px; opacity:0.92;">Thực hành cá nhân trên Google Colab theo trọn quy trình: <strong>Khám phá → Làm sạch → Lọc dữ liệu → Vẽ biểu đồ → Kể chuyện (Mục tiêu tối thiểu: đủ Quy trình 5 bước B1 → B5)</strong>.</div>
+  </div>
+
+  <div class="grid-5-7">
+    <!-- Left Column: Missions & 5-Step Story Self-Check -->
+    <div>
+      <div class="card">
+        <div class="card-title" style="font-size:16.5px;">Danh sách nhiệm vụ thực hành</div>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>Bước 1 — Khám phá &amp; Làm sạch:</strong> Kiểm tra <code>shape, info, isnull, duplicated</code>; đổi cột <code>Net Worth</code> từ <code>"$211 B"</code> sang số thực <code>float</code>.</div></label>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>Nhiệm vụ 1 (Lọc + Bar ngang):</strong> Lọc tỷ phú Việt Nam (<code>Country | Territory == 'Vietnam'</code>) và vẽ <code>plt.barh()</code>.</div></label>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>Nhiệm vụ 2 (Đếm nhóm + Bar đứng):</strong> Dùng <code>value_counts().head(5)</code> tìm Top 5 ngành nhiều tỷ phú nhất.</div></label>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>Nhiệm vụ 3 (Xử lý NaN + Scatter):</strong> Dùng <code>dropna(subset=['Age'])</code> rồi vẽ <code>Age</code> vs <code>Net Worth</code> và xem hệ số tương quan <code>r</code>.</div></label>
+        <div class="callout amber" style="margin:10px 0;">
+          <strong>Nhiệm vụ 4 — Mục tiêu tối thiểu phần Kể chuyện:</strong> Hoàn thành đủ <strong>5 bước kể chuyện (B1 → B5)</strong> trong Notebook để sẵn sàng chia sẻ miệng 1–2 phút:
+        </div>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>B1 — Xác định khán giả:</strong> Xác định rõ ai là người nghe/đọc câu chuyện của em.</div></label>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>B2 — Xác định dữ liệu:</strong> Nêu rõ dữ liệu đã dùng và bước làm sạch đã thực hiện.</div></label>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>B3 — Phác thảo cốt truyện:</strong> Đặt 1–2 câu hỏi thống kê cụ thể.</div></label>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>B4 — Tạo bản thiết kế:</strong> Vẽ biểu đồ có tiêu đề, nhãn trục rõ đơn vị và trích dẫn ít nhất 2 số liệu thật.</div></label>
+        <label class="check-item"><input type="checkbox" onchange="this.parentElement.classList.toggle('done')"><div><strong>B5 — Xem lại &amp; Chia sẻ:</strong> Chốt 1 thông điệp chính và chọn hình thức trình bày (Infographic / Dashboard / Blog).</div></label>
+      </div>
+    </div>
+
+    <!-- Right Column: Interactive Billionaires Explorer -->
+    <div class="card">
+      <div class="card-title" style="font-size:16.5px;">Biểu đồ đối chiếu kết quả (<code style="background:#F1F5F9;padding:2px 6px;border-radius:5px;font-size:14px;">Billionaires.csv</code>)</div>
+      <p class="card-sub">Sau khi tự chạy code trên Google Colab, bấm chọn các tab bên dưới để đối chiếu biểu đồ và số liệu thực tế:</p>
+      <div class="sub-nav">
+        <button class="pill-btn active" onclick="renderBilChart('vn', this)">1. Tỷ phú Việt Nam (6)</button>
+        <button class="pill-btn" onclick="renderBilChart('top5', this)">2. Top 5 Ngành nghề</button>
+        <button class="pill-btn" onclick="renderBilChart('age', this)">3. Tuổi vs Tài sản (r = 0.067)</button>
+        <button class="pill-btn" onclick="renderBilChart('nw', this)">Mở rộng 1: Tổng tài sản</button>
+        <button class="pill-btn" onclick="renderBilChart('box', this)">Mở rộng 2: Tech vs Finance</button>
+      </div>
+      <div class="chart-wrap"><svg id="svg-bil" viewBox="0 0 680 340"></svg></div>
+      <div id="bil-caption" class="callout green" style="margin-top:12px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TAB 7: FAQ / FURTHER READING ==================== -->
+<section id="tab7" class="tab-panel">
+  <div class="card">
+    <div class="card-title">Đọc thêm: Giải đáp các câu hỏi hay gặp của học sinh</div>
+    <p class="card-sub">Phần đọc thêm cho bạn nào cần ôn sâu hơn hoặc gặp vướng khi làm bài trên Google Colab. <strong>Bấm vào từng câu hỏi để xem câu trả lời.</strong></p>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <div class="sub-nav" style="margin-bottom:0;">
+        <button class="pill-btn active" onclick="renderFaq('all', this)">Tất cả (12)</button>
+        <button class="pill-btn" onclick="renderFaq('clean', this)">Làm sạch &amp; Colab (4)</button>
+        <button class="pill-btn" onclick="renderFaq('charts', this)">5 Biểu đồ &amp; Tương quan (5)</button>
+        <button class="pill-btn" onclick="renderFaq('project', this)">Kể chuyện &amp; Mini Project (3)</button>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="toggleAllFaq(true)">Mở tất cả</button>
+        <button class="btn btn-outline btn-sm" onclick="toggleAllFaq(false)">Đóng tất cả</button>
+      </div>
+    </div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+</main>
+
+<script>
+const D = {"line": [{"d": "2017-01-06", "lbl": "01/17", "Shape of You": 12.29, "Despacito": null, "Something Just Like This": null, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-01-13", "lbl": "01/17", "Shape of You": 14.54, "Despacito": 0.28, "Something Just Like This": null, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-01-20", "lbl": "01/17", "Shape of You": 14.58, "Despacito": 3.26, "Something Just Like This": null, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-01-27", "lbl": "01/17", "Shape of You": 15.51, "Despacito": 5.79, "Something Just Like This": null, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-02-03", "lbl": "02/17", "Shape of You": 15.75, "Despacito": 7.78, "Something Just Like This": null, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-02-10", "lbl": "02/17", "Shape of You": 15.55, "Despacito": 8.04, "Something Just Like This": null, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-02-17", "lbl": "02/17", "Shape of You": 15.96, "Despacito": 7.84, "Something Just Like This": null, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-02-24", "lbl": "02/17", "Shape of You": 15.5, "Despacito": 7.72, "Something Just Like This": 9.5, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-03-03", "lbl": "03/17", "Shape of You": 19.76, "Despacito": 7.48, "Something Just Like This": 9.09, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-03-10", "lbl": "03/17", "Shape of You": 17.68, "Despacito": 7.15, "Something Just Like This": 8.7, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-03-17", "lbl": "03/17", "Shape of You": 15.76, "Despacito": 7.27, "Something Just Like This": 8.21, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-03-24", "lbl": "03/17", "Shape of You": 14.74, "Despacito": 6.91, "Something Just Like This": 8.02, "HUMBLE.": null, "Unforgettable": null}, {"d": "2017-03-31", "lbl": "03/17", "Shape of You": 13.86, "Despacito": 6.81, "Something Just Like This": 8.1, "HUMBLE.": 5.59, "Unforgettable": null}, {"d": "2017-04-07", "lbl": "04/17", "Shape of You": 13.04, "Despacito": 6.53, "Something Just Like This": 9.74, "HUMBLE.": 8.06, "Unforgettable": 0.32}, {"d": "2017-04-14", "lbl": "04/17", "Shape of You": 11.44, "Despacito": 5.85, "Something Just Like This": 8.05, "HUMBLE.": 13.14, "Unforgettable": 1.12}, {"d": "2017-04-21", "lbl": "04/17", "Shape of You": 11.32, "Despacito": 18.08, "Something Just Like This": 7.82, "HUMBLE.": 11.36, "Unforgettable": 1.95}, {"d": "2017-04-28", "lbl": "04/17", "Shape of You": 10.82, "Despacito": 20.02, "Something Just Like This": 7.55, "HUMBLE.": 10.31, "Unforgettable": 3.03}, {"d": "2017-05-05", "lbl": "05/17", "Shape of You": 10.52, "Despacito": 21.17, "Something Just Like This": 7.24, "HUMBLE.": 9.53, "Unforgettable": 4.11}, {"d": "2017-05-12", "lbl": "05/17", "Shape of You": 10.11, "Despacito": 21.54, "Something Just Like This": 7.01, "HUMBLE.": 9.08, "Unforgettable": 4.52}, {"d": "2017-05-19", "lbl": "05/17", "Shape of You": 9.69, "Despacito": 22.17, "Something Just Like This": 6.1, "HUMBLE.": 8.76, "Unforgettable": 5.29}, {"d": "2017-05-26", "lbl": "05/17", "Shape of You": 9.29, "Despacito": 23.22, "Something Just Like This": 6.1, "HUMBLE.": 8.32, "Unforgettable": 5.58}, {"d": "2017-06-05", "lbl": "06/17", "Shape of You": 7.56, "Despacito": 18.58, "Something Just Like This": 5.21, "HUMBLE.": 6.61, "Unforgettable": 5.54}, {"d": "2017-06-12", "lbl": "06/17", "Shape of You": 7.47, "Despacito": 18.02, "Something Just Like This": 4.98, "HUMBLE.": 6.52, "Unforgettable": 6.13}, {"d": "2017-06-19", "lbl": "06/17", "Shape of You": 7.22, "Despacito": 17.68, "Something Just Like This": 4.9, "HUMBLE.": 6.11, "Unforgettable": 6.48}, {"d": "2017-06-26", "lbl": "06/17", "Shape of You": 6.9, "Despacito": 16.83, "Something Just Like This": 4.72, "HUMBLE.": 5.16, "Unforgettable": 6.46}, {"d": "2017-07-03", "lbl": "07/17", "Shape of You": 6.66, "Despacito": 15.72, "Something Just Like This": 4.51, "HUMBLE.": 4.73, "Unforgettable": 6.32}, {"d": "2017-07-10", "lbl": "07/17", "Shape of You": 6.55, "Despacito": 15.44, "Something Just Like This": 4.46, "HUMBLE.": 4.4, "Unforgettable": 6.5}, {"d": "2017-07-17", "lbl": "07/17", "Shape of You": 6.27, "Despacito": 14.46, "Something Just Like This": 4.22, "HUMBLE.": 4.22, "Unforgettable": 7.2}, {"d": "2017-07-24", "lbl": "07/17", "Shape of You": 5.97, "Despacito": 12.95, "Something Just Like This": 3.9, "HUMBLE.": 3.92, "Unforgettable": 6.98}, {"d": "2017-07-31", "lbl": "07/17", "Shape of You": 5.81, "Despacito": 12.0, "Something Just Like This": 3.83, "HUMBLE.": 3.83, "Unforgettable": 6.86}, {"d": "2017-08-07", "lbl": "08/17", "Shape of You": 5.46, "Despacito": 11.04, "Something Just Like This": 3.6, "HUMBLE.": 3.62, "Unforgettable": 6.56}, {"d": "2017-08-14", "lbl": "08/17", "Shape of You": 5.36, "Despacito": 10.23, "Something Just Like This": 3.46, "HUMBLE.": 3.6, "Unforgettable": 6.52}, {"d": "2017-08-21", "lbl": "08/17", "Shape of You": 5.05, "Despacito": 9.19, "Something Just Like This": 3.14, "HUMBLE.": 3.36, "Unforgettable": 6.32}, {"d": "2017-08-28", "lbl": "08/17", "Shape of You": 5.05, "Despacito": 8.25, "Something Just Like This": 2.97, "HUMBLE.": 3.81, "Unforgettable": 6.16}, {"d": "2017-09-04", "lbl": "09/17", "Shape of You": 4.71, "Despacito": 7.49, "Something Just Like This": 2.89, "HUMBLE.": 3.4, "Unforgettable": 5.81}, {"d": "2017-09-11", "lbl": "09/17", "Shape of You": 4.36, "Despacito": 6.44, "Something Just Like This": 2.63, "HUMBLE.": 3.22, "Unforgettable": 5.57}, {"d": "2017-09-18", "lbl": "09/17", "Shape of You": 4.44, "Despacito": 6.08, "Something Just Like This": 2.59, "HUMBLE.": 3.22, "Unforgettable": 5.39}, {"d": "2017-09-25", "lbl": "09/17", "Shape of You": 4.3, "Despacito": 5.29, "Something Just Like This": 2.53, "HUMBLE.": 3.14, "Unforgettable": 5.25}, {"d": "2017-10-02", "lbl": "10/17", "Shape of You": 4.13, "Despacito": 4.91, "Something Just Like This": 2.49, "HUMBLE.": 3.01, "Unforgettable": 5.03}, {"d": "2017-10-09", "lbl": "10/17", "Shape of You": 4.09, "Despacito": 4.48, "Something Just Like This": 2.45, "HUMBLE.": 2.91, "Unforgettable": 4.32}, {"d": "2017-10-16", "lbl": "10/17", "Shape of You": 4.01, "Despacito": 4.22, "Something Just Like This": 2.21, "HUMBLE.": 2.82, "Unforgettable": 4.12}, {"d": "2017-10-23", "lbl": "10/17", "Shape of You": 3.97, "Despacito": 3.84, "Something Just Like This": 2.1, "HUMBLE.": 2.71, "Unforgettable": 3.97}, {"d": "2017-10-30", "lbl": "10/17", "Shape of You": 3.88, "Despacito": 3.64, "Something Just Like This": 2.03, "HUMBLE.": 2.62, "Unforgettable": 3.8}, {"d": "2017-11-06", "lbl": "11/17", "Shape of You": 3.7, "Despacito": 3.13, "Something Just Like This": 1.95, "HUMBLE.": 2.47, "Unforgettable": 3.47}, {"d": "2017-11-13", "lbl": "11/17", "Shape of You": 3.7, "Despacito": 3.0, "Something Just Like This": 1.96, "HUMBLE.": 2.37, "Unforgettable": 3.38}, {"d": "2017-11-20", "lbl": "11/17", "Shape of You": 3.74, "Despacito": 3.05, "Something Just Like This": 1.95, "HUMBLE.": 2.16, "Unforgettable": 3.29}, {"d": "2017-11-27", "lbl": "11/17", "Shape of You": 3.65, "Despacito": 2.59, "Something Just Like This": 1.86, "HUMBLE.": 1.95, "Unforgettable": 3.09}, {"d": "2017-12-04", "lbl": "12/17", "Shape of You": 3.61, "Despacito": 2.3, "Something Just Like This": 1.65, "HUMBLE.": 1.83, "Unforgettable": 2.83}, {"d": "2017-12-11", "lbl": "12/17", "Shape of You": 4.18, "Despacito": 2.97, "Something Just Like This": 2.15, "HUMBLE.": 2.66, "Unforgettable": 2.83}, {"d": "2017-12-18", "lbl": "12/17", "Shape of You": 4.07, "Despacito": 2.78, "Something Just Like This": 2.03, "HUMBLE.": 2.48, "Unforgettable": 2.49}, {"d": "2017-12-25", "lbl": "12/17", "Shape of You": 3.58, "Despacito": 2.95, "Something Just Like This": 1.38, "HUMBLE.": 1.64, "Unforgettable": 1.75}, {"d": "2018-01-01", "lbl": "01/18", "Shape of You": 4.87, "Despacito": 5.56, "Something Just Like This": 2.18, "HUMBLE.": 2.37, "Unforgettable": 2.54}, {"d": "2018-01-08", "lbl": "01/18", "Shape of You": 4.14, "Despacito": 2.76, "Something Just Like This": 2.02, "HUMBLE.": 2.52, "Unforgettable": 2.62}], "rawTable": [{"Date": "2017-01-06", "Shape of You": 12287078, "Despacito": "NaN", "HUMBLE.": "NaN"}, {"Date": "2017-02-05", "Shape of You": 13921836, "Despacito": 6954006, "HUMBLE.": "NaN"}, {"Date": "2017-03-07", "Shape of You": 17783792, "Despacito": 6489893, "HUMBLE.": "NaN"}, {"Date": "2017-04-06", "Shape of You": 12231223, "Despacito": 5948378, "HUMBLE.": 7720368}, {"Date": "2017-05-06", "Shape of You": 10555302, "Despacito": 21096685, "HUMBLE.": 8935434}, {"Date": "2017-06-08", "Shape of You": 8038934, "Despacito": 19146578, "HUMBLE.": 6893265}, {"Date": "2017-07-08", "Shape of You": 7083965, "Despacito": 17434310, "HUMBLE.": 4604028}, {"Date": "2017-08-07", "Shape of You": 5463623, "Despacito": 11038928, "HUMBLE.": 3620249}, {"Date": "2017-09-06", "Shape of You": 4760158, "Despacito": 7274460, "HUMBLE.": 3455123}, {"Date": "2017-10-06", "Shape of You": 4514154, "Despacito": 5298530, "HUMBLE.": 3375834}, {"Date": "2017-11-05", "Shape of You": 3567680, "Despacito": 3358109, "HUMBLE.": 2279612}, {"Date": "2017-12-05", "Shape of You": 4025974, "Despacito": 2862451, "HUMBLE.": 2094680}], "bar": [{"song": "Despacito", "avg": 9.17}, {"song": "Shape of You", "avg": 8.18}, {"song": "Unforgettable", "avg": 4.69}, {"song": "HUMBLE.", "avg": 4.65}, {"song": "Something Just Like This", "avg": 4.35}], "soyVals": [12.29, 13.19, 13.1, 14.51, 14.28, 14.37, 14.15, 14.54, 14.17, 12.89, 14.13, 14.16, 14.29, 14.25, 14.58, 14.1, 12.83, 14.1, 14.32, 14.51, 14.78, 15.51, 14.83, 13.06, 14.23, 14.82, 15.08, 15.19, 15.75, 15.47, 13.92, 14.26, 14.9, 15.1, 14.93, 15.55, 15.41, 13.68, 14.67, 15.01, 15.1, 15.13, 15.96, 15.7, 13.75, 14.37, 14.52, 14.62, 7.41, 15.5, 15.25, 13.15, 13.73, 14.1, 14.39, 14.64, 19.76, 19.19, 16.89, 8.92, 17.78, 17.46, 17.37, 17.68, 17.31, 15.27, 15.7, 15.43, 15.39, 15.32, 15.76, 15.52, 13.57, 13.97, 14.09, 14.11, 14.07, 14.74, 14.84, 12.78, 13.32, 13.35, 13.33, 13.28, 13.86, 13.62, 11.96, 12.3, 12.36, 12.27, 12.23, 13.04, 12.82, 11.29, 11.82, 11.74, 11.72, 11.96, 11.44, 11.04, 10.01, 10.77, 11.0, 10.77, 10.83, 11.32, 11.23, 9.74, 10.23, 10.42, 10.48, 10.22, 10.82, 10.84, 9.75, 9.59, 9.71, 9.89, 9.93, 10.52, 10.56, 9.17, 9.48, 9.7, 9.68, 9.56, 10.11, 10.08, 8.67, 9.08, 9.37, 9.29, 9.16, 9.69, 9.59, 8.1, 8.31, 8.48, 8.69, 8.75, 9.29, 8.97, 7.8, 7.97, 8.27, 8.38, 7.29, 7.56, 7.73, 7.99, 8.04, 8.35, 8.29, 7.21, 7.47, 7.65, 7.79, 7.79, 8.11, 8.12, 7.06, 7.22, 7.32, 7.32, 7.41, 7.79, 7.44, 6.46, 6.9, 6.96, 6.95, 6.98, 7.42, 7.29, 6.29, 6.66, 6.95, 6.89, 6.86, 7.17, 7.08, 6.19, 6.55, 6.59, 6.6, 6.67, 6.87, 6.68, 5.78, 6.27, 6.33, 6.32, 6.35, 6.58, 6.42, 5.59, 5.97, 6.08, 6.04, 6.14, 6.39, 6.22, 5.44, 5.81, 5.84, 5.82, 5.81, 6.01, 5.85, 5.16, 5.46, 5.5, 5.58, 5.61, 5.82, 5.69, 5.05, 5.36, 5.32, 5.34, 5.35, 5.61, 5.52, 4.88, 5.05, 5.19, 5.21, 5.19, 5.37, 5.4, 4.64, 5.05, 5.07, 5.07, 5.0, 5.21, 5.18, 4.57, 4.71, 4.7, 4.76, 4.83, 4.91, 4.81, 4.2, 4.36, 4.45, 4.49, 4.63, 4.86, 4.81, 4.22, 4.44, 4.45, 4.45, 4.51, 4.8, 4.81, 4.17, 4.3, 4.38, 4.43, 4.41, 4.61, 4.53, 3.91, 4.13, 4.24, 4.27, 4.25, 4.51, 4.5, 3.91, 4.09, 4.1, 4.13, 4.19, 4.44, 4.41, 3.88, 4.01, 4.05, 4.1, 4.12, 4.38, 4.31, 3.76, 3.97, 4.04, 4.09, 4.12, 4.31, 4.2, 3.67, 3.88, 3.93, 3.82, 3.94, 4.14, 4.04, 3.57, 3.7, 3.8, 3.86, 3.9, 4.16, 4.17, 3.66, 3.7, 3.83, 3.94, 3.91, 4.13, 4.11, 3.67, 3.74, 3.8, 3.89, 3.83, 3.93, 4.04, 3.61, 3.65, 3.75, 3.87, 3.89, 4.09, 3.97, 3.5, 3.61, 4.03, 4.49, 4.96, 4.92, 4.73, 4.09, 4.18, 4.3, 4.36, 4.37, 4.51, 4.46, 3.92, 4.07, 4.27, 4.44, 4.51, 4.52, 4.39, 4.12, 3.58, 3.87, 4.39, 4.53, 4.66, 4.71, 7.07, 4.87, 4.54, 4.6, 4.45, 4.49, 4.42, 4.01, 4.14, 4.17], "scSoySjlt": [[14.62, 0.22], [15.5, 9.5], [13.15, 7.89], [14.1, 9.03], [14.64, 9.29], [19.19, 8.39], [8.92, 4.11], [17.46, 8.37], [17.68, 8.7], [15.27, 7.49], [15.43, 8.04], [15.32, 8.15], [15.52, 7.97], [13.97, 7.48], [14.11, 7.7], [14.74, 8.02], [12.78, 6.92], [13.35, 7.69], [13.28, 7.72], [13.62, 7.77], [12.3, 7.42], [12.27, 7.57], [13.04, 9.74], [11.29, 8.08], [11.74, 8.59], [11.96, 8.55], [11.04, 7.45], [10.77, 7.48], [10.77, 7.61], [11.32, 7.82], [9.74, 6.5], [10.42, 7.22], [10.22, 7.14], [10.84, 7.23], [9.59, 6.6], [9.89, 6.93], [10.52, 7.24], [9.17, 6.08], [9.7, 6.69], [9.56, 6.66], [10.08, 6.68], [9.08, 6.28], [9.29, 6.02], [9.69, 6.1], [8.1, 5.14], [8.48, 5.58], [8.75, 5.78], [8.97, 5.7], [7.97, 5.25], [8.38, 5.26], [7.56, 5.21], [7.99, 5.4], [8.35, 5.56], [7.21, 4.66], [7.65, 5.1], [7.79, 5.24], [8.12, 5.25], [7.22, 4.9], [7.32, 4.99], [7.79, 5.22], [6.46, 4.25], [6.96, 4.76], [6.98, 4.74], [7.29, 4.77], [6.66, 4.51], [6.89, 4.79], [7.17, 4.94], [6.19, 4.11], [6.59, 4.48], [6.67, 4.56], [6.68, 4.48], [6.27, 4.22], [6.32, 4.2], [6.58, 4.32], [5.59, 3.59], [6.08, 3.97], [6.14, 4.01], [6.22, 3.98], [5.81, 3.83], [5.82, 3.84], [6.01, 3.95], [5.16, 3.3], [5.5, 3.62], [5.61, 3.7], [5.69, 3.61], [5.36, 3.46], [5.34, 3.43], [5.61, 3.51], [4.88, 2.93], [5.19, 3.22], [5.19, 3.2], [5.4, 3.18], [5.05, 2.97], [5.07, 3.1], [5.21, 3.22], [4.57, 2.71], [4.7, 2.88], [4.83, 2.87], [4.81, 2.79], [4.36, 2.63], [4.49, 2.73], [4.86, 2.9], [4.22, 2.41], [4.45, 2.61], [4.51, 2.66], [4.81, 2.7], [4.3, 2.53], [4.43, 2.63], [4.61, 2.81], [3.91, 2.31], [4.24, 2.55], [4.25, 2.57], [4.5, 2.61], [4.09, 2.45], [4.13, 2.39], [4.44, 2.43], [3.88, 2.06], [4.05, 2.25], [4.12, 2.29], [4.31, 2.25], [3.97, 2.1], [4.09, 2.18], [4.31, 2.24], [3.67, 1.88], [3.93, 2.03], [3.94, 2.05], [4.04, 2.05], [3.7, 1.95], [3.86, 2.09], [4.16, 2.2], [3.66, 1.84], [3.83, 2.02], [3.91, 2.07], [4.11, 2.05], [3.74, 1.95], [3.89, 2.03], [3.93, 1.97], [3.61, 1.75], [3.75, 1.93], [3.89, 1.99], [3.97, 1.68], [3.61, 1.65], [4.49, 2.29], [4.92, 2.57], [4.09, 2.01], [4.3, 2.24], [4.37, 2.25], [4.46, 2.11], [4.07, 2.03], [4.44, 2.17], [4.52, 1.96], [4.12, 1.48], [3.87, 1.95], [4.53, 2.38], [4.71, 2.51], [4.87, 2.18], [4.6, 2.36], [4.49, 2.41], [4.01, 1.91], [4.17, 2.06]], "scSoyDes": [[14.54, 0.28], [12.89, 1.29], [14.16, 2.18], [14.25, 2.89], [14.1, 3.85], [14.1, 4.22], [14.51, 4.98], [15.51, 5.79], [13.06, 5.29], [14.82, 6.42], [15.19, 7.15], [15.47, 7.96], [14.26, 7.12], [15.1, 7.65], [15.55, 8.04], [13.68, 7.1], [15.01, 7.35], [15.13, 7.44], [15.7, 7.96], [14.37, 6.88], [14.62, 7.07], [15.5, 7.72], [13.15, 6.54], [14.1, 6.89], [14.64, 7.12], [19.19, 7.58], [8.92, 3.21], [17.46, 6.48], [17.68, 7.15], [15.27, 6.48], [15.43, 6.53], [15.32, 6.74], [15.52, 7.54], [13.97, 6.26], [14.11, 6.27], [14.74, 6.91], [12.78, 6.17], [13.35, 6.29], [13.28, 6.49], [13.62, 6.89], [12.3, 5.68], [12.27, 5.87], [13.04, 6.53], [11.29, 5.68], [11.74, 5.88], [11.96, 6.33], [11.04, 5.62], [10.77, 10.24], [10.77, 14.53], [11.32, 18.08], [9.74, 15.59], [10.42, 17.79], [10.22, 18.15], [10.84, 20.27], [9.59, 18.37], [9.89, 19.32], [10.52, 21.17], [9.17, 17.9], [9.7, 19.77], [9.56, 20.02], [10.08, 21.61], [9.08, 19.75], [9.29, 20.38], [9.69, 22.17], [8.1, 19.29], [8.48, 20.21], [8.75, 21.62], [8.97, 22.74], [7.97, 19.12], [8.38, 21.34], [7.56, 18.58], [7.99, 19.09], [8.35, 20.41], [7.21, 18.06], [7.65, 18.25], [7.79, 18.86], [8.12, 20.36], [7.22, 17.68], [7.32, 18.27], [7.79, 19.7], [6.46, 16.32], [6.96, 16.83], [6.98, 16.74], [7.29, 18.1], [6.66, 15.72], [6.89, 16.23], [7.17, 17.41], [6.19, 15.21], [6.59, 15.49], [6.67, 15.7], [6.68, 16.55], [6.27, 14.46], [6.32, 14.53], [6.58, 15.29], [5.59, 12.9], [6.08, 13.08], [6.14, 13.0], [6.22, 13.67], [5.81, 12.0], [5.82, 11.97], [6.01, 12.57], [5.16, 10.97], [5.5, 11.03], [5.61, 11.08], [5.69, 11.54], [5.36, 10.23], [5.34, 10.11], [5.61, 10.63], [4.88, 9.35], [5.19, 9.35], [5.19, 9.11], [5.4, 9.83], [5.05, 8.25], [5.07, 8.29], [5.21, 8.85], [4.57, 7.63], [4.7, 7.3], [4.83, 7.32], [4.81, 7.68], [4.36, 6.44], [4.49, 6.37], [4.86, 6.9], [4.22, 6.22], [4.45, 5.85], [4.51, 5.8], [4.81, 6.46], [4.3, 5.29], [4.43, 5.41], [4.61, 5.89], [3.91, 5.05], [4.24, 4.8], [4.25, 5.02], [4.5, 5.61], [4.09, 4.48], [4.13, 4.43], [4.44, 4.86], [3.88, 4.53], [4.05, 4.2], [4.12, 4.18], [4.31, 4.68], [3.97, 3.84], [4.09, 3.98], [4.31, 4.33], [3.67, 3.8], [3.93, 3.89], [3.94, 3.7], [4.04, 4.02], [3.7, 3.13], [3.86, 3.19], [4.16, 3.56], [3.66, 3.23], [3.83, 3.11], [3.91, 3.18], [4.11, 3.92], [3.74, 3.05], [3.89, 3.12], [3.93, 3.06], [3.61, 2.81], [3.75, 2.64], [3.89, 2.66], [3.97, 2.97], [3.61, 2.3], [4.49, 3.36], [4.92, 4.09], [4.09, 3.14], [4.3, 3.23], [4.37, 3.33], [4.46, 3.49], [4.07, 2.78], [4.44, 3.15], [4.52, 3.34], [4.12, 3.08], [3.87, 3.01], [4.53, 3.5], [4.71, 3.91], [4.87, 5.56], [4.6, 3.89], [4.49, 3.45], [4.01, 3.02], [4.17, 2.79]], "scTimeSoy": [[0, 12.29], [2, 13.1], [4, 14.28], [6, 14.15], [8, 14.17], [10, 14.13], [12, 14.29], [14, 14.58], [16, 12.83], [18, 14.32], [20, 14.78], [22, 14.83], [24, 14.23], [26, 15.08], [28, 15.75], [30, 13.92], [32, 14.9], [34, 14.93], [36, 15.41], [38, 14.67], [40, 15.1], [42, 15.96], [44, 13.75], [46, 14.52], [48, 7.41], [50, 15.25], [52, 13.73], [54, 14.39], [56, 19.76], [58, 16.89], [60, 17.78], [62, 17.37], [64, 17.31], [66, 15.7], [68, 15.39], [70, 15.76], [72, 13.57], [74, 14.09], [76, 14.07], [78, 14.84], [80, 13.32], [82, 13.33], [84, 13.86], [86, 11.96], [88, 12.36], [90, 12.23], [92, 12.82], [94, 11.82], [96, 11.72], [98, 11.44], [100, 10.01], [102, 11.0], [104, 10.83], [106, 11.23], [108, 10.23], [110, 10.48], [112, 10.82], [114, 9.75], [116, 9.71], [118, 9.93], [120, 10.56], [122, 9.48], [124, 9.68], [126, 10.11], [128, 8.67], [130, 9.37], [132, 9.16], [134, 9.59], [136, 8.31], [138, 8.69], [140, 9.29], [142, 7.8], [144, 8.27], [146, 7.29], [148, 7.73], [150, 8.04], [152, 8.29], [154, 7.47], [156, 7.79], [158, 8.11], [160, 7.06], [162, 7.32], [164, 7.41], [166, 7.44], [168, 6.9], [170, 6.95], [172, 7.42], [174, 6.29], [176, 6.95], [178, 6.86], [180, 7.08], [182, 6.55], [184, 6.6], [186, 6.87], [188, 5.78], [190, 6.33], [192, 6.35], [194, 6.42], [196, 5.97], [198, 6.04], [200, 6.39], [202, 5.44], [204, 5.84], [206, 5.81], [208, 5.85], [210, 5.46], [212, 5.58], [214, 5.82], [216, 5.05], [218, 5.32], [220, 5.35], [222, 5.52], [224, 5.05], [226, 5.21], [228, 5.37], [230, 4.64], [232, 5.07], [234, 5.0], [236, 5.18], [238, 4.71], [240, 4.76], [242, 4.91], [244, 4.2], [246, 4.45], [248, 4.63], [250, 4.81], [252, 4.44], [254, 4.45], [256, 4.8], [258, 4.17], [260, 4.38], [262, 4.41], [264, 4.53], [266, 4.13], [268, 4.27], [270, 4.51], [272, 3.91], [274, 4.1], [276, 4.19], [278, 4.41], [280, 4.01], [282, 4.1], [284, 4.38], [286, 3.76], [288, 4.04], [290, 4.12], [292, 4.2], [294, 3.88], [296, 3.82], [298, 4.14], [300, 3.57], [302, 3.8], [304, 3.9], [306, 4.17], [308, 3.7], [310, 3.94], [312, 4.13], [314, 3.67], [316, 3.8], [318, 3.83], [320, 4.04], [322, 3.65], [324, 3.87], [326, 4.09], [328, 3.5], [330, 4.03], [332, 4.96], [334, 4.73], [336, 4.18], [338, 4.36], [340, 4.51], [342, 3.92], [344, 4.27], [346, 4.51], [348, 4.39], [350, 3.58], [352, 4.39], [354, 4.66], [356, 7.07], [358, 4.54], [360, 4.45], [362, 4.42], [364, 4.14]], "box": {"Shape of You": {"min": 3.5, "q1": 4.45, "med": 6.63, "q3": 11.92, "max": 19.76, "iqr": 7.47, "outliers": []}, "Despacito": {"min": 0.28, "q1": 4.19, "med": 6.89, "q3": 14.45, "max": 23.22, "iqr": 10.26, "outliers": []}, "HUMBLE.": {"min": 1.64, "q1": 2.78, "med": 3.63, "q3": 6.37, "max": 11.64, "iqr": 3.59, "outliers": [11.96, 11.97, 13.14]}}, "nanStats": {"keep": {"rows": 366, "soy_mean": 8.18, "des_mean": 9.17, "unfor_mean": 4.69}, "dropna": {"rows": 275, "soy_mean": 6.1, "des_mean": 10.09, "unfor_mean": 4.69}, "fillna0": {"rows": 366, "soy_mean": 8.18, "des_mean": 8.99, "unfor_mean": 3.52}}, "vn": [{"name": "Pham Nhat Vuong", "nw": 4.3, "age": 54, "ind": "Diversified"}, {"name": "Thi Phuong Thao Nguyen", "nw": 2.2, "age": 52, "ind": "Diversified"}, {"name": "Tran Dinh Long", "nw": 1.8, "age": 62, "ind": "Manufacturing"}, {"name": "Ho Hung Anh", "nw": 1.5, "age": 52, "ind": "Finance & Investments"}, {"name": "Tran Ba Duong & family", "nw": 1.5, "age": 63, "ind": "Automotive"}, {"name": "Nguyen Dang Quang", "nw": 1.3, "age": 59, "ind": "Food & Beverage"}], "top5Ind": [{"ind": "Finance & Investments", "cnt": 372}, {"ind": "Manufacturing", "cnt": 325}, {"ind": "Technology", "cnt": 313}, {"ind": "Fashion & Retail", "cnt": 266}, {"ind": "Food & Beverage", "cnt": 212}], "top5Nw": [{"ind": "Technology", "nw": 1871.0}, {"ind": "Fashion & Retail", "nw": 1698.8}, {"ind": "Finance & Investments", "nw": 1605.1}, {"ind": "Manufacturing", "nw": 1025.9}, {"ind": "Food & Beverage", "nw": 957.2}], "bilScatter": [[74, 211.0, "Bernard Arnault & family"], [51, 180.0, "Elon Musk"], [59, 114.0, "Jeff Bezos"], [78, 107.0, "Larry Ellison"], [92, 106.0, "Warren Buffett"], [87, 77.3, "Amancio Ortega"], [85, 45.1, "Phil Knight & family"], [30, 34.7, "Mark Mateschitz"], [84, 28.1, "Jim Simons"], [82, 24.2, "R. Budi Hartono"], [67, 21.6, "Leonid Mikhelson & family"], [55, 19.0, "Wang Wenyin"], [90, 17.4, "Donald Bren"], [76, 15.8, "Peter Woo"], [95, 14.3, "Goh Cheng Liang"], [71, 13.3, "Joseph Lau"], [82, 11.6, "Stephen Ross"], [58, 11.0, "Gong Hongjia & family"], [43, 10.2, "Mike Cannon-Brookes"], [74, 9.9, "Liu Yongxing"], [70, 9.6, "Rick Cohen & family"], [75, 9.3, "James Dyson"], [57, 9.0, "Wang Liping & family"], [79, 8.7, "Michael Otto"], [77, 8.4, "Nicky Oppenheimer & family"], [69, 8.1, "Laurent Dassault"], [52, 7.9, "Orlando Bravo"], [58, 7.8, "Yao Liangsong"], [67, 7.6, "Andrew Currie"], [52, 7.5, "Zhang Yong"], [55, 7.3, "Wang Laichun"], [66, 7.1, "Liang Wengen"], [58, 7.0, "Shapoor Mistry"], [59, 6.8, "Dannine Avara"], [61, 6.8, "Randa Duncan Williams"], [84, 6.7, "Edward Roski, Jr."], [63, 6.6, "Henry Nicholas, III."], [59, 6.4, "Jian Jun"], [85, 6.2, "Gustaf Douglas"], [53, 6.1, "Zhou Qunfei"], [85, 6.0, "Les Wexner & family"], [93, 5.7, "Arthur Irving"], [56, 5.6, "Li Ge"], [77, 5.5, "Piero Ferrari"], [68, 5.5, "Richard White"], [71, 5.4, "Renate Reimann-Haas"], [81, 5.3, "Ronald Wanek"], [74, 5.2, "Charles Simonyi"], [88, 5.1, "Hansjoerg Wyss"], [78, 5.0, "George Lucas"], [53, 4.9, "Jonathan Gray"], [79, 4.8, "Bernard Broermann"], [76, 4.7, "Gayle Benson"], [96, 4.6, "Charles Dolan & family"], [79, 4.6, "Issad Rebrab & family"], [71, 4.5, "Odd Reitan & family"], [81, 4.4, "Peter Grogg"], [91, 4.3, "Johnelle Hunt"], [66, 4.3, "Daniel Tsai"], [72, 4.2, "Dewi Kam"], [71, 4.2, "Tahir & family"], [56, 4.1, "Igor Kesaev"], [75, 4.0, "Elisabeth DeLuca & family"], [80, 4.0, "Isaac Perlmutter"], [65, 3.9, "Chen Dongsheng"], [56, 3.9, "Alfred Oetker"], [81, 3.8, "Barry Diller"], [73, 3.8, "Tsai Cheng-ta"], [60, 3.7, "Jim Kavanaugh"], [56, 3.7, "Wang Yanqing & family"], [80, 3.6, "Peter Kellogg"], [73, 3.6, "Juan Roig"], [76, 3.5, "Daniel D'Aniello"], [54, 3.5, "Leng Youbin"], [58, 3.5, "Xiao Yongming & family"], [64, 3.4, "Cho Jung-ho"], [65, 3.4, "Leena Tewari"], [68, 3.3, "Walter Faria"], [68, 3.3, "Naguib Sawiris"], [87, 3.2, "Luciano Benetton"], [67, 3.2, "Senapathy Gopalakrishnan"], [86, 3.2, "Roger Penske"], [53, 3.2, "Udo Tschira"], [77, 3.1, "Martin Ebner"], [59, 3.1, "Daniel Mate"], [35, 3.1, "Timur Turlov"], [73, 3.0, "William Conway, Jr."], [71, 3.0, "Friedrich Knapp"], [55, 3.0, "Erik Selin"], [65, 2.9, "Cao Longxiang & family"], [73, 2.9, "Donald Horton & family"], [50, 2.9, "God Nisanov"], [61, 2.9, "Zhang Wenzhong"], [81, 2.8, "Adi Godrej"], [50, 2.8, "Ranjan Pai"], [77, 2.7, "Jose Joao Abdalla Filho"], [63, 2.7, "N. Murray Edwards"], [92, 2.7, "Mustafa Rahmi Koc"], [64, 2.7, "Denis O'Brien"], [55, 2.7, "Alexander Skorobogatko"], [60, 2.6, "David Baszucki"], [79, 2.6, "John Dorrance, III."], [66, 2.6, "Mark Leonard & family"], [79, 2.6, "Nicholas Pritzker"], [52, 2.6, "Hongyi Zhou"], [75, 2.5, "Peggy Cherng"], [74, 2.5, "J. Tomilson Hill"], [34, 2.5, "Bobby Murphy"], [64, 2.5, "Byron Trott"], [45, 2.4, "Otto Philipp Braun"], [68, 2.4, "Kwek Leng Kee"], [67, 2.4, "Hans Sy"], [66, 2.3, "Lee Bass"], [61, 2.3, "John Fisher"], [88, 2.3, "Kishore Mariwala"], [78, 2.3, "Alberto Siccardi & family"], [57, 2.3, "Xu Shugen"], [72, 2.2, "Dermot Desmond"], [73, 2.2, "James Jannard"], [52, 2.2, "Thi Phuong Thao Nguyen"], [55, 2.2, "Jeffrey Soffer"], [78, 2.2, "Wang Zhenghua"], [91, 2.1, "William Boyd & family"], [65, 2.1, "Paul Foster"], [80, 2.1, "Douglas Hsu"], [49, 2.1, "Sergey Lomakin"], [62, 2.1, "Victor Pinchuk"], [55, 2.1, "Alexander Svetakov"], [57, 2.1, "Yu Qibing & family"], [71, 2.0, "Phongthep Chiaravanont"], [77, 2.0, "Diane Kemper"], [59, 2.0, "Cunhui Nan"], [30, 2.0, "Michal Strnad"], [48, 2.0, "Hongfei Zhao"], [52, 1.9, "Huxiong Chen"], [59, 1.9, "Guo Zhenyu & family"], [85, 1.9, "James Leprino"], [66, 1.9, "Ren Jianhua"], [90, 1.9, "Vardis Vardinoyannis & family"], [75, 1.8, "Faisal Bin Qassim Al Thani"], [68, 1.8, "John de Mol"], [57, 1.8, "Lei Jin"], [74, 1.8, "Gary Michelson"], [76, 1.8, "Krit Ratanarak"], [46, 1.8, "Riaz Valani"], [60, 1.8, "Alan Zekelman"], [53, 1.7, "Keith Dunleavy & family"], [64, 1.7, "Ilkka Herlin"], [53, 1.7, "Lai Jianfa"], [74, 1.7, "Meng Qingshan & family"], [58, 1.7, "Keiichi Shibahara"], [49, 1.7, "Xu Bingzhong"], [66, 1.6, "Louis Bacon"], [65, 1.6, "Tench Coxe"], [73, 1.6, "Sue Gross"], [73, 1.6, "Pyotr Kondrashev"], [57, 1.6, "Jim McKelvey"], [49, 1.6, "Shang Xiaobo & family"], [57, 1.6, "Wang Changtian"], [64, 1.6, "Xue Xiangdong & family"], [68, 1.5, "Hamdi Akin & family"], [61, 1.5, "Safra Catz"], [78, 1.5, "G. Gnanalingam"], [57, 1.5, "Rajeev Juneja"], [59, 1.5, "Li Jiaquan"], [78, 1.5, "Robert Mouawad"], [52, 1.5, "Christopher Rokos"], [56, 1.5, "Sergei Studennikov & family"], [54, 1.5, "Wang Junmin"], [52, 1.4, "Nigel Austin"], [97, 1.4, "John Farber"], [81, 1.4, "Daniel Hirschfeld"], [70, 1.4, "Kwee Liong Seen"], [69, 1.4, "K.C. Liu"], [57, 1.4, "Marius Nacht"], [35, 1.4, "Rihanna"], [57, 1.4, "Dilip Surana"], [43, 1.4, "Swift Xie"], [63, 1.4, "Boris Zingarevich"], [90, 1.3, "Othman Benjelloun & family"], [77, 1.3, "Alberto Cortina"], [87, 1.3, "Marvy Finger"], [101, 1.3, "George Joseph"], [73, 1.3, "Art Levinson"], [57, 1.3, "Yves-Loic Martin"], [65, 1.3, "P.V. Ramprasad Reddy"], [50, 1.3, "Denis Shtengelov"], [54, 1.3, "Junjin Wang"], [49, 1.3, "Kostyantin Zhevago"], [86, 1.2, "Thomas Bailey"], [52, 1.2, "Ding Shui Po"], [56, 1.2, "Balkrishan Goenka"], [66, 1.2, "Shirley Kao"], [59, 1.2, "Zhen Li & family"], [66, 1.2, "Jeffrey Michael & family"], [82, 1.2, "Murdaya Poo"], [43, 1.2, "Sytse 'Sid' Sijbrandij"], [70, 1.2, "Tony Tan Caktiong"], [87, 1.2, "J. Wayne Weaver"], [61, 1.2, "Xu Yuejuan"], [84, 1.1, "Prem Kumar Arora"], [60, 1.1, "Cao Kejian"], [87, 1.1, "Shlomo Eliahu"], [60, 1.1, "David Golub"], [57, 1.1, "Jonas Kamprad"], [78, 1.1, "Manuel Lao Hernández"], [68, 1.1, "Renu Munjal"], [42, 1.1, "Paul Sciarra"], [77, 1.1, "Tang Aoqi & family"], [53, 1.1, "Wu Kaiting"], [58, 1.1, "Kapeng Zhang"], [33, 1.0, "Ludwig Theodor Braun"], [57, 1.0, "John Christodoulou"], [52, 1.0, "Clelia Haji-Ioannou"], [56, 1.0, "Johan Johannson"], [82, 1.0, "Richard Kurtz"], [77, 1.0, "Stanley Motta"], [77, 1.0, "David Tran & family"], [59, 1.0, "Xu Gang"]], "bilBox": {"Technology": {"min": 28.0, "q1": 48.0, "med": 57.0, "q3": 67.0, "max": 94.0, "outliers": []}, "Finance & Investments": {"min": 35.0, "q1": 56.0, "med": 65.0, "q3": 75.0, "max": 101.0, "outliers": []}}};
+const SONG_COLORS = {
+  'Shape of You': '#1DB954',
+  'Despacito': '#2E86AB',
+  'Something Just Like This': '#F59E0B',
+  'HUMBLE.': '#DC2626',
+  'Unforgettable': '#7C3AED'
+};
+
+// ==================== UTILITIES ====================
+function el(tag, attrs, text) {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const k in attrs) n.setAttribute(k, attrs[k]);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+function showTip(e, html) {
+  const t = document.getElementById('tooltip');
+  t.innerHTML = html;
+  t.style.display = 'block';
+  t.style.left = Math.min(window.innerWidth - 220, e.clientX + 12) + 'px';
+  t.style.top = Math.max(10, e.clientY - 36) + 'px';
+}
+function hideTip() { document.getElementById('tooltip').style.display = 'none'; }
+function toggleEl(id) {
+  const x = document.getElementById(id);
+  x.style.display = (x.style.display === 'none' || !x.style.display) ? 'block' : 'none';
+}
+function copyText(id, btn) {
+  const txt = document.getElementById(id).innerText;
+  const done = () => {
+    const old = btn.innerText;
+    btn.innerText = '✓ Đã sao chép!';
+    setTimeout(() => btn.innerText = old, 1500);
+  };
+  const fallbackCopy = () => {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
+}
+function makeColabCell(codeHtml, rawCode, outputHtml, idSuffix) {
+  const cid = 'code-raw-' + idSuffix;
+  return `
+  <div class="colab-cell">
+    <div class="colab-bar">
+      <span class="colab-brand"><span class="colab-logo">CO</span> Google Colab — Python 3</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="status-${idSuffix}" class="colab-status"></span>
+        <button class="btn btn-outline btn-sm" style="padding:2px 8px;font-size:11.5px;" onclick="copyText('${cid}', this)">Sao chép</button>
+      </div>
+    </div>
+    <div class="colab-input">
+      <button class="colab-play" title="Chạy cell" onclick="runColabCell(this, 'status-${idSuffix}')">▶</button>
+      <div class="colab-code">${codeHtml}</div>
+      <div id="${cid}" style="display:none;">${rawCode.replace(/</g,'&lt;')}</div>
+    </div>
+    ${outputHtml ? `<div class="colab-output">${outputHtml}</div>` : ''}
+  </div>`;
+}
+function runColabCell(btn, statusId) {
+  btn.classList.add('ran');
+  btn.textContent = '✓';
+  document.getElementById(statusId).textContent = '✓ Đã chạy (0s)';
+}
+
+// ==================== NAVIGATION ====================
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ==================== TAB 1: DATA CLEANING ====================
+const CLEAN_STEPS = {
+  info: {
+    codeHtml: `<span class="fn">df</span>.<span class="fn">info</span>()`,
+    rawCode: `df.info()`,
+    outputHtml: `&lt;class 'pandas.core.frame.DataFrame'&gt;
+RangeIndex: 366 entries, 0 to 365
+Data columns (total 6 columns):
+ #   Column                    Non-Null Count  Dtype  
+---  ------                    --------------  -----  
+ 0   Date                      366 non-null    <span class="hl-warn">object</span> 
+ 1   Shape of You              366 non-null    int64  
+ 2   Despacito                 359 non-null    float64
+ 3   Something Just Like This  319 non-null    float64
+ 4   HUMBLE.                   282 non-null    float64
+ 5   Unforgettable             275 non-null    float64`,
+    see: `Bảng có <strong>366 dòng, 6 cột</strong>. Cột <code>Date</code> đang có kiểu dữ liệu là <strong><code>object</code></strong> (chuỗi văn bản), còn 4 cột bài hát sau có số dòng <code>non-null</code> ít hơn 366.`,
+    conclude: `Vì cột <code>Date</code> đang là chuỗi văn bản nên Python chưa hiểu đó là mốc thời gian liên tục (khi vẽ biểu đồ đường sẽ khó sắp xếp đúng thứ tự ngày tháng).`,
+    solve: `Chuyển cột <code>Date</code> sang kiểu ngày tháng <code>datetime</code> và sắp xếp tăng dần theo thời gian:` +
+      makeColabCell(
+        `df[<span class="str">'Date'</span>] = pd.<span class="fn">to_datetime</span>(df[<span class="str">'Date'</span>])
+df = df.<span class="fn">sort_values</span>(<span class="str">'Date'</span>)
+df.<span class="fn">info</span>()`,
+        `df['Date'] = pd.to_datetime(df['Date'])
+df = df.sort_values('Date')
+df.info()`,
+        `0   Date   366 non-null   <span class="hl-ok">datetime64[ns]</span>`, 'sol-info'
+      )
+  },
+  dup: {
+    codeHtml: `<span class="fn">print</span>(<span class="str">"Số dòng trùng lặp:"</span>, df.<span class="fn">duplicated</span>().<span class="fn">sum</span>())
+df.<span class="fn">describe</span>().<span class="fn">round</span>(<span class="num">0</span>)`,
+    rawCode: `print("Số dòng trùng lặp:", df.duplicated().sum())
+df.describe().round(0)`,
+    outputHtml: `Số dòng trùng lặp: <span class="hl-ok">0</span>
+
+       Shape of You   Despacito  Something Just...     HUMBLE.  Unforgettable
+count         366.0       359.0              319.0       282.0          275.0
+mean      8180297.0   9165803.0          4345637.0   4649801.0      4687821.0
+min       3497682.0    275178.0           215591.0   1638493.0       308838.0
+50%       6631300.0   6889959.0          3704051.0   3629818.0      4772899.0
+max      19764743.0  23218176.0          9736931.0  13144960.0      7483165.0`,
+    see: `Số dòng trùng lặp bằng <strong>0</strong>. Giá trị <code>min</code> của tất cả các bài hát đều là số dương (&gt; 0), không có giá trị âm bất thường. Đỉnh cao nhất thuộc về <em>Despacito</em> (~23.2 triệu lượt/ngày).`,
+    conclude: `Dữ liệu sạch về mặt trùng lặp và miền giá trị hợp lệ (không có lượt nghe âm hay lỗi nhập liệu vô lý).`,
+    solve: `Không cần xóa dòng trùng lặp. Ghi nhớ mốc trung bình và trung vị (50%) để đối chiếu khi vẽ Histogram và Box Plot ở Phần 2.`
+  },
+  null: {
+    codeHtml: `df.<span class="fn">isnull</span>().<span class="fn">sum</span>()`,
+    rawCode: `df.isnull().sum()`,
+    outputHtml: `Date                         0
+Shape of You                 0
+Despacito                    <span class="hl-warn">7</span>
+Something Just Like This    <span class="hl-warn">47</span>
+HUMBLE.                     <span class="hl-warn">84</span>
+Unforgettable               <span class="hl-warn">91</span>`,
+    see: `4 bài hát sau có nhiều giá trị bị thiếu (<code>NaN</code>) tập trung ngay ở những tháng đầu năm 2017 (từ 7 đến 91 ngày).`,
+    conclude: `Đây <strong>không phải lỗi thu thập dữ liệu</strong>, mà vì tại thời điểm đầu năm 2017 các bài hát này <strong>chưa được phát hành</strong> trên Spotify!`,
+    solve: `<strong>KHÔNG dùng <code>dropna()</code></strong> (mất 91 ngày dữ liệu của <em>Shape of You</em>) và <strong>KHÔNG dùng <code>fillna(0)</code></strong> (tạo số 0 ảo kéo tụt trung bình). Giữ nguyên <code>NaN</code> để Matplotlib tự bỏ qua an toàn; chỉ dùng <code>.dropna()</code> riêng cho từng cột khi vẽ Box Plot.`
+  }
+};
+
+function switchCleanStep(key, btn) {
+  document.querySelectorAll('#tab1 .sub-nav .pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const s = CLEAN_STEPS[key];
+  document.getElementById('clean-left').innerHTML = makeColabCell(s.codeHtml, s.rawCode, s.outputHtml, 'clean-' + key);
+  document.getElementById('clean-right').innerHTML = `
+    <div class="reveal-box">
+      <div class="reveal-header"><span class="reveal-title">1. Ta thấy gì?</span><button class="btn btn-outline btn-sm" onclick="toggleReveal(this)">Xem</button></div>
+      <div class="reveal-body">${s.see}</div>
+    </div>
+    <div class="reveal-box">
+      <div class="reveal-header"><span class="reveal-title">2. Ta kết luận được gì?</span><button class="btn btn-outline btn-sm" onclick="toggleReveal(this)">Xem</button></div>
+      <div class="reveal-body">${s.conclude}</div>
+    </div>
+    <div class="reveal-box">
+      <div class="reveal-header"><span class="reveal-title">3. Giải pháp là gì?</span><button class="btn btn-outline btn-sm" onclick="toggleReveal(this)">Xem</button></div>
+      <div class="reveal-body">${s.solve}</div>
+    </div>`;
+  document.getElementById('nan-simulator').style.display = (key === 'null') ? 'block' : 'none';
+  if (key === 'null') renderNanSim('keep');
+}
+function toggleReveal(btn) {
+  const body = btn.parentElement.nextElementSibling;
+  body.classList.toggle('open');
+  btn.textContent = body.classList.contains('open') ? 'Ẩn' : 'Xem';
+}
+function toggleAllReveals(show) {
+  document.querySelectorAll('#clean-right .reveal-box').forEach(box => {
+    const body = box.querySelector('.reveal-body');
+    const btn = box.querySelector('button');
+    body.classList.toggle('open', show);
+    btn.textContent = show ? 'Ẩn' : 'Xem';
+  });
+}
+function renderNanSim(mode) {
+  ['keep', 'dropna', 'fillna0'].forEach(m => {
+    document.getElementById('nan-btn-' + m).classList.toggle('active', m === mode);
+  });
+  const st = D.nanStats[mode];
+  const msgMap = {
+    keep: `<div class="callout green"><strong>Cách đúng (Giữ nguyên NaN):</strong> Bảo toàn toàn bộ 366 ngày dữ liệu. Lượt nghe trung bình của mỗi bài phản ánh đúng thực tế trong những ngày bài hát đã phát hành.</div>`,
+    dropna: `<div class="callout red"><strong>Hậu quả khi dùng df.dropna():</strong> Mất trắng <strong>91 ngày đầu năm</strong>! Trung bình của <em>Shape of You</em> bị kéo tụt từ <strong>8.18M xuống chỉ còn 6.10M</strong> vì mất đúng giai đoạn đỉnh cao nhất!</div>`,
+    fillna0: `<div class="callout red"><strong>Hậu quả khi dùng df.fillna(0):</strong> Tạo ra 91 ngày có lượt nghe bằng 0 ảo! Trung bình của <em>Unforgettable</em> bị kéo sai từ <strong>4.69M xuống còn 3.52M</strong> và làm méo hoàn toàn phân phối Histogram.</div>`
+  };
+  document.getElementById('nan-sim-output').innerHTML = `
+    <div class="stat-row">
+      <div class="stat-card"><div class="stat-val">${st.rows}</div><div class="stat-lbl">Số ngày giữ lại</div></div>
+      <div class="stat-card"><div class="stat-val">${st.soy_mean}M</div><div class="stat-lbl">TB Shape of You</div></div>
+      <div class="stat-card"><div class="stat-val">${st.des_mean}M</div><div class="stat-lbl">TB Despacito</div></div>
+      <div class="stat-card"><div class="stat-val">${st.unfor_mean}M</div><div class="stat-lbl">TB Unforgettable</div></div>
+    </div>${msgMap[mode]}`;
+}
+
+// ==================== TAB 2: 5 CORE CHARTS ====================
+function switchChart(id, btn) {
+  document.querySelectorAll('.chart-section').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('#tab2 > .sub-nav .pill-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).style.display = 'block';
+  if (btn) btn.classList.add('active');
+}
+
+// 0. Why Charts?
+function initWhy() {
+  let rows = D.rawTable.map(r => `<tr><td>${r.Date}</td><td>${r['Shape of You'].toLocaleString()}</td><td>${typeof r.Despacito==='number'?r.Despacito.toLocaleString():'NaN'}</td><td>${typeof r['HUMBLE.']==='number'?r['HUMBLE.'].toLocaleString():'NaN'}</td></tr>`).join('');
+  document.getElementById('why-table-view').innerHTML = `
+    <div class="table-wrap"><table class="data-tbl">
+      <thead><tr><th>Date</th><th>Shape of You</th><th>Despacito</th><th>HUMBLE.</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <p style="font-size:12.5px; color:var(--muted); margin-top:6px;"><em>(Trích 12 dòng đại diện trong tổng số 366 dòng của spotify.csv)</em></p>`;
+  drawLineSVG('svg-why', ['Shape of You', 'Despacito', 'HUMBLE.'], true);
+}
+function toggleWhyMode(mode) {
+  document.getElementById('why-table-view').style.display = mode === 'table' ? 'block' : 'none';
+  document.getElementById('why-chart-view').style.display = mode === 'chart' ? 'block' : 'none';
+}
+
+// 1. Line Chart
+let activeLineSongs = new Set(['Shape of You', 'Despacito', 'HUMBLE.']);
+function initLineControls() {
+  const box = document.getElementById('line-toggles');
+  box.innerHTML = '<span style="font-size:13px;font-weight:700;color:var(--navy);">Chọn bài hát:</span>';
+  Object.keys(SONG_COLORS).forEach(s => {
+    const b = document.createElement('button');
+    b.className = 'pill-btn' + (activeLineSongs.has(s) ? ' active' : '');
+    b.style.padding = '5px 11px'; b.style.fontSize = '12.5px';
+    b.innerHTML = `<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${SONG_COLORS[s]};margin-right:5px;"></span>${s}`;
+    b.onclick = () => {
+      if (activeLineSongs.has(s) && activeLineSongs.size > 1) activeLineSongs.delete(s);
+      else activeLineSongs.add(s);
+      initLineControls();
+      drawLineSVG('svg-line', Array.from(activeLineSongs), false);
+    };
+    box.appendChild(b);
+  });
+}
+
+function drawLineSVG(svgId, songList, annotate) {
+  const svg = document.getElementById(svgId);
+  svg.innerHTML = '';
+  const W = 760, H = 330, pad = { l: 55, r: 24, t: 28, b: 42 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  const maxY = 25;
+  const xPos = i => pad.l + (i / (D.line.length - 1)) * cw;
+  const yPos = v => pad.t + ch - (v / maxY) * ch;
+
+  // Grid & Y labels
+  for (let y = 0; y <= 25; y += 5) {
+    const py = yPos(y);
+    svg.appendChild(el('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-dasharray': y ? '3,3' : '0' }));
+    svg.appendChild(el('text', { x: pad.l - 8, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748B' }, y + 'M'));
+  }
+  // X labels
+  for (let i = 0; i < D.line.length; i += 8) {
+    const px = xPos(i);
+    svg.appendChild(el('text', { x: px, y: H - 14, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748B' }, D.line[i].lbl));
+  }
+  svg.appendChild(el('text', { x: W / 2, y: 16, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, 'Lượt nghe mỗi ngày trên Spotify (2017 - 2018)'));
+
+  songList.forEach(s => {
+    let dPath = '', started = false;
+    D.line.forEach((pt, i) => {
+      if (pt[s] !== null) {
+        dPath += (started ? ' L ' : 'M ') + xPos(i).toFixed(1) + ' ' + yPos(pt[s]).toFixed(1);
+        started = true;
+      }
+    });
+    svg.appendChild(el('path', { d: dPath, fill: 'none', stroke: SONG_COLORS[s], 'stroke-width': 2.6, 'stroke-linejoin': 'round' }));
+    D.line.forEach((pt, i) => {
+      if (pt[s] !== null && i % 2 === 0) {
+        const c = el('circle', { cx: xPos(i), cy: yPos(pt[s]), r: 3.5, fill: SONG_COLORS[s], stroke: '#fff', 'stroke-width': 1, style: 'cursor:pointer' });
+        c.onmousemove = e => showTip(e, `<strong>${s}</strong><br>Ngày: ${pt.d}<br>Lượt nghe: <strong>${pt[s]} triệu</strong>`);
+        c.onmouseleave = hideTip;
+        svg.appendChild(c);
+      }
+    });
+  });
+
+  if (annotate) {
+    // Highlight Despacito peak (2017-05-26)
+    const peakIdx = D.line.reduce((best, p, i) => (p.Despacito > (D.line[best].Despacito || 0) ? i : best), 0);
+    const px = xPos(peakIdx), py = yPos(D.line[peakIdx].Despacito);
+    svg.appendChild(el('circle', { cx: px, cy: py, r: 7, fill: 'none', stroke: '#DC2626', 'stroke-width': 2.5 }));
+    svg.appendChild(el('text', { x: px + 10, y: py + 4, 'font-size': 11.5, 'font-weight': 700, fill: '#DC2626' }, 'Đỉnh Despacito (~23.2M, 26/05/17)'));
+  }
+}
+
+// 2. Bar Chart
+function drawBarSVG(svgId, mode) {
+  const svg = document.getElementById(svgId);
+  svg.innerHTML = '';
+  const W = 760, H = 310, pad = { l: 55, r: 24, t: 30, b: 56 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  const maxY = 11;
+  const yPos = v => pad.t + ch - (v / maxY) * ch;
+
+  for (let y = 0; y <= 10; y += 2) {
+    const py = yPos(y);
+    svg.appendChild(el('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-dasharray': y ? '3,3' : '0' }));
+    svg.appendChild(el('text', { x: pad.l - 8, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748B' }, y + 'M'));
+  }
+  svg.appendChild(el('text', { x: W / 2, y: 18, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, 'Lượt nghe trung bình mỗi ngày của 5 bài hát (Triệu lượt)'));
+
+  const step = cw / D.bar.length;
+  let linePts = '';
+  D.bar.forEach((d, i) => {
+    const cx = pad.l + step * i + step / 2;
+    const py = yPos(d.avg);
+    if (mode === 'bar') {
+      const bw = Math.min(72, step * 0.56);
+      const rect = el('rect', { x: cx - bw / 2, y: py, width: bw, height: yPos(0) - py, fill: SONG_COLORS[d.song], rx: 5, style: 'cursor:pointer' });
+      rect.onmousemove = e => showTip(e, `<strong>${d.song}</strong><br>Trung bình: <strong>${d.avg} triệu/ngày</strong>`);
+      rect.onmouseleave = hideTip;
+      svg.appendChild(rect);
+    } else {
+      linePts += (i === 0 ? 'M ' : ' L ') + cx + ' ' + py;
+    }
+    svg.appendChild(el('text', { x: cx, y: py - 7, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1E293B' }, d.avg + 'M'));
+    const lbl = d.song.length > 16 ? d.song.slice(0, 15) + '…' : d.song;
+    svg.appendChild(el('text', { x: cx, y: H - 22, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#334155', 'font-weight': 600 }, lbl));
+  });
+  if (mode === 'line') {
+    svg.appendChild(el('path', { d: linePts, fill: 'none', stroke: '#DC2626', 'stroke-width': 3, 'stroke-dasharray': '6,4' }));
+    D.bar.forEach((d, i) => {
+      const cx = pad.l + step * i + step / 2;
+      svg.appendChild(el('circle', { cx, cy: yPos(d.avg), r: 5.5, fill: '#DC2626', stroke: '#fff', 'stroke-width': 2 }));
+    });
+  }
+}
+
+function renderBarChart(mode) {
+  document.getElementById('bar-mode-bar').className = mode === 'bar' ? 'btn btn-navy btn-sm' : 'btn btn-outline btn-sm';
+  document.getElementById('bar-mode-line').className = mode === 'line' ? 'btn btn-danger btn-sm' : 'btn btn-outline btn-sm';
+  document.getElementById('bar-warning').style.display = mode === 'line' ? 'block' : 'none';
+  drawBarSVG('svg-bar', mode);
+}
+
+// 3. Histogram
+function renderHistogram(bins) {
+  bins = parseInt(bins);
+  document.getElementById('bins-val').textContent = bins;
+  const svg = document.getElementById('svg-hist');
+  svg.innerHTML = '';
+  const W = 760, H = 310, pad = { l: 55, r: 24, t: 30, b: 44 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+
+  const minV = 3.0, maxV = 20.0;
+  const bwVal = (maxV - minV) / bins;
+  const counts = new Array(bins).fill(0);
+  D.soyVals.forEach(v => {
+    let idx = Math.floor((v - minV) / bwVal);
+    if (idx >= bins) idx = bins - 1;
+    if (idx < 0) idx = 0;
+    counts[idx]++;
+  });
+  const maxC = Math.max(...counts) * 1.15;
+  const xPos = v => pad.l + ((v - minV) / (maxV - minV)) * cw;
+  const yPos = c => pad.t + ch - (c / maxC) * ch;
+
+  for (let i = 0; i <= 4; i++) {
+    const val = Math.round((maxC / 4) * i);
+    const py = yPos(val);
+    svg.appendChild(el('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-dasharray': i ? '3,3' : '0' }));
+    svg.appendChild(el('text', { x: pad.l - 8, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748B' }, val));
+  }
+  for (let v = 4; v <= 20; v += 2) {
+    svg.appendChild(el('text', { x: xPos(v), y: H - 14, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748B' }, v + 'M'));
+  }
+  svg.appendChild(el('text', { x: W / 2, y: 18, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, `Phân phối lượt nghe mỗi ngày của Shape of You (bins = ${bins})`));
+
+  counts.forEach((c, i) => {
+    const x0 = xPos(minV + i * bwVal);
+    const x1 = xPos(minV + (i + 1) * bwVal);
+    const py = yPos(c);
+    const rect = el('rect', { x: x0, y: py, width: Math.max(1, x1 - x0 - 1), height: yPos(0) - py, fill: '#1DB954', opacity: 0.82, stroke: '#0F5132', 'stroke-width': 0.8, style: 'cursor:pointer' });
+    rect.onmousemove = e => showTip(e, `Khoảng: <strong>${(minV + i*bwVal).toFixed(1)}M – ${(minV + (i+1)*bwVal).toFixed(1)}M</strong><br>Tần suất: <strong>${c} ngày</strong>`);
+    rect.onmouseleave = hideTip;
+    svg.appendChild(rect);
+  });
+
+  // Mean (8.18) & Median (6.63) lines
+  const mx = xPos(8.18), medx = xPos(6.63);
+  svg.appendChild(el('line', { x1: mx, y1: pad.t, x2: mx, y2: yPos(0), stroke: '#DC2626', 'stroke-width': 2.2, 'stroke-dasharray': '5,4' }));
+  svg.appendChild(el('text', { x: mx + 5, y: pad.t + 14, 'font-size': 11.5, 'font-weight': 700, fill: '#DC2626' }, 'Trung bình: 8.18M'));
+  svg.appendChild(el('line', { x1: medx, y1: pad.t, x2: medx, y2: yPos(0), stroke: '#1D4ED8', 'stroke-width': 2.2 }));
+  svg.appendChild(el('text', { x: medx + 5, y: pad.t + 30, 'font-size': 11.5, 'font-weight': 700, fill: '#1D4ED8' }, 'Trung vị: 6.63M'));
+}
+
+// 4. Scatter Plot & Correlation + Interactive Sandbox
+let scatterMode = 'sjlt';
+let showTrend = true;
+let predictDay = 300;
+let customPts = [[2, 2.3], [3, 3.1], [4, 4.4], [5, 4.8], [6, 6.2], [7, 6.9], [8, 8.1]];
+
+function calcReg(pts) {
+  const n = pts.length;
+  if (n < 2) return { r: 0, a: 0, b: 0 };
+  let sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+  pts.forEach(([x, y]) => { sx += x; sy += y; sxx += x*x; syy += y*y; sxy += x*y; });
+  const num = n * sxy - sx * sy;
+  const denX = n * sxx - sx * sx;
+  const denY = n * syy - sy * sy;
+  const r = (denX <= 0 || denY <= 0) ? 0 : num / Math.sqrt(denX * denY);
+  const a = denX === 0 ? 0 : num / denX;
+  const b = (sy - a * sx) / n;
+  return { r, a, b };
+}
+
+const FULL_SCATTER_R = { sjlt: 0.930, des: 0.111, time: -0.920 };
+
+function clipLineToBox(a, b, xMin, xMax, yMin, yMax) {
+  const eps = 1e-9;
+  const pts = [];
+  const add = (x, y) => {
+    if (x >= xMin - eps && x <= xMax + eps && y >= yMin - eps && y <= yMax + eps) {
+      const cx = Math.max(xMin, Math.min(xMax, x));
+      const cy = Math.max(yMin, Math.min(yMax, y));
+      if (!pts.some(([px, py]) => Math.hypot(px - cx, py - cy) < 1e-6)) {
+        pts.push([cx, cy]);
+      }
+    }
+  };
+  add(xMin, a * xMin + b);
+  add(xMax, a * xMax + b);
+  if (Math.abs(a) > eps) {
+    add((yMin - b) / a, yMin);
+    add((yMax - b) / a, yMax);
+  }
+  if (pts.length < 2) return null;
+  pts.sort((p, q) => p[0] - q[0] || p[1] - q[1]);
+  return [pts[0], pts[pts.length - 1]];
+}
+
+function setScatterMode(mode, btn) {
+  scatterMode = mode;
+  document.querySelectorAll('#c-scatter .sub-nav .pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderScatterControls();
+  renderScatterChart();
+  updateScatterCode(scatterMode);
+}
+
+function renderScatterControls() {
+  const ctrl = document.getElementById('scatter-extra-controls');
+  if (scatterMode === 'sjlt') {
+    ctrl.innerHTML = `<span style="font-size:13px;color:var(--muted);">Quan sát: Khi X tăng thì Y có xu hướng tăng rất chặt theo đường thẳng.</span>`;
+  } else if (scatterMode === 'des') {
+    ctrl.innerHTML = `<span style="font-size:13px;color:var(--muted);">Quan sát: Đám mây điểm tản mát, không bám theo một đường thẳng duy nhất.</span>`;
+  } else if (scatterMode === 'time') {
+    ctrl.innerHTML = `
+      <label style="font-size:13.5px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:6px;">
+        <input type="checkbox" ${showTrend?'checked':''} onchange="showTrend=this.checked;renderScatterChart()"> Hiện đường xu hướng (y = ax + b)
+      </label>
+      <label style="font-size:13.5px;font-weight:600;color:var(--navy);margin-left:10px;">
+        Thử dự đoán Ngày thứ: <strong id="predict-day-val" style="color:var(--red);">${predictDay}</strong>
+        <input type="range" min="10" max="400" value="${predictDay}" oninput="predictDay=parseInt(this.value);document.getElementById('predict-day-val').textContent=predictDay;renderScatterChart()" style="width:140px;vertical-align:middle;accent-color:#DC2626;">
+      </label>`;
+  } else {
+    ctrl.innerHTML = `
+      <button class="btn btn-primary btn-sm" onclick="customPts.push([9.2, 0.8]);renderScatterChart()">+ Thêm 1 Outlier gây nhiễu</button>
+      <button class="btn btn-outline btn-sm" onclick="customPts=[[2,2.3],[3,3.1],[4,4.4],[5,4.8],[6,6.2],[7,6.9],[8,8.1]];renderScatterChart()">Đặt lại điểm mẫu</button>
+      <button class="btn btn-danger btn-sm" onclick="customPts=[];renderScatterChart()">Xóa trắng</button>`;
+  }
+}
+
+function drawScatterSVG(svgId, opts) {
+  const mode = opts.mode;
+  const trendOn = opts.showTrend;
+  const predDay = opts.predictDay;
+  let pts, xLbl, yLbl, title, xMin, xMax, yMin, yMax, color;
+
+  if (mode === 'sjlt') {
+    pts = D.scSoySjlt; xLbl = 'Shape of You (Triệu lượt/ngày)'; yLbl = 'Something Just Like This (Triệu)';
+    title = 'Shape of You vs Something Just Like This'; xMin = 3; xMax = 20; yMin = 0; yMax = 10.5; color = '#1DB954';
+  } else if (mode === 'des') {
+    pts = D.scSoyDes; xLbl = 'Shape of You (Triệu lượt/ngày)'; yLbl = 'Despacito (Triệu lượt/ngày)';
+    title = 'Shape of You vs Despacito'; xMin = 3; xMax = 20; yMin = 0; yMax = 24; color = '#F59E0B';
+  } else if (mode === 'time') {
+    pts = D.scTimeSoy; xLbl = 'Ngày thứ (df.index kể từ 06/01/2017)'; yLbl = 'Lượt nghe Shape of You (Triệu)';
+    title = 'Mở sang Bài 7: Thời gian vs Lượt nghe Shape of You'; xMin = 0; xMax = 410; yMin = 0; yMax = 21; color = '#2E86AB';
+  } else {
+    pts = customPts; xLbl = 'Biến X (Bấm vào biểu đồ để thêm điểm!)'; yLbl = 'Biến Y';
+    title = 'Bảng vẽ tương tác: Tự bấm thêm điểm hoặc thêm Outlier'; xMin = 0; xMax = 10; yMin = 0; yMax = 10; color = '#7C3AED';
+  }
+
+  const reg = calcReg(pts);
+  const svg = document.getElementById(svgId);
+  svg.innerHTML = '';
+  const W = 760, H = 330, pad = { l: 58, r: 24, t: 30, b: 44 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  const xPos = v => pad.l + ((v - xMin) / (xMax - xMin)) * cw;
+  const yPos = v => pad.t + ch - ((v - yMin) / (yMax - yMin)) * ch;
+
+  // Clickable background for draw mode
+  const bg = el('rect', { x: pad.l, y: pad.t, width: cw, height: ch, fill: mode==='draw'?'#FAF5FF':'#FFFFFF', stroke: '#E2E8F0', style: mode==='draw'?'cursor:crosshair':'' });
+  if (mode === 'draw' && svgId === 'svg-scatter') {
+    bg.onclick = e => {
+      const r = svg.getBoundingClientRect();
+      const sx = (e.clientX - r.left) * (W / r.width);
+      const sy = (e.clientY - r.top) * (H / r.height);
+      const xv = xMin + ((sx - pad.l) / cw) * (xMax - xMin);
+      const yv = yMin + ((pad.t + ch - sy) / ch) * (yMax - yMin);
+      if (xv >= xMin && xv <= xMax && yv >= yMin && yv <= yMax) {
+        customPts.push([Number(xv.toFixed(2)), Number(yv.toFixed(2))]);
+        renderScatterChart();
+      }
+    };
+  }
+  svg.appendChild(bg);
+
+  for (let i = 0; i <= 4; i++) {
+    const yv = yMin + ((yMax - yMin) / 4) * i;
+    const py = yPos(yv);
+    svg.appendChild(el('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-dasharray': i?'3,3':'0' }));
+    svg.appendChild(el('text', { x: pad.l - 8, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748B' }, yv.toFixed(0)));
+    const xv = xMin + ((xMax - xMin) / 4) * i;
+    svg.appendChild(el('text', { x: xPos(xv), y: H - 22, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748B' }, xv.toFixed(0)));
+  }
+  svg.appendChild(el('text', { x: W / 2, y: 18, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, title));
+  svg.appendChild(el('text', { x: W / 2, y: H - 5, 'text-anchor': 'middle', 'font-size': 11.5, fill: '#475569' }, xLbl));
+
+  pts.forEach(([x, y]) => {
+    const c = el('circle', { cx: xPos(x), cy: yPos(y), r: mode==='draw'?6:4, fill: color, opacity: 0.72, stroke: '#fff', 'stroke-width': 0.8 });
+    c.onmousemove = e => showTip(e, `X = <strong>${x}</strong><br>Y = <strong>${y}</strong>`);
+    c.onmouseleave = hideTip;
+    svg.appendChild(c);
+  });
+
+  if ((mode === 'time' && trendOn) || (mode === 'draw' && pts.length >= 2)) {
+    const seg = clipLineToBox(reg.a, reg.b, xMin, xMax, yMin, yMax);
+    if (seg) {
+      svg.appendChild(el('line', { x1: xPos(seg[0][0]), y1: yPos(seg[0][1]), x2: xPos(seg[1][0]), y2: yPos(seg[1][1]), stroke: '#DC2626', 'stroke-width': 2.5, 'stroke-dasharray': '6,4' }));
+    }
+    if (mode === 'time' && predDay !== null && predDay !== undefined) {
+      const pyVal = Math.max(0, reg.a * predDay + reg.b);
+      const px = xPos(predDay), py = yPos(pyVal);
+      svg.appendChild(el('circle', { cx: px, cy: py, r: 7, fill: '#DC2626', stroke: '#fff', 'stroke-width': 2 }));
+      svg.appendChild(el('text', { x: Math.min(W - 140, px + 10), y: Math.max(45, py - 8), 'font-size': 12, 'font-weight': 700, fill: '#DC2626' }, `Dự đoán: ${pyVal.toFixed(2)}M`));
+    }
+  }
+
+  if (opts.updateStats) {
+    const isFull = mode in FULL_SCATTER_R;
+    const rNum = isFull ? FULL_SCATTER_R[mode] : reg.r;
+    const rText = isFull ? (rNum > 0 ? '+' : '') + rNum.toFixed(3) : reg.r.toFixed(3);
+    const rLabel = isFull ? 'Hệ số tương quan Pearson (toàn bộ dữ liệu)' : 'Hệ số tương quan Pearson (tính trực tiếp)';
+    const strength = Math.abs(rNum) >= 0.7 ? 'Mạnh' : (Math.abs(rNum) >= 0.3 ? 'Trung bình' : 'Yếu / Không rõ');
+    const dir = rNum > 0.1 ? 'Dương (Cùng chiều)' : (rNum < -0.1 ? 'Âm (Ngược chiều)' : 'Không rõ hướng');
+    document.getElementById('scatter-stats').innerHTML = `
+      <div class="stat-card"><div class="stat-val" style="color:${Math.abs(rNum)>=0.7?'var(--green)':'var(--amber)'};">r = ${rText}</div><div class="stat-lbl">${rLabel}</div></div>
+      <div class="stat-card"><div class="stat-val" style="font-size:16px;">${dir}</div><div class="stat-lbl">Chiều hướng</div></div>
+      <div class="stat-card"><div class="stat-val" style="font-size:16px;">${strength}</div><div class="stat-lbl">Mức độ chặt chẽ</div></div>
+      <div class="stat-card"><div class="stat-val" style="font-size:15px;">y = ${reg.a.toFixed(3)}x + ${reg.b.toFixed(2)}</div><div class="stat-lbl">Phương trình đường xu hướng</div></div>`;
+  }
+}
+
+function renderScatterChart() {
+  drawScatterSVG('svg-scatter', { mode: scatterMode, showTrend, predictDay, updateStats: true });
+}
+
+function renderScatter() {
+  renderScatterControls();
+  renderScatterChart();
+}
+
+// 5. Box Plot
+function drawBoxSVG(svgId, updateStats) {
+  const svg = document.getElementById(svgId);
+  svg.innerHTML = '';
+  const W = 760, H = 320, pad = { l: 55, r: 24, t: 30, b: 44 };
+  const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+  const maxY = 25;
+  const yPos = v => pad.t + ch - (v / maxY) * ch;
+
+  for (let y = 0; y <= 25; y += 5) {
+    const py = yPos(y);
+    svg.appendChild(el('line', { x1: pad.l, y1: py, x2: W - pad.r, y2: py, stroke: '#E2E8F0', 'stroke-dasharray': y?'3,3':'0' }));
+    svg.appendChild(el('text', { x: pad.l - 8, y: py + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748B' }, y + 'M'));
+  }
+  svg.appendChild(el('text', { x: W / 2, y: 18, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, 'So sánh phân phối lượt nghe & Outliers (Box Plot)'));
+
+  const names = Object.keys(D.box);
+  const step = cw / names.length;
+  let statsHtml = '';
+  names.forEach((name, i) => {
+    const s = D.box[name];
+    const cx = pad.l + step * i + step / 2;
+    const bw = 72;
+    // Whiskers
+    svg.appendChild(el('line', { x1: cx, y1: yPos(s.min), x2: cx, y2: yPos(s.max), stroke: '#334155', 'stroke-width': 2 }));
+    svg.appendChild(el('line', { x1: cx - 22, y1: yPos(s.min), x2: cx + 22, y2: yPos(s.min), stroke: '#334155', 'stroke-width': 2 }));
+    svg.appendChild(el('line', { x1: cx - 22, y1: yPos(s.max), x2: cx + 22, y2: yPos(s.max), stroke: '#334155', 'stroke-width': 2 }));
+    // Box
+    const rect = el('rect', { x: cx - bw/2, y: yPos(s.q3), width: bw, height: yPos(s.q1) - yPos(s.q3), fill: SONG_COLORS[name], opacity: 0.35, stroke: SONG_COLORS[name], 'stroke-width': 2, rx: 4, style: 'cursor:pointer' });
+    rect.onmousemove = e => showTip(e, `<strong>${name}</strong><br>Max: ${s.max}M | Q3: ${s.q3}M<br><strong>Trung vị: ${s.med}M</strong><br>Q1: ${s.q1}M | Min: ${s.min}M<br>Outliers: ${s.outliers.length}`);
+    rect.onmouseleave = hideTip;
+    svg.appendChild(rect);
+    // Median line
+    svg.appendChild(el('line', { x1: cx - bw/2, y1: yPos(s.med), x2: cx + bw/2, y2: yPos(s.med), stroke: '#DC2626', 'stroke-width': 3 }));
+    // Outliers
+    s.outliers.forEach(ov => {
+      const oc = el('circle', { cx, cy: yPos(ov), r: 5, fill: '#DC2626', stroke: '#fff', 'stroke-width': 1.5, style: 'cursor:pointer' });
+      oc.onmousemove = e => showTip(e, `<strong>Outlier (${name})</strong><br>Lượt nghe: <strong>${ov} triệu</strong>`);
+      oc.onmouseleave = hideTip;
+      svg.appendChild(oc);
+    });
+    svg.appendChild(el('text', { x: cx, y: H - 14, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1E293B' }, name));
+    statsHtml += `<div class="stat-card"><div class="stat-val" style="font-size:16px;color:${SONG_COLORS[name]};">${name}</div><div class="stat-lbl">Trung vị: <strong>${s.med}M</strong> | IQR: <strong>${s.iqr}M</strong> | Outliers: <strong>${s.outliers.length}</strong></div></div>`;
+  });
+  if (updateStats) {
+    document.getElementById('box-stats-row').innerHTML = statsHtml;
+  }
+}
+
+function renderBoxPlot() {
+  drawBoxSVG('svg-box', true);
+}
+
+// Code cells for Tab 2
+function updateScatterCode(mode) {
+  let codeHtml, rawCode;
+  if (mode === 'sjlt') {
+    codeHtml = `plt.<span class="fn">scatter</span>(df[<span class="str">'Shape of You'</span>], df[<span class="str">'Something Just Like This'</span>])
+plt.<span class="fn">title</span>(<span class="str">'Shape of You vs Something Just Like This'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Shape of You'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Something Just Like This'</span>)
+plt.<span class="fn">show</span>()
+<span class="fn">print</span>(<span class="str">"Hệ số tương quan r ="</span>, <span class="fn">round</span>(df[<span class="str">'Shape of You'</span>].<span class="fn">corr</span>(df[<span class="str">'Something Just Like This'</span>]), <span class="num">3</span>))`;
+    rawCode = `plt.scatter(df['Shape of You'], df['Something Just Like This'])
+plt.title('Shape of You vs Something Just Like This')
+plt.xlabel('Shape of You')
+plt.ylabel('Something Just Like This')
+plt.show()
+print("Hệ số tương quan r =", round(df['Shape of You'].corr(df['Something Just Like This']), 3))`;
+  } else if (mode === 'des') {
+    codeHtml = `plt.<span class="fn">scatter</span>(df[<span class="str">'Shape of You'</span>], df[<span class="str">'Despacito'</span>])
+plt.<span class="fn">title</span>(<span class="str">'Shape of You vs Despacito'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Shape of You'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Despacito'</span>)
+plt.<span class="fn">show</span>()
+<span class="fn">print</span>(<span class="str">"Hệ số tương quan r ="</span>, <span class="fn">round</span>(df[<span class="str">'Shape of You'</span>].<span class="fn">corr</span>(df[<span class="str">'Despacito'</span>]), <span class="num">3</span>))`;
+    rawCode = `plt.scatter(df['Shape of You'], df['Despacito'])
+plt.title('Shape of You vs Despacito')
+plt.xlabel('Shape of You')
+plt.ylabel('Despacito')
+plt.show()
+print("Hệ số tương quan r =", round(df['Shape of You'].corr(df['Despacito']), 3))`;
+  } else if (mode === 'time') {
+    codeHtml = `plt.<span class="fn">scatter</span>(df.index, df[<span class="str">'Shape of You'</span>])
+plt.<span class="fn">title</span>(<span class="str">'Thời gian (Ngày thứ...) vs Lượt nghe Shape of You'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Ngày thứ'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Lượt nghe'</span>)
+plt.<span class="fn">show</span>()
+<span class="fn">print</span>(<span class="str">"Hệ số tương quan r ="</span>, <span class="fn">round</span>(pd.<span class="fn">Series</span>(df.index).<span class="fn">corr</span>(df[<span class="str">'Shape of You'</span>]), <span class="num">3</span>))`;
+    rawCode = `plt.scatter(df.index, df['Shape of You'])
+plt.title('Thời gian (Ngày thứ...) vs Lượt nghe Shape of You')
+plt.xlabel('Ngày thứ')
+plt.ylabel('Lượt nghe')
+plt.show()
+print("Hệ số tương quan r =", round(pd.Series(df.index).corr(df['Shape of You']), 3))`;
+  } else {
+    codeHtml = `<span class="cm"># Ví dụ vẽ Scatter Plot với dữ liệu X, Y tự tạo</span>
+x = [<span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">8</span>]
+y = [<span class="num">2.3</span>, <span class="num">3.1</span>, <span class="num">4.4</span>, <span class="num">4.8</span>, <span class="num">6.2</span>, <span class="num">6.9</span>, <span class="num">8.1</span>]
+plt.<span class="fn">scatter</span>(x, y)
+plt.<span class="fn">title</span>(<span class="str">'Biểu đồ phân tán X vs Y'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Biến X'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Biến Y'</span>)
+plt.<span class="fn">show</span>()`;
+    rawCode = `# Ví dụ vẽ Scatter Plot với dữ liệu X, Y tự tạo
+x = [2, 3, 4, 5, 6, 7, 8]
+y = [2.3, 3.1, 4.4, 4.8, 6.2, 6.9, 8.1]
+plt.scatter(x, y)
+plt.title('Biểu đồ phân tán X vs Y')
+plt.xlabel('Biến X')
+plt.ylabel('Biến Y')
+plt.show()`;
+  }
+  document.getElementById('code-scatter').innerHTML = makeColabCell(codeHtml, rawCode, '', 'c-scat-' + mode);
+}
+
+function initTab2Codes() {
+  document.getElementById('code-line').innerHTML = makeColabCell(
+    `plt.<span class="fn">plot</span>(df[<span class="str">'Date'</span>], df[<span class="str">'Shape of You'</span>], label=<span class="str">'Shape of You'</span>)
+plt.<span class="fn">plot</span>(df[<span class="str">'Date'</span>], df[<span class="str">'Despacito'</span>], label=<span class="str">'Despacito'</span>)
+plt.<span class="fn">plot</span>(df[<span class="str">'Date'</span>], df[<span class="str">'HUMBLE.'</span>], label=<span class="str">'HUMBLE.'</span>)
+plt.<span class="fn">title</span>(<span class="str">'Lượt nghe mỗi ngày trên Spotify'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Thời gian'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Lượt nghe'</span>)
+plt.<span class="fn">legend</span>()
+plt.<span class="fn">show</span>()`,
+    `plt.plot(df['Date'], df['Shape of You'], label='Shape of You')
+plt.plot(df['Date'], df['Despacito'], label='Despacito')
+plt.plot(df['Date'], df['HUMBLE.'], label='HUMBLE.')
+plt.title('Lượt nghe mỗi ngày trên Spotify')
+plt.xlabel('Thời gian')
+plt.ylabel('Lượt nghe')
+plt.legend()
+plt.show()`, '', 'c-line');
+
+  document.getElementById('code-bar').innerHTML = makeColabCell(
+    `trung_binh = df[[<span class="str">'Shape of You'</span>, <span class="str">'Despacito'</span>, <span class="str">'Something Just Like This'</span>, <span class="str">'HUMBLE.'</span>, <span class="str">'Unforgettable'</span>]].<span class="fn">mean</span>()
+plt.<span class="fn">bar</span>(trung_binh.index, trung_binh.values)
+plt.<span class="fn">title</span>(<span class="str">'Lượt nghe trung bình mỗi ngày của 5 bài hát'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Bài hát'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Lượt nghe trung bình'</span>)
+plt.<span class="fn">xticks</span>(rotation=<span class="num">20</span>)
+plt.<span class="fn">show</span>()`,
+    `trung_binh = df[['Shape of You', 'Despacito', 'Something Just Like This', 'HUMBLE.', 'Unforgettable']].mean()
+plt.bar(trung_binh.index, trung_binh.values)
+plt.title('Lượt nghe trung bình mỗi ngày của 5 bài hát')
+plt.xlabel('Bài hát')
+plt.ylabel('Lượt nghe trung bình')
+plt.xticks(rotation=20)
+plt.show()`, '', 'c-bar');
+
+  document.getElementById('code-hist').innerHTML = makeColabCell(
+    `plt.<span class="fn">hist</span>(df[<span class="str">'Shape of You'</span>], bins=<span class="num">15</span>)
+plt.<span class="fn">title</span>(<span class="str">'Phân phối lượt nghe bài Shape of You'</span>)
+plt.<span class="fn">xlabel</span>(<span class="str">'Lượt nghe mỗi ngày'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Số ngày xuất hiện'</span>)
+plt.<span class="fn">show</span>()`,
+    `plt.hist(df['Shape of You'], bins=15)
+plt.title('Phân phối lượt nghe bài Shape of You')
+plt.xlabel('Lượt nghe mỗi ngày')
+plt.ylabel('Số ngày xuất hiện')
+plt.show()`, '', 'c-hist');
+
+  updateScatterCode(scatterMode);
+
+  document.getElementById('code-box').innerHTML = makeColabCell(
+    `plt.<span class="fn">boxplot</span>([
+    df[<span class="str">'Shape of You'</span>].<span class="fn">dropna</span>(),
+    df[<span class="str">'Despacito'</span>].<span class="fn">dropna</span>(),
+    df[<span class="str">'HUMBLE.'</span>].<span class="fn">dropna</span>()
+])
+plt.<span class="fn">xticks</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>], [<span class="str">'Shape of You'</span>, <span class="str">'Despacito'</span>, <span class="str">'HUMBLE.'</span>])
+plt.<span class="fn">title</span>(<span class="str">'So sánh phân phối lượt nghe (Box Plot)'</span>)
+plt.<span class="fn">ylabel</span>(<span class="str">'Lượt nghe mỗi ngày'</span>)
+plt.<span class="fn">show</span>()`,
+    `plt.boxplot([
+    df['Shape of You'].dropna(),
+    df['Despacito'].dropna(),
+    df['HUMBLE.'].dropna()
+])
+plt.xticks([1, 2, 3], ['Shape of You', 'Despacito', 'HUMBLE.'])
+plt.title('So sánh phân phối lượt nghe (Box Plot)')
+plt.ylabel('Lượt nghe mỗi ngày')
+plt.show()`, '', 'c-box');
+}
+
+// ==================== TAB 3: SAMPLE STORY (SPOTIFY) ====================
+const STORY_STEPS = [
+  {
+    num: 'B1 — Xác định khán giả',
+    title: 'Ai sẽ nghe/đọc câu chuyện này?',
+    desc: 'Các bạn trẻ yêu âm nhạc và nhà sản xuất / quản lý nghệ sĩ muốn hiểu sức sống của một bản hit trên Spotify.',
+    takeaway: '<strong>B1 — Xác định khán giả:</strong> Vì kể cho người yêu nhạc và nhà sản xuất, ta tránh dùng thuật ngữ hàn lâm nặng nề mà tập trung vào câu chuyện bài nào thống trị và bản hit giữ nhiệt được bao lâu.',
+    type: 'b1'
+  },
+  {
+    num: 'B2 — Xác định dữ liệu',
+    title: 'Dữ liệu sạch & giữ nguyên NaN hợp lý',
+    desc: 'Dùng spotify.csv (366 ngày × 6 cột, 0 trùng lặp); chuyển Date sang datetime64 và giữ nguyên NaN ở đầu năm vì 4 bài sau chưa phát hành.',
+    takeaway: '<strong>B2 — Xác định dữ liệu:</strong> Không dùng <code>dropna()</code> hay <code>fillna(0)</code> bừa bãi; chỉ dùng <code>.dropna()</code> riêng từng cột khi vẽ Box Plot.',
+    type: 'b2'
+  },
+  {
+    num: 'B3 — Phác thảo cốt truyện',
+    title: 'Đặt 3 câu hỏi thống kê dẫn dắt',
+    desc: '(1) Bài nào thống trị mạnh nhất? (2) Độ biến động & đột biến lượt nghe ra sao? (3) Sau đỉnh cao, bản hit giữ nhiệt được bao lâu?',
+    takeaway: '<strong>B3 — Phác thảo cốt truyện:</strong> Mạch kể chuyện đi từ tổng quan theo thời gian (Line) → so sánh trung bình (Bar) → độ biến động & ngoại lai (Box) → quy luật hạ nhiệt (Scatter).',
+    type: 'b3'
+  },
+  {
+    num: 'B4 — Tạo bản thiết kế',
+    title: '4 Biểu đồ dẫn chứng & Số liệu cụ thể',
+    desc: 'Chọn đúng 4 loại biểu đồ để trả lời từng câu hỏi ở B3. Bấm 4 nút phía trên biểu đồ để xem từng dẫn chứng.',
+    takeaway: '<strong>B4 — Dẫn chứng từ Line Chart:</strong> <em>Shape of You</em> đạt đỉnh sớm ~19.8M (03/2017), <em>Despacito</em> vượt trội hơn ở mức ~23.2M (26/05/2017); sau đỉnh cả 5 bài đều hạ nhiệt dần.',
+    type: 'b4'
+  },
+  {
+    num: 'B5 — Xem lại & Chia sẻ',
+    title: 'Chốt thông điệp & Chọn hình thức',
+    desc: 'Thông điệp: Siêu hit cũng chỉ giữ đỉnh 2–3 tháng rồi giảm đều (r = -0.92). Đề xuất trình bày: Infographic hoặc Blog phân tích âm nhạc.',
+    takeaway: '<strong>B5 — Thông điệp chốt & Hình thức chia sẻ:</strong> Muốn giữ vị trí Top bảng xếp hạng, nghệ sĩ cần tung bản remix hoặc ca khúc mới đúng điểm rơi 2–3 tháng sau đỉnh! Nên trình bày dạng <strong>Infographic</strong> hoặc <strong>Blog phân tích</strong>.',
+    type: 'b5'
+  }
+];
+
+const STORY_B4_CHARTS = [
+  { key: 'line', label: '1. Line Chart', takeaway: '<strong>B4 — Dẫn chứng 1 (Line Chart):</strong> <em>Shape of You</em> đạt đỉnh đầu năm (~19.8M, 03/2017), còn <em>Despacito</em> bùng nổ cao hơn (~23.2M, 26/05/2017). Sau khi đạt đỉnh, cả 5 bài đều hạ nhiệt dần.' },
+  { key: 'bar', label: '2. Bar Chart', takeaway: '<strong>B4 — Dẫn chứng 2 (Bar Chart):</strong> Xét trung bình các ngày đã phát hành, <em>Despacito</em> dẫn đầu (<strong>9.17M/ngày</strong>), bám sát là <em>Shape of You</em> (<strong>8.18M/ngày</strong>), gấp đôi nhóm 3 bài còn lại (~4.35–4.69M/ngày).' },
+  { key: 'box', label: '3. Box Plot', takeaway: '<strong>B4 — Dẫn chứng 3 (Box Plot):</strong> <em>Despacito</em> biến động mạnh nhất (hộp dài nhất, <strong>IQR = 10.26M</strong>). Riêng <em>HUMBLE.</em> có <strong>3 outliers</strong> (~12–13.1M) ở tuần đầu ra mắt rồi hạ nhiệt nhanh.' },
+  { key: 'scatter', label: '4. Scatter Plot (r = -0.92)', takeaway: '<strong>B4 — Dẫn chứng 4 (Scatter Plot):</strong> Lượt nghe <em>Shape of You</em> có tương quan âm rất mạnh với thời gian (<strong>r = -0.92</strong>), các chấm bám sát một đường thẳng đi xuống.' }
+];
+
+function drawStoryDataSVG(svgId) {
+  const svg = document.getElementById(svgId);
+  svg.innerHTML = '';
+  const W = 760, H = 330;
+  svg.appendChild(el('text', { x: W / 2, y: 24, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#1B365D' }, 'Tóm tắt B2 — Dữ liệu sạch spotify.csv (366 ngày × 6 cột)'));
+  svg.appendChild(el('text', { x: W / 2, y: 44, 'text-anchor': 'middle', 'font-size': 12, fill: '#0F766E', 'font-weight': 600 }, '✓ 0 dòng trùng lặp   |   ✓ Date → datetime64[ns]   |   ✓ Giữ nguyên NaN (chưa phát hành)'));
+
+  const rows = [
+    { song: 'Shape of You', valid: 366, nan: 0 },
+    { song: 'Despacito', valid: 359, nan: 7 },
+    { song: 'Something Just Like This', valid: 319, nan: 47 },
+    { song: 'HUMBLE.', valid: 282, nan: 84 },
+    { song: 'Unforgettable', valid: 275, nan: 91 }
+  ];
+  const left = 195, barW = 430, startY = 70, rowH = 44;
+  rows.forEach((r, i) => {
+    const y = startY + i * rowH;
+    const wValid = (r.valid / 366) * barW;
+    const wNan = (r.nan / 366) * barW;
+    svg.appendChild(el('text', { x: left - 10, y: y + 19, 'text-anchor': 'end', 'font-size': 12.5, 'font-weight': 600, fill: '#1E293B' }, r.song));
+    const rectV = el('rect', { x: left, y, width: wValid, height: 26, fill: SONG_COLORS[r.song], opacity: 0.88, rx: 4, style: 'cursor:pointer' });
+    rectV.onmousemove = e => showTip(e, `<strong>${r.song}</strong><br>Có dữ liệu: <strong>${r.valid} / 366 ngày</strong>`);
+    rectV.onmouseleave = hideTip;
+    svg.appendChild(rectV);
+    if (r.nan > 0) {
+      const rectN = el('rect', { x: left + wValid + 2, y, width: Math.max(4, wNan - 2), height: 26, fill: '#E2E8F0', stroke: '#94A3B8', 'stroke-dasharray': '3,2', rx: 4, style: 'cursor:pointer' });
+      rectN.onmousemove = e => showTip(e, `<strong>${r.song}</strong><br>Thiếu (NaN): <strong>${r.nan} ngày</strong> đầu năm (chưa phát hành)`);
+      rectN.onmouseleave = hideTip;
+      svg.appendChild(rectN);
+    }
+    svg.appendChild(el('text', { x: left + barW + 10, y: y + 18, 'font-size': 11.5, 'font-weight': 700, fill: '#334155' }, `${r.valid} ngày | ${r.nan} NaN`));
+  });
+
+  svg.appendChild(el('rect', { x: 195, y: 298, width: 16, height: 12, fill: '#2E86AB', rx: 2 }));
+  svg.appendChild(el('text', { x: 217, y: 308, 'font-size': 11.5, fill: '#334155' }, 'Ngày đã phát hành (có dữ liệu)'));
+  svg.appendChild(el('rect', { x: 425, y: 298, width: 16, height: 12, fill: '#E2E8F0', stroke: '#94A3B8', 'stroke-dasharray': '3,2', rx: 2 }));
+  svg.appendChild(el('text', { x: 447, y: 308, 'font-size': 11.5, fill: '#334155' }, 'NaN (chưa phát hành — KHÔNG fillna(0))'));
+}
+
+function selectStoryChart(chartKey, btn) {
+  document.querySelectorAll('#story-chart-tabs .pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const found = STORY_B4_CHARTS.find(c => c.key === chartKey) || STORY_B4_CHARTS[0];
+  document.getElementById('story-takeaway').innerHTML = found.takeaway;
+  const svg = document.getElementById('svg-story');
+  if (chartKey === 'line') {
+    svg.setAttribute('viewBox', '0 0 760 330');
+    drawLineSVG('svg-story', ['Shape of You', 'Despacito', 'HUMBLE.'], true);
+  } else if (chartKey === 'bar') {
+    svg.setAttribute('viewBox', '0 0 760 310');
+    drawBarSVG('svg-story', 'bar');
+  } else if (chartKey === 'box') {
+    svg.setAttribute('viewBox', '0 0 760 320');
+    drawBoxSVG('svg-story', false);
+  } else {
+    svg.setAttribute('viewBox', '0 0 760 330');
+    drawScatterSVG('svg-story', { mode: 'time', showTrend: true, predictDay: null, updateStats: false });
+  }
+}
+
+function initStory() {
+  const list = document.getElementById('story-steps-list');
+  list.innerHTML = STORY_STEPS.map((st, i) => `
+    <div class="story-step ${i===0?'active':''}" onclick="selectStory(${i}, this)">
+      <span class="step-num">${st.num}</span>
+      <div style="font-weight:700;color:var(--navy);margin-bottom:3px;">${st.title}</div>
+      <div style="font-size:13px;color:var(--muted);">${st.desc}</div>
+    </div>`).join('');
+  const chartTabs = document.getElementById('story-chart-tabs');
+  chartTabs.innerHTML = STORY_B4_CHARTS.map((c, i) => `
+    <button class="pill-btn ${i===0?'active':''}" style="padding:6px 12px;font-size:12.5px;" onclick="selectStoryChart('${c.key}', this)">${c.label}</button>`).join('');
+  selectStory(0, list.children[0]);
+}
+
+function selectStory(idx, elem) {
+  document.querySelectorAll('.story-step').forEach(s => s.classList.remove('active'));
+  if (elem) elem.classList.add('active');
+  const st = STORY_STEPS[idx];
+  const chartTabs = document.getElementById('story-chart-tabs');
+  chartTabs.style.display = st.type === 'b4' ? 'flex' : 'none';
+  document.getElementById('story-takeaway').innerHTML = st.takeaway;
+  const svg = document.getElementById('svg-story');
+
+  if (st.type === 'b1') {
+    svg.setAttribute('viewBox', '0 0 760 330');
+    drawLineSVG('svg-story', Object.keys(SONG_COLORS), false);
+  } else if (st.type === 'b2') {
+    svg.setAttribute('viewBox', '0 0 760 330');
+    drawStoryDataSVG('svg-story');
+  } else if (st.type === 'b3') {
+    svg.setAttribute('viewBox', '0 0 760 330');
+    drawLineSVG('svg-story', ['Shape of You', 'Despacito', 'HUMBLE.'], true);
+  } else if (st.type === 'b4') {
+    selectStoryChart('line', chartTabs.children[0]);
+  } else {
+    svg.setAttribute('viewBox', '0 0 760 330');
+    drawScatterSVG('svg-story', { mode: 'time', showTrend: true, predictDay: null, updateStats: false });
+  }
+}
+
+// ==================== TAB 5: 10-QUESTION QUIZ ====================
+const QUIZ_DATA = [
+  { q: 'Câu 1: Trước khi làm sạch và vẽ biểu đồ, lệnh Pandas nào giúp xem nhanh kiểu dữ liệu (object, int64, float64...) và số giá trị non-null của từng cột?', opts: ['A. df.plot()', 'B. df.info()', 'C. df.sort_values()', 'D. df.dropna()'], ans: 1, exp: 'df.info() giúp phát hiện ngay các cột sai kiểu dữ liệu (như Date hay Net Worth đang là object).' },
+  { q: 'Câu 2: Để theo dõi sự thay đổi nhiệt độ trung bình mỗi tháng của TP.HCM trong suốt 1 năm, loại biểu đồ nào phù hợp nhất?', opts: ['A. Bar Chart (Biểu đồ cột)', 'B. Line Chart (Biểu đồ đường)', 'C. Box Plot (Biểu đồ hộp)', 'D. Scatter Plot (Biểu đồ phân tán)'], ans: 1, exp: 'Line Chart chuyên dùng để biểu diễn xu hướng thay đổi liên tục theo thời gian.' },
+  { q: 'Câu 3: Trong spotify.csv, tại sao KHÔNG nên dùng df.fillna(0) để điền vào các ô NaN của các bài hát chưa phát hành?', opts: ['A. Vì Matplotlib không vẽ được số 0', 'B. Vì hàng chục số 0 ảo sẽ kéo tụt giá trị trung bình và làm méo phân phối thực tế', 'C. Vì Python không cho phép thay đổi NaN', 'D. Vì file CSV sẽ tăng dung lượng gấp đôi'], ans: 1, exp: 'Các ô NaN mang ý nghĩa bài hát chưa ra mắt; điền 0 sẽ tạo dữ liệu giả làm sai lệch thống kê.' },
+  { q: 'Câu 4: Vì sao KHÔNG nên thay thế Bar Chart (so sánh lượt nghe trung bình của 5 bài hát) bằng Line Chart?', opts: ['A. Vì Line Chart không vẽ được số lớn hơn 1 triệu', 'B. Vì tên bài hát là biến định tính rời rạc, không có thứ tự liên tục như thời gian', 'C. Vì Bar Chart chạy nhanh hơn Line Chart', 'D. Vì Line Chart chỉ vẽ tối đa 2 bài hát'], ans: 1, exp: 'Nối các danh mục rời rạc thành đường thẳng tạo ra ảo giác xu hướng vô nghĩa.' },
+  { q: 'Câu 5: Sự khác biệt cốt lõi giữa Bar Chart và Histogram là gì?', opts: ['A. Bar Chart so sánh các nhóm định tính; Histogram biểu diễn phân phối tần suất của 1 biến định lượng chia theo khoảng (bins)', 'B. Bar Chart chỉ vẽ dọc; Histogram chỉ vẽ ngang', 'C. Bar Chart dùng cho Pandas; Histogram chỉ dùng cho Excel', 'D. Hai biểu đồ hoàn toàn giống nhau'], ans: 0, exp: 'Trục X của Bar Chart là danh mục rời rạc; trục X của Histogram là các khoảng số liên tục (bins).' },
+  { q: 'Câu 6: Khi vẽ Box Plot, các chấm tròn nhỏ nằm tách biệt hẳn bên ngoài hai đầu "râu" biểu diễn thông tin gì?', opts: ['A. Giá trị trung bình (Mean)', 'B. Giá trị trung vị (Median)', 'C. Các điểm ngoại lai (Outliers)', 'D. Các giá trị bị thiếu (NaN)'], ans: 2, exp: 'Box Plot giúp nhận diện trực quan các điểm ngoại lai (quá cao hoặc quá thấp bất thường).' },
+  { q: 'Câu 7: Hai biến định lượng X và Y có hệ số tương quan r = -0.92. Nhận xét nào sau đây là ĐÚNG?', opts: ['A. X và Y hầu như không có mối liên hệ nào', 'B. Khi X tăng thì Y có xu hướng tăng rất mạnh', 'C. Khi X tăng thì Y có xu hướng giảm rất mạnh theo đường thẳng', 'D. Dữ liệu bị lỗi vì r không được âm'], ans: 2, exp: 'Dấu trừ (-) là tương quan âm (ngược chiều) và |r| = 0.92 là mức tương quan rất mạnh.' },
+  { q: 'Câu 8: Doanh số bán kem và số vụ đuối nước có tương quan dương rất mạnh (r > 0.85). Kết luận nào hợp lý nhất?', opts: ['A. Ăn kem gây ra đuối nước', 'B. Cần cấm bán kem gần hồ bơi', 'C. Tương quan không đồng nghĩa nhân quả — có thể do biến ẩn là thời tiết mùa hè nắng nóng', 'D. Biểu đồ bị vẽ ngược trục'], ans: 2, exp: 'Nguyên tắc vàng trong Khoa học dữ liệu: Correlation ≠ Causation.' },
+  { q: 'Câu 9: Khi nhờ AI hỗ trợ sửa lỗi code hoặc viết câu chuyện dữ liệu, nguyên tắc nào QUAN TRỌNG NHẤT?', opts: ['A. Copy nguyên xi mọi thứ AI viết không cần đọc lại', 'B. Tự chạy code kiểm chứng lại các con số thật trên dữ liệu của mình và hiểu rõ từng dòng code', 'C. Để AI tự nghĩ ra số liệu cho đẹp hơn', 'D. Tuyệt đối không bao giờ được hỏi AI'], ans: 1, exp: 'AI là trợ lý hữu ích, nhưng người làm dữ liệu luôn phải hiểu code và kiểm chứng số liệu thật.' },
+  { q: 'Câu 10 (Mở sang Bài 7): Khi vẽ Scatter Plot thấy X và Y bám sát một đường thẳng (|r| lớn), ta tìm phương trình y = ax + b để dự đoán Y mới. Đây là kỹ thuật nào?', opts: ['A. Làm sạch dữ liệu', 'B. Hồi quy tuyến tính đơn biến (Univariate Linear Regression)', 'C. Vẽ biểu đồ tần suất (Histogram)', 'D. Thiết kế Infographic'], ans: 1, exp: 'Đường thẳng dự đoán y = ax + b chính là nội dung cốt lõi của Bài 7: Hồi quy tuyến tính đơn biến.' }
+];
+let quizAnswered = new Array(10).fill(null);
+
+function renderQuiz() {
+  const box = document.getElementById('quiz-container');
+  box.innerHTML = QUIZ_DATA.map((item, qi) => {
+    const picked = quizAnswered[qi];
+    const optsHtml = item.opts.map((opt, oi) => {
+      let cls = 'quiz-opt';
+      if (picked !== null) {
+        if (oi === item.ans) cls += ' correct';
+        else if (oi === picked) cls += ' wrong';
+      }
+      return `<button class="${cls}" ${picked!==null?'disabled':''} onclick="pickQuiz(${qi}, ${oi})">${opt}</button>`;
+    }).join('');
+    const fb = picked !== null ? `<div class="callout ${picked===item.ans?'green':'red'}" style="margin-top:8px;"><strong>${picked===item.ans?'✓ Chính xác!':'✗ Chưa đúng.'}</strong> ${item.exp}</div>` : '';
+    return `<div style="padding:14px 0; border-bottom:1px solid var(--border);"><div style="font-weight:700;color:var(--navy);margin-bottom:6px;">${item.q}</div>${optsHtml}${fb}</div>`;
+  }).join('');
+  const score = quizAnswered.filter((v, i) => v === QUIZ_DATA[i].ans).length;
+  const done = quizAnswered.filter(v => v !== null).length;
+  document.getElementById('quiz-score').textContent = score;
+  document.getElementById('quiz-progress').style.width = (done * 10) + '%';
+}
+function pickQuiz(qi, oi) { quizAnswered[qi] = oi; renderQuiz(); }
+function resetQuiz() { quizAnswered = new Array(10).fill(null); renderQuiz(); }
+
+// ==================== TAB 6: MINI PROJECT 1 CHARTS ====================
+function renderBilChart(mode, btn) {
+  document.querySelectorAll('#tab6 .sub-nav .pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const svg = document.getElementById('svg-bil');
+  svg.innerHTML = '';
+  const cap = document.getElementById('bil-caption');
+  const W = 680, H = 340;
+
+  if (mode === 'vn') {
+    const pad = { l: 175, r: 45, t: 32, b: 36 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const maxV = 5;
+    const xPos = v => pad.l + (v / maxV) * cw;
+    const step = ch / D.vn.length;
+    svg.appendChild(el('text', { x: W/2, y: 20, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, 'Tài sản 6 Tỷ phú Việt Nam (Tỷ USD)'));
+    D.vn.forEach((d, i) => {
+      const y = pad.t + i * step + 8;
+      const bh = step - 16;
+      const rect = el('rect', { x: pad.l, y, width: xPos(d.nw) - pad.l, height: bh, fill: '#DC2626', opacity: 0.85, rx: 4, style: 'cursor:pointer' });
+      rect.onmousemove = e => showTip(e, `<strong>${d.name}</strong><br>Tài sản: <strong>$${d.nw}B</strong> | Tuổi: ${d.age}<br>Ngành: ${d.ind}`);
+      rect.onmouseleave = hideTip;
+      svg.appendChild(rect);
+      svg.appendChild(el('text', { x: pad.l - 8, y: y + bh/2 + 4, 'text-anchor': 'end', 'font-size': 11.5, 'font-weight': 600, fill: '#1E293B' }, d.name));
+      svg.appendChild(el('text', { x: xPos(d.nw) + 6, y: y + bh/2 + 4, 'font-size': 12, 'font-weight': 700, fill: '#DC2626' }, '$' + d.nw + 'B'));
+    });
+    cap.innerHTML = `<strong>Số liệu đối chiếu:</strong> Việt Nam có <strong>6 tỷ phú</strong> với tổng tài sản <strong>12.6 tỷ USD</strong>. Dẫn đầu là Phạm Nhật Vượng (4.3 tỷ USD) và Nguyễn Thị Phương Thảo (2.2 tỷ USD).`;
+  } else if (mode === 'top5' || mode === 'nw') {
+    const isNw = mode === 'nw';
+    const arr = isNw ? D.top5Nw : D.top5Ind;
+    const pad = { l: 55, r: 20, t: 32, b: 56 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const maxV = isNw ? 2100 : 420;
+    const yPos = v => pad.t + ch - (v / maxV) * ch;
+    const step = cw / arr.length;
+    svg.appendChild(el('text', { x: W/2, y: 20, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, isNw ? 'Top 5 Ngành có TỔNG tài sản cao nhất (Tỷ USD)' : 'Top 5 Ngành có NHIỀU tỷ phú nhất'));
+    arr.forEach((d, i) => {
+      const val = isNw ? d.nw : d.cnt;
+      const cx = pad.l + i * step + step/2;
+      const bw = 64;
+      const rect = el('rect', { x: cx - bw/2, y: yPos(val), width: bw, height: yPos(0) - yPos(val), fill: isNw ? '#059669' : '#2E86AB', rx: 5, style: 'cursor:pointer' });
+      rect.onmousemove = e => showTip(e, `<strong>${d.ind}</strong><br>${isNw?'Tổng tài sản: $'+val+'B':'Số lượng: '+val+' tỷ phú'}`);
+      rect.onmouseleave = hideTip;
+      svg.appendChild(rect);
+      svg.appendChild(el('text', { x: cx, y: yPos(val) - 6, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: '#1E293B' }, isNw ? '$' + val + 'B' : val));
+      const lbl = d.ind.length > 15 ? d.ind.slice(0, 14) + '…' : d.ind;
+      svg.appendChild(el('text', { x: cx, y: H - 22, 'text-anchor': 'middle', 'font-size': 11, fill: '#334155', 'font-weight': 600 }, lbl));
+    });
+    cap.innerHTML = isNw
+      ? `<strong>Nhận xét thú vị:</strong> Dù <em>Finance &amp; Investments</em> đông người nhất (372), nhưng <strong>Technology</strong> mới là ngành có <strong>tổng tài sản lớn nhất ($1,871 tỷ USD)</strong>!`
+      : `<strong>Số liệu đối chiếu:</strong> Dẫn đầu về số lượng là <strong>Finance &amp; Investments (372)</strong>, <strong>Manufacturing (325)</strong> và <strong>Technology (313)</strong>.`;
+  } else if (mode === 'age') {
+    const pad = { l: 55, r: 24, t: 32, b: 42 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const xPos = v => pad.l + ((v - 15) / 90) * cw;
+    const yPos = v => pad.t + ch - (v / 225) * ch;
+    svg.appendChild(el('text', { x: W/2, y: 20, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, 'Độ tuổi vs Tài sản ròng của các tỷ phú (r = 0.067)'));
+    for (let y = 0; y <= 200; y += 50) {
+      svg.appendChild(el('line', { x1: pad.l, y1: yPos(y), x2: W - pad.r, y2: yPos(y), stroke: '#E2E8F0', 'stroke-dasharray': y?'3,3':'0' }));
+      svg.appendChild(el('text', { x: pad.l - 8, y: yPos(y)+4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748B' }, '$' + y + 'B'));
+    }
+    for (let x = 20; x <= 100; x += 20) {
+      svg.appendChild(el('text', { x: xPos(x), y: H - 14, 'text-anchor': 'middle', 'font-size': 11, fill: '#64748B' }, x + ' tuổi'));
+    }
+    D.bilScatter.forEach(([age, nw, name]) => {
+      const isTop = nw >= 110;
+      const c = el('circle', { cx: xPos(age), cy: yPos(nw), r: isTop?6:3.5, fill: isTop?'#DC2626':'#2E86AB', opacity: isTop?0.95:0.5, style: 'cursor:pointer' });
+      c.onmousemove = e => showTip(e, `<strong>${name}</strong><br>Tuổi: ${age} | Tài sản: <strong>$${nw}B</strong>`);
+      c.onmouseleave = hideTip;
+      svg.appendChild(c);
+    });
+    cap.innerHTML = `<strong>Kết luận thống kê:</strong> Hệ số tương quan <strong>r = 0.067</strong> (xấp xỉ 0) chứng minh <strong>tuổi tác không quyết định độ giàu có</strong>. Các chấm đỏ phía trên là những ngoại lai siêu giàu (Bernard Arnault $211B, Elon Musk $180B).`;
+  } else {
+    const pad = { l: 55, r: 24, t: 32, b: 42 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const yPos = v => pad.t + ch - ((v - 15) / 90) * ch;
+    svg.appendChild(el('text', { x: W/2, y: 20, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#1B365D' }, 'So sánh độ tuổi: Technology vs Finance & Investments (Box Plot)'));
+    for (let y = 20; y <= 100; y += 20) {
+      svg.appendChild(el('line', { x1: pad.l, y1: yPos(y), x2: W - pad.r, y2: yPos(y), stroke: '#E2E8F0', 'stroke-dasharray': '3,3' }));
+      svg.appendChild(el('text', { x: pad.l - 8, y: yPos(y)+4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748B' }, y));
+    }
+    const keys = ['Technology', 'Finance & Investments'];
+    const cols = ['#16A34A', '#D97706'];
+    keys.forEach((k, i) => {
+      const s = D.bilBox[k];
+      const cx = pad.l + cw * (i === 0 ? 0.3 : 0.7);
+      svg.appendChild(el('line', { x1: cx, y1: yPos(s.min), x2: cx, y2: yPos(s.max), stroke: '#334155', 'stroke-width': 2 }));
+      svg.appendChild(el('line', { x1: cx-24, y1: yPos(s.min), x2: cx+24, y2: yPos(s.min), stroke: '#334155', 'stroke-width': 2 }));
+      svg.appendChild(el('line', { x1: cx-24, y1: yPos(s.max), x2: cx+24, y2: yPos(s.max), stroke: '#334155', 'stroke-width': 2 }));
+      const rect = el('rect', { x: cx-40, y: yPos(s.q3), width: 80, height: yPos(s.q1)-yPos(s.q3), fill: cols[i], opacity: 0.35, stroke: cols[i], 'stroke-width': 2, rx: 4 });
+      rect.onmousemove = e => showTip(e, `<strong>${k}</strong><br>Trung vị: <strong>${s.med} tuổi</strong><br>Q1: ${s.q1} | Q3: ${s.q3}`);
+      rect.onmouseleave = hideTip;
+      svg.appendChild(rect);
+      svg.appendChild(el('line', { x1: cx-40, y1: yPos(s.med), x2: cx+40, y2: yPos(s.med), stroke: '#DC2626', 'stroke-width': 3 }));
+      svg.appendChild(el('text', { x: cx+46, y: yPos(s.med)+4, 'font-size': 12, 'font-weight': 700, fill: '#DC2626' }, s.med + 't'));
+      svg.appendChild(el('text', { x: cx, y: H - 14, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#1E293B' }, k));
+    });
+    cap.innerHTML = `<strong>Số liệu đối chiếu:</strong> Tỷ phú ngành <strong>Technology</strong> trẻ hơn đáng kể với trung vị <strong>57 tuổi</strong>, so với <strong>65 tuổi</strong> ở ngành <strong>Finance &amp; Investments</strong>.`;
+  }
+}
+
+// ==================== TAB 7: FAQ / FURTHER READING ====================
+const FAQ_DATA = [
+  {
+    cat: 'clean',
+    tag: 'Làm sạch & Colab',
+    q: '1. Ký hiệu "1e7" nhỏ ở góc trục Y trên Google Colab nghĩa là gì vậy thầy?',
+    a: 'Ký hiệu khoa học <code>1e7</code> nghĩa là <code>1 × 10<sup>7</sup> = 10.000.000</code> (10 triệu). Khi số trên trục quá lớn (hàng chục triệu lượt nghe Spotify), Matplotlib tự rút gọn trục thành <code>0.5, 1.0, 1.5, 2.0</code> rồi ghi <code>1e7</code> ở góc để đỡ chật. Vì vậy vạch <code>2.0</code> kèm <code>1e7</code> có nghĩa là <strong>20 triệu lượt nghe</strong>.'
+  },
+  {
+    cat: 'clean',
+    tag: 'Làm sạch & Colab',
+    q: '2. Em lỡ bấm chạy ô làm sạch "Net Worth" (Bước 5.2) lần thứ 2 thì bị báo lỗi AttributeError, phải làm sao?',
+    a: 'Lần chạy đầu tiên đã đổi cột <code>Net Worth</code> từ chữ (<code>"$211 B"</code>) thành số thực (<code>float</code>). Khi em chạy lại lần 2, lệnh <code>.str.replace(...)</code> chỉ dùng được cho chữ nên Python báo lỗi. Cách sửa rất đơn giản: chạy lại ô đọc file <code>bil = pd.read_csv(\'Billionaires.csv\')</code> ở Bước 5.1 rồi chạy lại Bước 5.2 đúng 1 lần là xong.'
+  },
+  {
+    cat: 'clean',
+    tag: 'Làm sạch & Colab',
+    q: '3. Tại sao lúc làm sạch spotify.csv ta KHÔNG dùng dropna(), nhưng sang Box Plot và cột Age lại dùng dropna()?',
+    a: 'Dùng <code>df.dropna()</code> lên cả bảng <code>spotify.csv</code> sẽ xóa trắng 91 ngày đầu năm của <em>Shape of You</em> chỉ vì <em>Unforgettable</em> chưa ra mắt. Khi vẽ Line Chart hoặc tính trung bình từng cột, Matplotlib và Pandas tự bỏ qua <code>NaN</code> một cách an toàn nên ta giữ nguyên. Riêng <code>plt.boxplot(...)</code> không tự bỏ <code>NaN</code> nên ta phải dùng <code>.dropna()</code> <strong>riêng cho từng cột</strong>. Tương tự ở Mini Project 1, khi vẽ Scatter Plot cần cặp (Tuổi, Tài sản), 64 dòng thiếu <code>Age</code> không thể chấm lên đồ thị nên ta mới dùng <code>bil.dropna(subset=[\'Age\'])</code>.'
+  },
+  {
+    cat: 'clean',
+    tag: 'Làm sạch & Colab',
+    q: '4. Em gõ tên cột là "Country" hay "net worth" mà Python báo lỗi KeyError?',
+    a: 'Tên cột trong Pandas phân biệt <strong>chữ hoa, chữ thường, dấu cách và ký tự đặc biệt</strong> chính xác từng ký tự một. Trong <code>Billionaires.csv</code>, tên đúng là <code>\'Country | Territory\'</code> và <code>\'Net Worth\'</code>. Mẹo nhanh: hãy chạy <code>bil.columns</code> hoặc xem lại kết quả <code>bil.info()</code> rồi copy đúng tên cột để tránh gõ nhầm.'
+  },
+  {
+    cat: 'charts',
+    tag: '5 Biểu đồ & Tương quan',
+    q: '5. Bar Chart và Histogram nhìn đều là các cột đứng, làm sao nhớ lúc nào dùng cái nào?',
+    a: 'Hãy nhìn vào <strong>trục X</strong>: nếu trục X là <strong>tên nhóm/danh mục chữ rời rạc</strong> (tên bài hát, tên quốc gia, ngành nghề) để so sánh "ai lớn hơn ai" → dùng <strong>Bar Chart</strong> (các cột tách rời). Nếu trục X là <strong>các khoảng số liên tục</strong> (lượt nghe từ 4M–6M, 6M–8M...) của chỉ 1 cột số để xem phân phối → dùng <strong>Histogram</strong> (các cột dính liền nhau).'
+  },
+  {
+    cat: 'charts',
+    tag: '5 Biểu đồ & Tương quan',
+    q: '6. Khi vẽ Histogram, chọn số lượng cột (bins) bằng bao nhiêu là đúng nhất?',
+    a: 'Không có một con số <code>bins</code> duy nhất đúng cho mọi dữ liệu. Nếu <code>bins</code> quá nhỏ (ví dụ 5) thì hình bị thô, mất chi tiết hai cụm; nếu <code>bins</code> quá lớn (ví dụ 30–50) thì cột bị chia vụn, lởm chởm khó nhìn dáng phân phối. Với bảng dữ liệu vài trăm dòng như Spotify, chọn khoảng <code>10–15</code> là rõ và dễ đọc nhất — em có thể thử kéo thanh trượt ở Tab 2 để tự quan sát.'
+  },
+  {
+    cat: 'charts',
+    tag: '5 Biểu đồ & Tương quan',
+    q: '7. Trung bình (Mean) và Trung vị (Median) khác nhau thế nào? Khi nào nên tin Trung vị hơn?',
+    a: '<strong>Trung bình</strong> là cộng tất cả chia đều; <strong>Trung vị</strong> là con số đứng chính giữa sau khi xếp dữ liệu từ bé đến lớn. Khi dữ liệu có một vài giá trị cực đại kéo lệch (ví dụ vài ngày siêu hit lên tới ~20M lượt nghe, hoặc vài tỷ phú siêu giàu như Elon Musk $180B), Trung bình sẽ bị kéo vống lên. Lúc đó, <strong>Trung vị (vạch đỏ giữa Box Plot)</strong> phản ánh mức phổ biến thực tế tốt hơn.'
+  },
+  {
+    cat: 'charts',
+    tag: '5 Biểu đồ & Tương quan',
+    q: '8. 3 chấm tròn Outlier trên Box Plot của bài HUMBLE. có phải dữ liệu bị lỗi cần xóa bỏ không?',
+    a: '<strong>Không phải lỗi!</strong> Outlier không tự động có nghĩa là dữ liệu sai. Với <em>HUMBLE.</em>, 3 chấm đó (<code>11.96M, 11.97M, 13.14M</code>) là sự thật: bài hát bùng nổ cực mạnh ngay tuần đầu ra mắt rồi mới hạ nhiệt về mức ~3–4M. Chỉ xóa outlier khi em kiểm tra thấy rõ lỗi nhập liệu vô lý (ví dụ tuổi âm hoặc lượt nghe âm).'
+  },
+  {
+    cat: 'charts',
+    tag: '5 Biểu đồ & Tương quan',
+    q: '9. Hệ số tương quan r bao nhiêu là mạnh? r = -0.92 (số âm) có phải là tương quan yếu không?',
+    a: '<strong>Không hề yếu!</strong> Hệ số tương quan <code>r</code> nằm từ <code>-1</code> đến <code>+1</code>. Để biết <strong>mạnh hay yếu</strong>, ta nhìn độ lớn tuyệt đối <code>|r|</code>: <code>|r| &gt;= 0.7</code> là mạnh, <code>0.3 – 0.7</code> là trung bình, <code>&lt; 0.3</code> là yếu. Dấu <code>(-)</code> chỉ cho biết hướng <strong>ngược chiều</strong> (khi X tăng thì Y giảm). Vì vậy <code>r = -0.92</code> là <strong>tương quan âm rất mạnh</strong>.'
+  },
+  {
+    cat: 'project',
+    tag: 'Kể chuyện & Mini Project',
+    q: '10. Ở Nhiệm vụ 1 (Mini Project 1), biểu đồ cột ngang plt.barh tỷ phú Việt Nam bị ngược (Phạm Nhật Vượng nằm dưới cùng), làm sao đưa lên trên?',
+    a: '<code>plt.barh()</code> vẽ phần tử đầu tiên ở dưới đáy trục Y rồi đi dần lên trên. Vì bảng gốc xếp từ giàu nhất đến ít hơn nên người giàu nhất bị vẽ ở dưới cùng. Muốn bác Vượng nằm trên cùng giống Web Tab 6, em chỉ cần sắp xếp tăng dần trước khi vẽ: <code>vn = vn.sort_values(\'Net Worth\', ascending=True)</code>.'
+  },
+  {
+    cat: 'project',
+    tag: 'Kể chuyện & Mini Project',
+    q: '11. Vẽ Scatter Plot giữa Tuổi và Tài sản ra r = 0.067 (gần như không tương quan) thì biểu đồ có bị xem là thất bại không?',
+    a: '<strong>Ngược lại, đó là một phát hiện rất giá trị!</strong> Khoa học dữ liệu không phải là cố ép ra tương quan đẹp, mà là tìm sự thật từ số liệu. Kết quả <code>r = 0.067</code> giúp em dùng dẫn chứng toán học để <strong>bác bỏ định kiến</strong> "càng lớn tuổi thì tài sản càng nhiều" — rất thu hút khi mở đầu câu chuyện dữ liệu!'
+  },
+  {
+    cat: 'project',
+    tag: 'Kể chuyện & Mini Project',
+    q: '12. Em có được dùng AI (Gemini / ChatGPT) viết code và viết luôn phần kể chuyện trong Mini Project 1 không?',
+    a: 'Em <strong>nên dùng AI như một trợ lý</strong> để gợi ý câu hỏi hay, giải thích lỗi code đỏ hoặc gợi ý cách mở đầu câu chuyện cho mượt. Nhưng hãy nhớ <strong>3 nguyên tắc vàng</strong>: (1) Hiểu từng dòng code trước khi chạy, (2) Tự đối chiếu mọi con số với kết quả chạy thật trên Colab (tránh AI bịa số), và (3) Chính em là người chọn góc nhìn và trình bày.'
+  }
+];
+
+function renderFaq(cat, btn) {
+  if (btn) {
+    document.querySelectorAll('#tab7 .sub-nav .pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const items = cat === 'all' ? FAQ_DATA : FAQ_DATA.filter(f => f.cat === cat);
+  document.getElementById('faq-list').innerHTML = items.map(f => `
+    <div class="faq-item">
+      <button type="button" class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-left">
+          <span class="faq-tag ${f.cat}">${f.tag}</span>
+          <span>${f.q}</span>
+        </span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">${f.a}</div>
+    </div>`).join('');
+}
+
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const isOpen = item.classList.toggle('open');
+  btn.querySelector('.faq-icon').textContent = isOpen ? '−' : '+';
+}
+
+function toggleAllFaq(open) {
+  document.querySelectorAll('#faq-list .faq-item').forEach(item => {
+    item.classList.toggle('open', open);
+    item.querySelector('.faq-icon').textContent = open ? '−' : '+';
+  });
+}
+
+// ==================== INIT ALL ====================
+window.addEventListener('DOMContentLoaded', () => {
+  switchCleanStep('info', document.querySelector('#tab1 .sub-nav .pill-btn'));
+  initWhy();
+  initLineControls();
+  drawLineSVG('svg-line', Array.from(activeLineSongs), false);
+  renderBarChart('bar');
+  renderHistogram(15);
+  renderScatter();
+  renderBoxPlot();
+  initTab2Codes();
+  initStory();
+  renderQuiz();
+  renderBilChart('vn', document.querySelector('#tab6 .sub-nav .pill-btn'));
+  renderFaq('all', document.querySelector('#tab7 .sub-nav .pill-btn'));
+});
+</script>
+</body>
+</html>

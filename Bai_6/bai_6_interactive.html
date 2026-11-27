@@ -727,22 +727,53 @@
     <div class="chart-wrap"><svg id="svg-hist" viewBox="0 0 760 310"></svg></div>
     <div class="grid-2" style="margin-top:14px;">
       <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px;">
-        <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Cách đọc 3 yếu tố trên Histogram</div>
-        <ul style="margin-left:18px; font-size:13.5px; color:var(--text);">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:8px;">Nhìn hình phân biệt ngay: Bar Chart vs Histogram</div>
+        <svg viewBox="0 0 460 175" style="width:100%; height:auto; display:block; background:#FFFFFF; border:1px solid var(--border); border-radius:8px; margin-bottom:10px;">
+          <!-- Left: Bar Chart -->
+          <text x="110" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B365D">Bar Chart (Cột tách rời)</text>
+          <line x1="25" y1="130" x2="195" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="38" y="55" width="32" height="75" fill="#2E86AB" rx="3"/>
+          <rect x="94" y="72" width="32" height="58" fill="#F59E0B" rx="3"/>
+          <rect x="150" y="42" width="32" height="88" fill="#1DB954" rx="3"/>
+          <text x="54" y="145" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Toán</text>
+          <text x="110" y="145" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Văn</text>
+          <text x="166" y="145" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Anh</text>
+          <text x="110" y="164" text-anchor="middle" font-size="10" fill="#0F766E" font-weight="600">Đổi thứ tự cột vẫn đúng</text>
+          <!-- Divider -->
+          <line x1="225" y1="12" x2="225" y2="165" stroke="#E2E8F0" stroke-dasharray="4,3"/>
+          <!-- Right: Histogram -->
+          <text x="342" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1B365D">Histogram (Cột dính liền)</text>
+          <line x1="245" y1="130" x2="440" y2="130" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="252" y="108" width="36" height="22" fill="#1DB954" opacity="0.82" stroke="#0F5132" stroke-width="0.8"/>
+          <rect x="288" y="84" width="36" height="46" fill="#1DB954" opacity="0.82" stroke="#0F5132" stroke-width="0.8"/>
+          <rect x="324" y="46" width="36" height="84" fill="#1DB954" opacity="0.82" stroke="#0F5132" stroke-width="0.8"/>
+          <rect x="360" y="64" width="36" height="66" fill="#1DB954" opacity="0.82" stroke="#0F5132" stroke-width="0.8"/>
+          <rect x="396" y="98" width="36" height="32" fill="#1DB954" opacity="0.82" stroke="#0F5132" stroke-width="0.8"/>
+          <text x="270" y="145" text-anchor="middle" font-size="9.5" fill="#334155">0–2</text>
+          <text x="306" y="145" text-anchor="middle" font-size="9.5" fill="#334155">2–4</text>
+          <text x="342" y="145" text-anchor="middle" font-size="9.5" fill="#334155">4–6</text>
+          <text x="378" y="145" text-anchor="middle" font-size="9.5" fill="#334155">6–8</text>
+          <text x="414" y="145" text-anchor="middle" font-size="9.5" fill="#334155">8–10</text>
+          <text x="342" y="164" text-anchor="middle" font-size="10" fill="#DC2626" font-weight="600">Không được đảo thứ tự khoảng</text>
+        </svg>
+        <div style="font-weight:700; color:var(--navy); margin-bottom:4px;">Cách đọc 3 yếu tố trên Histogram</div>
+        <ul style="margin-left:18px; font-size:13px; color:var(--text);">
           <li><strong>Trục X (<code>bins</code>):</strong> Chia dải giá trị từ thấp nhất (3.5M) đến cao nhất (19.76M) thành các khoảng bằng nhau <strong>dính liền nhau</strong>.</li>
-          <li><strong>Trục Y (Tần suất):</strong> Số ngày rơi vào từng khoảng — cột càng cao nghĩa là mức lượt nghe đó xuất hiện càng nhiều ngày.</li>
-          <li><strong>Thử đổi <code>bins</code>:</strong> Ít quá (5) thì gom thô mất chi tiết; nhiều quá (30) thì vụn khó nhìn dáng chung; <code>10–15</code> là vừa đẹp.</li>
+          <li><strong>Trục Y (Tần suất):</strong> Đếm xem <strong>có bao nhiêu ngày</strong> rơi vào từng khoảng.</li>
+          <li><strong>Đổi <code>bins</code>:</strong> Ít quá (5) thì gom thô mất chi tiết; nhiều quá (30) thì vụn; <code>10–15</code> là vừa đẹp.</li>
         </ul>
       </div>
       <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px;">
-        <div style="font-weight:700; color:var(--navy); margin-bottom:8px;">Phân biệt nhanh Bar Chart vs Histogram</div>
+        <div style="font-weight:700; color:var(--navy); margin-bottom:8px;">Bảng phân biệt chi tiết Bar Chart vs Histogram (5 điểm khác biệt)</div>
         <div class="table-wrap">
-          <table class="data-tbl">
-            <thead><tr><th>Tiêu chí</th><th>Bar Chart</th><th>Histogram</th></tr></thead>
+          <table class="data-tbl" style="white-space:normal;">
+            <thead><tr><th>Tiêu chí</th><th>Bar Chart (Biểu đồ cột)</th><th>Histogram (Biểu đồ tần suất)</th></tr></thead>
             <tbody>
-              <tr><td><strong>Đầu vào</strong></td><td>Danh mục chữ + Số</td><td>Chỉ 1 cột số liên tục</td></tr>
-              <tr><td><strong>Trục X</strong></td><td>Nhóm rời rạc (tách rời)</td><td>Khoảng số (dính liền)</td></tr>
-              <tr><td><strong>Mục đích</strong></td><td>So sánh ai lớn hơn</td><td>Xem tập trung / lệch về đâu</td></tr>
+              <tr><td><strong>1. Đầu vào</strong></td><td><strong>2 cột:</strong> Nhóm chữ + Số đã tính sẵn</td><td><strong>Chỉ 1 cột số thô</strong> (tự đếm tần suất)</td></tr>
+              <tr><td><strong>2. Trục X</strong></td><td>Danh mục rời rạc (cột <strong>có khe hở</strong>)</td><td>Khoảng số liên tục <code>bins</code> (cột <strong>dính liền</strong>)</td></tr>
+              <tr><td><strong>3. Trục Y</strong></td><td>Giá trị của từng nhóm (doanh thu, TB lượt nghe...)</td><td>Luôn là <strong>số lần xuất hiện / tần suất</strong></td></tr>
+              <tr><td><strong>4. Đổi thứ tự cột?</strong></td><td><strong>Được phép</strong> (thường xếp từ cao xuống thấp)</td><td><strong>Không được đổi</strong> (trục số phải tăng dần)</td></tr>
+              <tr><td><strong>5. Ví dụ thực tế</strong></td><td>So sánh TB lượt nghe 5 bài hát, Top 5 ngành</td><td>Phổ điểm kiểm tra cả lớp, 366 ngày <em>Shape of You</em></td></tr>
             </tbody>
           </table>
         </div>
@@ -809,6 +840,61 @@
     </div>
     <div class="chart-wrap"><svg id="svg-box" viewBox="0 0 760 320"></svg></div>
     <div class="stat-row" id="box-stats-row"></div>
+    <div class="grid-2" style="margin:12px 0;">
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px;">
+        <div style="font-weight:700; color:var(--navy); margin-bottom:8px;">Giải phẫu 7 thành phần của một chiếc Box Plot</div>
+        <svg viewBox="0 0 460 250" style="width:100%; height:auto; display:block; background:#FFFFFF; border:1px solid var(--border); border-radius:8px;">
+          <!-- Whisker vertical -->
+          <line x1="105" y1="54" x2="105" y2="218" stroke="#334155" stroke-width="2.2"/>
+          <!-- Upper & lower whisker caps -->
+          <line x1="80" y1="54" x2="130" y2="54" stroke="#334155" stroke-width="2.5"/>
+          <line x1="80" y1="218" x2="130" y2="218" stroke="#334155" stroke-width="2.5"/>
+          <!-- Box Q3 to Q1 -->
+          <rect x="65" y="92" width="80" height="86" fill="#2E86AB" fill-opacity="0.22" stroke="#2E86AB" stroke-width="2.2" rx="4"/>
+          <!-- Median line -->
+          <line x1="65" y1="146" x2="145" y2="146" stroke="#DC2626" stroke-width="3.2"/>
+          <!-- Outlier dot -->
+          <circle cx="105" cy="24" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.5"/>
+          <!-- Brace for IQR -->
+          <path d="M 48 92 L 40 92 L 40 178 L 48 178" fill="none" stroke="#6D28D9" stroke-width="2"/>
+          <text x="34" y="132" text-anchor="end" font-size="10.5" font-weight="700" fill="#6D28D9">IQR</text>
+          <text x="34" y="145" text-anchor="end" font-size="9.5" fill="#6D28D9">(50%)</text>
+          <!-- Callout lines & labels -->
+          <line x1="115" y1="24" x2="165" y2="24" stroke="#DC2626" stroke-dasharray="3,2"/>
+          <text x="170" y="28" font-size="11.5" font-weight="700" fill="#DC2626">Outlier (Chấm đỏ ngoài râu)</text>
+          <line x1="135" y1="54" x2="165" y2="54" stroke="#64748B" stroke-dasharray="3,2"/>
+          <text x="170" y="58" font-size="11" font-weight="600" fill="#334155">Râu trên (tối đa Q3 + 1.5 × IQR)</text>
+          <line x1="148" y1="92" x2="165" y2="92" stroke="#2E86AB" stroke-dasharray="3,2"/>
+          <text x="170" y="96" font-size="11" font-weight="700" fill="#1B365D">Cạnh trên Q3 (Mốc 75%)</text>
+          <line x1="148" y1="146" x2="165" y2="146" stroke="#DC2626" stroke-dasharray="3,2"/>
+          <text x="170" y="150" font-size="11.5" font-weight="700" fill="#DC2626">Vạch đỏ Trung vị Q2 (Mốc 50%)</text>
+          <line x1="148" y1="178" x2="165" y2="178" stroke="#2E86AB" stroke-dasharray="3,2"/>
+          <text x="170" y="182" font-size="11" font-weight="700" fill="#1B365D">Cạnh dưới Q1 (Mốc 25%)</text>
+          <line x1="135" y1="218" x2="165" y2="218" stroke="#64748B" stroke-dasharray="3,2"/>
+          <text x="170" y="222" font-size="11" font-weight="600" fill="#334155">Râu dưới (tối thiểu Q1 − 1.5 × IQR)</text>
+          <text x="170" y="122" font-size="10.5" fill="#6D28D9" font-weight="600">Thân hộp = 50% dữ liệu ở giữa (Q3 − Q1)</text>
+        </svg>
+      </div>
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <div>
+          <div style="font-weight:700; color:var(--navy); margin-bottom:6px;">Ví dụ siêu nhỏ với 9 điểm kiểm tra</div>
+          <p style="font-size:13px; color:var(--text); margin-bottom:6px;">Xếp 9 điểm từ bé đến lớn: <code>4, 5, 6, 6, 7, 8, 8, 9, 10</code></p>
+          <ul style="margin-left:18px; font-size:13px; color:var(--text);">
+            <li><strong>Trung vị (50%):</strong> số đứng chính giữa = <strong>7</strong>.</li>
+            <li><strong>Q<sub>1</sub> = 6</strong> (giữa nửa dưới), <strong>Q<sub>3</sub> = 8</strong> (giữa nửa trên) → <strong>IQR = 8 − 6 = 2</strong>.</li>
+            <li>Nếu thêm 1 bạn bị <strong>1 điểm</strong> (nhỏ hơn ngưỡng râu dưới <code>6 − 1.5×2 = 3</code>), điểm <code>1</code> lập tức tách ra thành <strong>chấm đỏ Outlier</strong>!</li>
+          </ul>
+        </div>
+        <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:10px 12px;">
+          <div style="font-weight:700; color:var(--teal); font-size:13.5px; margin-bottom:4px;">3 bước đọc Box Plot trong 5 giây:</div>
+          <ol style="margin-left:18px; font-size:13px; color:var(--text);">
+            <li><strong>Nhìn vạch đỏ:</strong> Nhóm nào cao hơn → mức phổ biến lớn hơn.</li>
+            <li><strong>Nhìn độ dài hộp:</strong> Hộp dài → biến động mạnh; hộp dẹt → ổn định.</li>
+            <li><strong>Nhìn vạch lệch &amp; chấm ngoài râu:</strong> Vạch lệch về đáy = lệch phải; chấm ngoài râu = ngày đột biến (Outliers).</li>
+          </ol>
+        </div>
+      </div>
+    </div>
     <div class="stat-row" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
       <div class="stat-card" style="text-align:left;"><div style="font-weight:700;color:var(--navy);font-size:13.5px;">1. Cạnh dưới (Q<sub>1</sub> — 25%)</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">25% số ngày có lượt nghe thấp hơn mức này.</div></div>
       <div class="stat-card" style="text-align:left;"><div style="font-weight:700;color:var(--red);font-size:13.5px;">2. Vạch đỏ (Trung vị — 50%)</div><div style="font-size:12.5px;color:var(--muted);margin-top:3px;">Con số đứng chính giữa hàng (50% cao hơn, 50% thấp hơn).</div></div>
@@ -851,6 +937,28 @@
         <div class="chart-wrap"><svg id="svg-story" viewBox="0 0 760 330"></svg></div>
         <div id="story-takeaway" class="callout green" style="margin-top:12px;"></div>
       </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:5px solid var(--teal);">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+      <div>
+        <div class="card-title" style="margin-bottom:4px;">Câu chuyện dữ liệu hoàn chỉnh (Ghép trọn từ 5 bước B1 → B5)</div>
+        <div style="font-size:13px; color:var(--muted);">Khán giả: <strong>Người yêu nhạc &amp; Nhà sản xuất</strong> &nbsp;|&nbsp; Nguồn: <strong>spotify.csv (366 ngày)</strong> &nbsp;|&nbsp; Hình thức: <strong>Blog phân tích / Thuyết trình 1–2 phút</strong></div>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="copyText('full-story-spotify', this)">Sao chép câu chuyện mẫu</button>
+    </div>
+
+    <div id="full-story-spotify" style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:16px 18px; font-size:14.2px; line-height:1.75; color:var(--text);">
+      <div style="font-size:16.5px; font-weight:800; color:var(--navy); margin-bottom:10px;">Vòng đời của một bản siêu hit: Ngay cả kỷ lục tỷ lượt nghe cũng chỉ "nóng" được 2–3 tháng!</div>
+      <p style="margin-bottom:10px;"><span class="step-num" style="margin-right:6px;">Mở đầu (B1 + B3)</span>Năm 2017, hàng tỷ lượt nghe trên Spotify dồn về những cái tên quen thuộc như <em>Shape of You</em>, <em>Despacito</em> hay <em>HUMBLE.</em> Nhưng nếu bạn là một nhà sản xuất âm nhạc, câu hỏi quan trọng nhất là: trong cuộc đua Top 5 này, bài nào thống trị mạnh nhất và một bản siêu hit thực sự giữ được sức nóng trong bao lâu?</p>
+      <p style="margin-bottom:10px;"><span class="step-num" style="margin-right:6px;">Bằng chứng 1 — Line &amp; Bar (B2 + B4)</span>Khi làm sạch 366 ngày dữ liệu từ <code>spotify.csv</code> (giữ nguyên các ô <code>NaN</code> ở giai đoạn bài hát chưa phát hành để không bóp méo trung bình), biểu đồ đường cho thấy hai cơn sốt nối tiếp nhau: <em>Shape of You</em> bùng nổ đầu năm với đỉnh <strong>19.8 triệu lượt/ngày</strong> (03/2017), rồi <em>Despacito</em> tạo cơn bão mùa hè vượt trội hơn ở mức <strong>23.2 triệu lượt/ngày</strong> (26/05/2017). Tính trung bình suốt giai đoạn lên sóng, <em>Despacito</em> dẫn đầu (<strong>9.17 triệu/ngày</strong>) và <em>Shape of You</em> bám sát (<strong>8.18 triệu/ngày</strong>) — cao gấp đôi 3 bản hit còn lại (~4.35–4.69 triệu/ngày).</p>
+      <p style="margin-bottom:10px;"><span class="step-num" style="margin-right:6px;">Bằng chứng 2 — Box &amp; Scatter (B4)</span>Tuy nhiên, điểm bất ngờ nằm ở độ bền sức nóng. Box Plot chỉ ra <em>Despacito</em> biến động dữ dội nhất (<strong>IQR = 10.26 triệu</strong>), còn <em>HUMBLE.</em> tạo tới <strong>3 ngày đột biến ngoại lai</strong> lên tới <strong>13.14 triệu lượt</strong> ngay tuần đầu ra mắt rồi hạ nhiệt nhanh. Đặc biệt, Scatter Plot của <em>Shape of You</em> theo thời gian có tương quan âm rất chặt (<strong>r = -0.92</strong>): cứ qua mỗi tuần, lượt nghe lại tụt đều gần như một đường thẳng đi xuống.</p>
+      <p style="margin-bottom:0;"><span class="step-num" style="margin-right:6px;">Thông điệp chốt (B5)</span><strong>Bài học cho nghệ sĩ và nhà sản xuất:</strong> Ngay cả những bản siêu hit tỷ lượt nghe cũng chỉ giữ đỉnh khoảng <strong>2–3 tháng</strong> trước khi bước vào chu kỳ hạ nhiệt tất yếu. Muốn giữ vững vị trí trên bảng xếp hạng, ê-kíp cần chuẩn bị sẵn bản remix, MV hậu trường hoặc ca khúc kế tiếp để tung ra đúng điểm rơi 2–3 tháng sau ngày đạt đỉnh!</p>
+    </div>
+
+    <div class="callout" style="margin-top:12px; margin-bottom:0;">
+      <strong>Công thức trình bày miệng 1–2 phút cho học sinh:</strong> <em>Câu hỏi gợi tò mò (B1+B3) → 2–3 con số đắt giá từ biểu đồ (B4) → 1 điểm bất ngờ (Outlier / Tương quan) → Lời khuyên chốt (B5).</em>
     </div>
   </div>
 </section>
@@ -923,6 +1031,54 @@
         <li><strong>Tự kiểm chứng số liệu:</strong> Luôn đối chiếu con số AI viết với kết quả thật chạy ra trên Google Colab.</li>
         <li><strong>Làm chủ câu chuyện:</strong> AI chỉ gợi ý cách diễn đạt, còn câu hỏi và góc nhìn phân tích vẫn là của em.</li>
       </ol>
+    </div>
+  </div>
+
+  <div class="card" style="border-left:5px solid var(--purple);">
+    <div class="card-title">4. Cách dùng AI tạo Câu chuyện dữ liệu hoàn chỉnh sau khi làm xong 5 bước (B1 → B5)</div>
+    <p class="card-sub">Đừng chỉ bảo AI "viết giùm mình câu chuyện về tỷ phú" (AI sẽ bịa số!). Hãy điền xong <strong>5 bước B1 → B5 bằng số liệu thật từ Colab</strong> trước, rồi đưa cho AI ghép thành bài hoàn chỉnh theo 4 bước dưới đây:</p>
+
+    <div class="stat-row" style="grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); margin-bottom:16px;">
+      <div class="stat-card" style="text-align:left;"><span class="step-num">Bước 1</span><div style="font-weight:700;color:var(--navy);">Tự gom số thật</div><div style="font-size:12.5px;color:var(--muted);">Chạy Colab xong và điền đủ B1 → B5 vào Notebook.</div></div>
+      <div class="stat-card" style="text-align:left;"><span class="step-num">Bước 2</span><div style="font-weight:700;color:var(--navy);">Dán vào Khung Prompt</div><div style="font-size:12.5px;color:var(--muted);">Sao chép mẫu bên trái, thay số liệu của em vào ngoặc vuông.</div></div>
+      <div class="stat-card" style="text-align:left;"><span class="step-num">Bước 3</span><div style="font-weight:700;color:var(--navy);">Kiểm tra lại từng số</div><div style="font-size:12.5px;color:var(--muted);">Đối chiếu bài AI viết với biểu đồ thật xem có bị sai số nào không.</div></div>
+      <div class="stat-card" style="text-align:left;"><span class="step-num">Bước 4</span><div style="font-weight:700;color:var(--navy);">Chỉnh giọng tự nhiên</div><div style="font-size:12.5px;color:var(--muted);">Rút gọn lại câu chữ cho hợp giọng nói của em khi trình bày 1–2 phút.</div></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="prompt-card" style="margin-bottom:0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <strong style="color:var(--navy);">Khung Prompt chuẩn ghép 5 bước (B1 → B5)</strong>
+          <button class="btn btn-outline btn-sm" onclick="copyText('pr-story-5step', this)">Sao chép khung Prompt</button>
+        </div>
+        <div class="prompt-text" id="pr-story-5step" style="white-space:pre-line; line-height:1.6;">Đóng vai một người kể chuyện dữ liệu cho học sinh THCS–THPT. Hãy giúp mình ghép 5 bước dưới đây thành 1 câu chuyện dữ liệu hoàn chỉnh (khoảng 180–220 chữ, đọc trong 1–2 phút).
+
+Yêu cầu bắt buộc: Giữ nguyên 100% các con số mình cung cấp, KHÔNG tự bịa thêm số liệu mới. Chia làm 3 phần: Tiêu đề thu hút, Thân bài mạch lạc nối các biểu đồ, và Thông điệp chốt.
+
+- B1 (Khán giả): [Học sinh cấp 2–3 tò mò về nghề nghiệp &amp; bản đồ tỷ phú]
+- B2 (Dữ liệu): [Billionaires.csv gồm 2.640 tỷ phú; đã làm sạch Net Worth sang float và bỏ 64 dòng thiếu Age]
+- B3 (Câu hỏi): [Việt Nam có mấy tỷ phú? Ngành nào nhiều tỷ phú nhất? Càng lớn tuổi có càng giàu không?]
+- B4 (Dẫn chứng từ biểu đồ):
+  + Bar ngang: Việt Nam có 6 tỷ phú, tổng 12.6 tỷ USD (Phạm Nhật Vượng dẫn đầu 4.3 tỷ USD).
+  + Bar đứng: Top 3 ngành nhiều tỷ phú nhất là Finance &amp; Investments (372), Manufacturing (325), Technology (313).
+  + Scatter Plot: Tuổi vs Tài sản có tương quan r = 0.067 (hầu như không liên hệ).
+- B5 (Thông điệp &amp; Hình thức): [Tuổi tác không quyết định sự giàu có bằng việc chọn đúng lĩnh vực tạo giá trị lớn; trình bày dạng Infographic]</div>
+      </div>
+
+      <div style="background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:14px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+        <div>
+          <strong style="color:var(--navy); display:block; margin-bottom:6px;">Ví dụ câu chuyện hoàn chỉnh AI tạo ra (từ 5 bước trên)</strong>
+          <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:8px; padding:12px 14px; font-size:13.5px; line-height:1.65; color:var(--text);">
+            <div style="font-weight:800; color:var(--navy); margin-bottom:6px;">Tuổi trẻ có làm tỷ phú được không? Sự thật từ 2.640 tỷ phú thế giới!</div>
+            <p style="margin-bottom:8px;">Nhiều bạn trẻ thường nghĩ phải tích lũy đến tuổi xế chiều mới có cơ hội bước vào danh sách tỷ phú. Nhưng khi phân tích <strong>2.640 tỷ phú</strong> từ <code>Billionaires.csv</code>, biểu đồ Scatter Plot lại cho ra một kết quả bất ngờ: tương quan giữa Tuổi và Tài sản chỉ đạt <strong>r = 0.067</strong> — tức là tuổi tác hầu như không quyết định mức độ giàu có!</p>
+            <p style="margin-bottom:8px;">Vậy yếu tố nào mới tạo ra tỷ phú? Nhìn vào biểu đồ cột Top 5 ngành nghề, 3 lĩnh vực dẫn đầu là <strong>Tài chính (372)</strong>, <strong>Sản xuất (325)</strong> và <strong>Công nghệ (313)</strong>. Ngay tại Việt Nam, bản đồ tỷ phú cũng ghi nhận <strong>6 gương mặt</strong> với tổng tài sản <strong>12.6 tỷ USD</strong>, dẫn đầu là Phạm Nhật Vượng (<strong>4.3 tỷ USD</strong>).</p>
+            <p style="margin-bottom:0;"><strong>Thông điệp chốt:</strong> Thay vì chờ "đủ tuổi", điều quan trọng nhất với tụi mình hôm nay là rèn kỹ năng và chọn đúng những ngành tạo giá trị lớn như Công nghệ, Sản xuất hay Tài chính!</p>
+          </div>
+        </div>
+        <div class="callout green" style="margin:0; font-size:13px;">
+          <strong>Kiểm tra trước khi đọc trước lớp:</strong> Đủ số liệu thật (<code>2.640</code>, <code>r = 0.067</code>, <code>372/325/313</code>, <code>6</code> tỷ phú VN = <code>12.6 tỷ USD</code>) và đúng khung <strong>Infographic</strong> đã chọn ở B5!
+        </div>
+      </div>
     </div>
   </div>
 </section>

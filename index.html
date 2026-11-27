@@ -3,20 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MindX Computer Science Advanced (CSA) — Học liệu lớp học</title>
+<title>MindX CSA — Cổng Học Liệu Toàn Khóa (14 Buổi)</title>
 <style>
   :root {
     --navy: #1B365D;
     --navy-dark: #102440;
     --teal: #2E86AB;
     --teal-light: #EBF5FA;
+    --green: #16A34A;
+    --green-bg: #ECFDF5;
+    --amber: #D97706;
+    --amber-bg: #FFFBEB;
+    --purple: #6D28D9;
+    --purple-bg: #F5F3FF;
     --bg: #F1F5F9;
     --card: #FFFFFF;
     --text: #1E293B;
     --muted: #64748B;
     --border: #E2E8F0;
     --radius: 12px;
-    --shadow: 0 2px 12px rgba(15, 23, 42, 0.07);
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -29,76 +35,199 @@
   header {
     background: linear-gradient(135deg, var(--navy-dark), var(--navy) 60%, #244C7E);
     color: #FFFFFF;
-    padding: 28px 18px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+    padding: 26px 18px 22px;
+    box-shadow: 0 3px 14px rgba(0, 0, 0, 0.16);
   }
   .header-inner {
-    max-width: 960px;
+    max-width: 1180px;
     margin: 0 auto;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
   }
   .badge {
     display: inline-block;
-    background: rgba(255,255,255,0.16);
-    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     padding: 4px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.4px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
-  header h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
-  header p { font-size: 14.5px; opacity: 0.9; }
+  header h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+  header p { font-size: 14.5px; opacity: 0.9; max-width: 760px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .kpi-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .kpi-val { font-size: 22px; font-weight: 800; line-height: 1.15; }
+  .kpi-lbl { font-size: 12.5px; opacity: 0.88; margin-top: 2px; }
+
   main {
-    max-width: 960px;
-    margin: 24px auto 48px;
+    max-width: 1180px;
+    margin: 24px auto 52px;
     padding: 0 16px;
   }
-  .card {
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 26px 0 12px;
+  }
+  .section-head h2 {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .section-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+
+  /* Featured Interactive Apps */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .app-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 22px;
+    padding: 18px;
     box-shadow: var(--shadow);
-    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.15s, border-color 0.15s;
   }
-  .lesson-tag {
+  .app-card:hover { transform: translateY(-2px); border-color: var(--teal); }
+  .app-card.highlight { border-left: 5px solid var(--teal); }
+  .tag-pill {
     display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
     background: var(--teal-light);
     color: var(--teal);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-bottom: 8px;
   }
-  .card h2 {
-    font-size: 20px;
-    color: var(--navy);
-    margin-bottom: 6px;
-  }
-  .card-sub {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 16px;
-  }
-  .actions {
+  .tag-pill.green { background: var(--green-bg); color: var(--green); }
+  .tag-pill.amber { background: var(--amber-bg); color: var(--amber); }
+  .tag-pill.purple { background: var(--purple-bg); color: var(--purple); }
+  .app-card h3 { font-size: 17px; color: var(--navy); margin: 6px 0 4px; }
+  .app-card p { font-size: 13.5px; color: var(--muted); }
+
+  /* Filter & Search Bar */
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pill-btn {
+    background: #FFFFFF;
+    color: var(--text);
+    border: 1px solid #CBD5E1;
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill-btn:hover { border-color: var(--teal); color: var(--teal); }
+  .pill-btn.active { background: var(--navy); color: #FFFFFF; border-color: var(--navy); }
+  .search-input {
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    min-width: 240px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(46, 134, 171, 0.14); }
+
+  /* 14 Sessions List */
+  .sessions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .session-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-    margin-bottom: 16px;
+  }
+  .session-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .session-num {
+    font-weight: 800;
+    font-size: 12.5px;
+    color: #FFFFFF;
+    background: var(--navy);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .session-card h3 { font-size: 16px; color: var(--navy); line-height: 1.35; }
+  .session-goal { font-size: 13.5px; color: var(--muted); }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
   }
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 10px 16px;
-    border-radius: 9px;
-    font-size: 14px;
+    gap: 5px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12.8px;
     font-weight: 600;
     text-decoration: none;
-    transition: all 0.16s;
     border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s;
   }
   .btn-primary { background: var(--teal); color: #FFFFFF; }
   .btn-primary:hover { background: #236B8A; }
@@ -106,70 +235,539 @@
   .btn-navy:hover { background: var(--navy-dark); }
   .btn-outline { background: #FFFFFF; color: var(--navy); border-color: #CBD5E1; }
   .btn-outline:hover { border-color: var(--teal); color: var(--teal); background: #F8FAFC; }
-  .file-list {
-    list-style: none;
+  .btn-ghost { background: #F8FAFC; color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover { border-color: var(--navy); }
+
+  .session-details {
+    display: none;
     border-top: 1px dashed #CBD5E1;
-    padding-top: 12px;
+    padding-top: 10px;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .session-details.open { display: block; }
+  .session-details ul { margin-left: 18px; margin-top: 4px; }
+  .session-details li { margin-bottom: 2px; }
+
+  /* Datasets Grid */
+  .data-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 10px;
   }
-  .file-item {
-    background: #F8FAFC;
+  .data-card {
+    background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 13.5px;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
   }
-  .file-item strong { color: var(--navy); display: block; margin-bottom: 2px; }
-  .file-item span { color: var(--muted); font-size: 12.5px; }
+  .data-name {
+    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .data-desc { font-size: 12.5px; color: var(--muted); }
+
   footer {
     text-align: center;
     color: var(--muted);
-    font-size: 12.5px;
-    margin-top: 24px;
+    font-size: 12.8px;
+    margin-top: 34px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .apps-grid, .sessions-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    header h1 { font-size: 20px; }
+    .search-input { width: 100%; }
   }
 </style>
 </head>
 <body>
+
 <header>
   <div class="header-inner">
-    <span class="badge">MINDX • COMPUTER SCIENCE ADVANCED</span>
-    <h1>Mục lục Học liệu Lớp CSA</h1>
-    <p>Truy cập nhanh trang web học tập tương tác, Notebook thực hành Google Colab và bộ dữ liệu mẫu.</p>
+    <div class="brand-row">
+      <div>
+        <span class="badge">MINDX • COMPUTER SCIENCE ADVANCED (CSA)</span>
+        <h1>Cổng Học Liệu Toàn Khóa MindX CSA</h1>
+        <p>Hệ thống trọn bộ 14 buổi học Khoa học Dữ liệu: Web tương tác trực quan, Notebook Google Colab thực hành, dữ liệu CSV chuẩn và dự án mẫu cuối khóa (SPCK).</p>
+      </div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-val">14 Buổi</div><div class="kpi-lbl">Lộ trình chuẩn CSA (3 chặng)</div></div>
+      <div class="kpi-card"><div class="kpi-val">4 Web App</div><div class="kpi-lbl">Chạy trực tiếp trên trình duyệt</div></div>
+      <div class="kpi-card"><div class="kpi-val">21 Notebook</div><div class="kpi-lbl">Thực hành &amp; BTVN Google Colab</div></div>
+      <div class="kpi-card"><div class="kpi-val">14 Bộ CSV</div><div class="kpi-lbl">Dữ liệu chuẩn đã làm sạch</div></div>
+    </div>
   </div>
 </header>
 
 <main>
-  <section class="card">
-    <span class="lesson-tag">BÀI 6</span>
-    <h2>Trực quan hóa dữ liệu &amp; Kể chuyện bằng dữ liệu</h2>
-    <p class="card-sub">Khám phá &amp; Làm sạch dữ liệu → 5 Biểu đồ cốt lõi (Line, Bar, Histogram, Scatter, Box Plot) → Kể chuyện mẫu 5 bước → Dùng AI &amp; Mini Project 1.</p>
-
-    <div class="actions">
-      <a class="btn btn-primary" href="Bai_6/bai_6_interactive.html">Mở Web Tương tác Bài 6 →</a>
-      <a class="btn btn-navy" href="Bai_6/Bai_6_Hoc_Vien_DonGian-v4.ipynb" download>Tải Notebook Học viên (.ipynb)</a>
-      <a class="btn btn-outline" href="Bai_6/spotify.csv" download>Tải spotify.csv</a>
-      <a class="btn btn-outline" href="Bai_6/Billionaires.csv" download>Tải Billionaires.csv</a>
+  <!-- ==================== SECTION 1: 4 INTERACTIVE WEB APPS ==================== -->
+  <div class="section-head" style="margin-top:4px;">
+    <div>
+      <h2>1. 4 Ứng dụng Web Học Tập Tương Tác</h2>
+      <div class="section-sub">Bấm mở trực tiếp trên trình duyệt — không cần cài đặt phần mềm.</div>
     </div>
+  </div>
+  <div class="apps-grid" id="apps-grid"></div>
 
-    <ul class="file-list">
-      <li class="file-item">
-        <strong>Web học tập tương tác</strong>
-        <span>7 tab: Làm sạch, 5 Biểu đồ, Kể chuyện mẫu, AI, Quiz 10 câu, Mini Project &amp; Hỏi – Đáp.</span>
-      </li>
-      <li class="file-item">
-        <strong>Notebook Google Colab (V4)</strong>
-        <span>Phiên bản học viên điền khuyết kèm Bảng nhắc nhanh &amp; Mini Project 1.</span>
-      </li>
-      <li class="file-item">
-        <strong>Dữ liệu thực hành CSV</strong>
-        <span><code>spotify.csv</code> (366 ngày) và <code>Billionaires.csv</code> (2.640 tỷ phú).</span>
-      </li>
-    </ul>
-  </section>
+  <!-- ==================== SECTION 2: 14 SESSIONS ROADMAP ==================== -->
+  <div class="section-head">
+    <div>
+      <h2>2. Lộ trình 14 Buổi học &amp; Tài nguyên theo buổi</h2>
+      <div class="section-sub">Lọc theo chặng hoặc tìm theo tên chủ đề, thư viện, tên file thực hành.</div>
+    </div>
+  </div>
 
-  <footer>MindX Computer Science Advanced (CSA)</footer>
+  <div class="toolbar">
+    <div class="filter-pills">
+      <button class="pill-btn active" onclick="filterSessions('all', this)">Tất cả (14 buổi)</button>
+      <button class="pill-btn" onclick="filterSessions('s1', this)">Chặng 1: Nền tảng &amp; Pandas (B1–B4)</button>
+      <button class="pill-btn" onclick="filterSessions('s2', this)">Chặng 2: Trực quan &amp; Dự đoán (B5–B9)</button>
+      <button class="pill-btn" onclick="filterSessions('s3', this)">Chặng 3: Dự án cuối khóa SPCK (B10–B14)</button>
+    </div>
+    <input type="search" id="session-search" class="search-input" placeholder="Tìm buổi học, Pandas, Matplotlib, CSV..." oninput="renderSessions()">
+  </div>
+
+  <div class="sessions-grid" id="sessions-grid"></div>
+
+  <!-- ==================== SECTION 3: SHARED DATASETS ==================== -->
+  <div class="section-head">
+    <div>
+      <h2>3. Kho Dữ Liệu Thực Hành Dùng Chung (<code>data/</code>)</h2>
+      <div class="section-sub">Tải về máy để upload lên Google Colab khi thực hành trên lớp hoặc làm bài tập về nhà.</div>
+    </div>
+  </div>
+  <div class="data-grid" id="data-grid"></div>
+
+  <footer>
+    MindX Computer Science Advanced (CSA) • Toàn bộ liên kết học liệu dành cho học viên đã được sắp xếp đồng bộ theo 14 buổi.
+  </footer>
 </main>
+
+<script>
+const APPS = [
+  {
+    tag: 'Mới nhất • V4 • Buổi 6',
+    tagCls: 'green',
+    highlight: true,
+    title: 'Bài 6: Trực quan hóa & Kể chuyện bằng dữ liệu',
+    desc: 'Ôn làm sạch (Bẫy NaN), 5 biểu đồ cốt lõi (Line, Bar, Histogram, Scatter + r, Box Plot), kể chuyện mẫu Spotify 5 bước B1→B5, dùng AI, Quiz 10 câu, Mini Project 1 & 12 câu Hỏi–Đáp.',
+    href: 'Bai_6/bai_6_interactive.html',
+    btnText: 'Mở Web Bài 6 →'
+  },
+  {
+    tag: 'Buổi 1 – 4 • Canteen',
+    tagCls: '',
+    highlight: false,
+    title: 'Mind CSA: Nền tảng Dữ liệu & Pandas Lab',
+    desc: 'Lộ trình nhập môn Buổi 1–4 với bộ dữ liệu Canteen: câu hỏi thống kê, mô phỏng từng bước lọc dữ liệu, tính giá trị, nhóm dữ liệu và câu hỏi kiểm tra có giải thích.',
+    href: 'apps/mind-csa.html',
+    btnText: 'Mở Mind CSA →'
+  },
+  {
+    tag: 'Buổi 2 – 4 • Billionaires',
+    tagCls: 'amber',
+    highlight: false,
+    title: 'Khám phá Tỷ phú Thế giới (Billionaires)',
+    desc: 'Chuỗi bài tương tác xuyên suốt Buổi 2–3–4 trên bộ dữ liệu 2.640 tỷ phú: đọc CSV, Series/DataFrame, boolean filtering, làm sạch và groupby.',
+    href: 'apps/billionaires-2-3-4.html',
+    btnText: 'Mở Billionaires Lab →'
+  },
+  {
+    tag: 'Toàn khóa • Feynman Studio',
+    tagCls: 'purple',
+    highlight: false,
+    title: 'CSA Studio: Học bằng cách giảng lại',
+    desc: 'Ôn tập chủ động theo phương pháp Feynman cho các khái niệm cốt lõi toàn khóa CSA: tự giải thích lại kiến thức và kiểm tra mức độ hiểu sâu.',
+    href: 'apps/feynman-studio.html',
+    btnText: 'Mở CSA Studio →'
+  }
+];
+
+const SESSIONS = [
+  {
+    id: 1,
+    stage: 's1',
+    stageLabel: 'Chặng 1 • Nền tảng',
+    stageCls: '',
+    title: 'Buổi 1: Làm quen với Dữ liệu',
+    goal: 'Phân biệt DA/DE/DS, nắm Vòng đời Phân tích dữ liệu 5 bước và biết đặt Câu hỏi thống kê đo lường được.',
+    topics: [
+      'Khái niệm dữ liệu & ứng dụng trong đời sống (Shopee, Spotify, Netflix)',
+      'Vòng đời Phân tích dữ liệu (5 bước)',
+      'Phát biểu vấn đề (Problem Statement) vs Câu hỏi thống kê',
+      'Khởi động Mini Project 1: Lập hồ sơ đề tài'
+    ],
+    links: [
+      { label: 'Web Mind CSA (Buổi 1)', href: 'apps/mind-csa.html', cls: 'btn-primary', download: false },
+      { label: 'Web Feynman Studio', href: 'apps/feynman-studio.html', cls: 'btn-outline', download: false }
+    ]
+  },
+  {
+    id: 2,
+    stage: 's1',
+    stageLabel: 'Chặng 1 • Pandas',
+    stageCls: '',
+    title: 'Buổi 2: Thu thập dữ liệu & Pandas, Notebook',
+    goal: 'Phân biệt dữ liệu định lượng/định tính, làm quen Colab/Jupyter và đọc file CSV bằng pandas.',
+    topics: [
+      'Dữ liệu Định lượng vs Định tính & nguồn dữ liệu mở (Kaggle, Open Data)',
+      'Giới thiệu thư viện pandas, numpy và môi trường Notebook',
+      'Đọc và xem nhanh dữ liệu với pd.read_csv(), head(), shape, info()'
+    ],
+    links: [
+      { label: 'Web Billionaires B2–4', href: 'apps/billionaires-2-3-4.html', cls: 'btn-primary', download: false },
+      { label: 'CSA_Buoi_2_Billionaires.ipynb', href: 'Bai_2/CSA_Buoi_2_Billionaires.ipynb', cls: 'btn-navy', download: true },
+      { label: 'CSA_Buoi_02_Canteen.ipynb', href: 'Bai_2/CSA_Buoi_02_Canteen.ipynb', cls: 'btn-outline', download: true },
+      { label: 'bai2_bat-dau.ipynb', href: 'Bai_2/bai2_bat-dau.ipynb', cls: 'btn-outline', download: true },
+      { label: 'canteen.csv', href: 'data/canteen.csv', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 3,
+    stage: 's1',
+    stageLabel: 'Chặng 1 • Pandas',
+    stageCls: '',
+    title: 'Buổi 3: Series / DataFrame & Lọc dữ liệu',
+    goal: 'Thành thạo cấu trúc Series/DataFrame, tính Mean/Median/Mode và lọc dữ liệu theo điều kiện với loc/iloc.',
+    topics: [
+      'Cấu trúc Pandas Series & DataFrame',
+      'Thống kê cơ bản: Mean, Median, Mode',
+      'Slicing, boolean selection, loc và iloc',
+      'Thực hành lọc bản ghi đa điều kiện trên Billionaires & Zoo'
+    ],
+    links: [
+      { label: 'Web Billionaires B2–4', href: 'apps/billionaires-2-3-4.html', cls: 'btn-primary', download: false },
+      { label: 'CSA_Buoi3_HocSinh.ipynb', href: 'Bai_3/CSA_Buoi3_HocSinh.ipynb', cls: 'btn-navy', download: true },
+      { label: 'CSA_Buoi_3_Billionaires.ipynb', href: 'Bai_3/CSA_Buoi_3_Billionaires.ipynb', cls: 'btn-outline', download: true },
+      { label: 'On_tap_buoi3_hocsinh.ipynb', href: 'Bai_3/On_tap_buoi3_hocsinh.ipynb', cls: 'btn-outline', download: true },
+      { label: 'bai3_series-dataframe.ipynb', href: 'Bai_3/bai3_series-dataframe.ipynb', cls: 'btn-outline', download: true },
+      { label: 'BTVN: hw3.ipynb', href: 'Bai_3/hw3.ipynb', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 4,
+    stage: 's1',
+    stageLabel: 'Chặng 1 • Pandas',
+    stageCls: '',
+    title: 'Buổi 4: Làm sạch, Groupby & Sắp xếp dữ liệu',
+    goal: 'Xử lý dữ liệu thiếu (NaN), sai kiểu, trùng lặp và tổng hợp báo cáo theo nhóm bằng groupby & sort_values.',
+    topics: [
+      'Phát hiện & xử lý NaN, kiểu dữ liệu object/float/datetime, dòng trùng lặp',
+      'Biến đổi cột dữ liệu (Data Transformation)',
+      'Tổng hợp đa chiều với groupby() và sắp xếp sort_values()'
+    ],
+    links: [
+      { label: 'Web Mind CSA', href: 'apps/mind-csa.html', cls: 'btn-primary', download: false },
+      { label: 'Bai_4_Tich_hop.ipynb', href: 'Bai_4/Bai_4_Nhom_va_Sap_xep_Du_lieu_Tich_hop.ipynb', cls: 'btn-navy', download: true },
+      { label: 'CSA_Buoi_4_Billionaires.ipynb', href: 'Bai_4/CSA_Buoi_4_Billionaires.ipynb', cls: 'btn-outline', download: true },
+      { label: 'bai4-1_data-cleaning.ipynb', href: 'Bai_4/bai4-1_data-cleaning.ipynb', cls: 'btn-outline', download: true },
+      { label: 'bai4-2_apply-group-sort.ipynb', href: 'Bai_4/bai4-2_apply-group-sort.ipynb', cls: 'btn-outline', download: true },
+      { label: 'BTVN: hw4.ipynb', href: 'Bai_4/hw4.ipynb', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 5,
+    stage: 's2',
+    stageLabel: 'Chặng 2 • Checkpoint 1',
+    stageCls: 'amber',
+    title: 'Buổi 5: Đánh giá Checkpoint 1 & Ôn tập giữa chặng',
+    goal: 'Kiểm tra kỹ năng đọc, làm sạch, lọc và tổng hợp dữ liệu Pandas; chuẩn bị dữ liệu sạch cho trực quan hóa.',
+    topics: [
+      'Bài kiểm tra thực hành Checkpoint 1 (đọc CSV, lọc, xử lý NaN, groupby)',
+      'Thuyết trình phần khám phá sơ bộ Mini Project 1',
+      'Ôn tập dữ liệu mẫu (car-sales-data.csv, housing_data.csv)'
+    ],
+    links: [
+      { label: 'Web Feynman Studio', href: 'apps/feynman-studio.html', cls: 'btn-primary', download: false },
+      { label: 'car-sales-data.csv', href: 'data/car-sales-data.csv', cls: 'btn-ghost', download: true },
+      { label: 'housing_data.csv', href: 'data/housing_data.csv', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 6,
+    stage: 's2',
+    stageLabel: 'Chặng 2 • Trực quan hóa',
+    stageCls: 'green',
+    title: 'Buổi 6: Trực quan hóa & Kể chuyện bằng dữ liệu (V4)',
+    goal: 'Thành thạo 5 biểu đồ cốt lõi (Line, Bar, Histogram, Scatter + r, Box Plot), quy trình Data Storytelling 5 bước và dùng AI có trách nhiệm.',
+    topics: [
+      'Thử thách làm sạch spotify.csv & Bẫy xử lý NaN',
+      '5 Biểu đồ cốt lõi với Matplotlib & khái niệm tương quan r',
+      'Kể chuyện mẫu 5 bước (B1→B5) trên Spotify & Cầu nối y = ax + b sang Bài 7',
+      'Mini Project 1 trên Billionaires.csv & 12 câu Hỏi – Đáp'
+    ],
+    links: [
+      { label: 'Mở Web Bài 6 (V4) →', href: 'Bai_6/bai_6_interactive.html', cls: 'btn-primary', download: false },
+      { label: 'Bai_6_Hoc_Vien_DonGian-v4.ipynb', href: 'Bai_6/Bai_6_Hoc_Vien_DonGian-v4.ipynb', cls: 'btn-navy', download: true },
+      { label: 'spotify.csv', href: 'Bai_6/spotify.csv', cls: 'btn-outline', download: true },
+      { label: 'Billionaires.csv', href: 'Bai_6/Billionaires.csv', cls: 'btn-outline', download: true },
+      { label: 'BTVN: hw6.ipynb', href: 'Bai_6/hw6.ipynb', cls: 'btn-ghost', download: true },
+      { label: 'BTVN: hw6_mc.ipynb', href: 'Bai_6/hw6_mc.ipynb', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 7,
+    stage: 's2',
+    stageLabel: 'Chặng 2 • Dự đoán',
+    stageCls: 'amber',
+    title: 'Buổi 7: Phân tích dự đoán — Hồi quy tuyến tính đơn biến',
+    goal: 'Hiểu mô hình y = ax + b, tránh bẫy tương quan giả mạo và huấn luyện Linear Regression bằng scikit-learn.',
+    topics: [
+      'Khái niệm Linear Regression & đường xu hướng y = ax + b',
+      'Hiện tượng tương quan giả mạo (Spurious Correlation)',
+      'Huấn luyện & đánh giá mô hình với scikit-learn',
+      'Thực hành trên dữ liệu quảng cáo (ads_data.csv) & xe hơi (hw7_cars.csv)'
+    ],
+    links: [
+      { label: 'bai7_linear-regression.ipynb', href: 'Bai_7/bai7_linear-regression.ipynb', cls: 'btn-navy', download: true },
+      { label: 'BTVN: hw7.ipynb', href: 'Bai_7/hw7.ipynb', cls: 'btn-outline', download: true },
+      { label: 'ads_data.csv', href: 'data/ads_data.csv', cls: 'btn-ghost', download: true },
+      { label: 'hw7_cars.csv', href: 'data/hw7_cars.csv', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 8,
+    stage: 's2',
+    stageLabel: 'Chặng 2 • Dự đoán',
+    stageCls: 'amber',
+    title: 'Buổi 8: Hồi quy tuyến tính đa biến & Train/Test Split',
+    goal: 'Chia tập huấn luyện/kiểm thử (Train/Test Split) và xây dựng mô hình dự đoán từ nhiều đặc trưng đầu vào.',
+    topics: [
+      'Kỹ thuật Train/Test Split tránh học vẹt (Overfitting)',
+      'Mô hình Hồi quy Tuyến tính Đa biến (Multivariable Linear Regression)',
+      'Đọc hệ số hồi quy và đánh giá sai số dự đoán',
+      'Thực hành trên ads_data_full.csv & bộ dữ liệu nâng cao'
+    ],
+    links: [
+      { label: 'bai8_multivar-linear-regression.ipynb', href: 'Bai_8/bai8_multivar-linear-regression.ipynb', cls: 'btn-navy', download: true },
+      { label: 'BTVN: hw8.ipynb', href: 'Bai_8/hw8.ipynb', cls: 'btn-outline', download: true },
+      { label: 'ads_data_full.csv', href: 'data/ads_data_full.csv', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 9,
+    stage: 's2',
+    stageLabel: 'Chặng 2 • Checkpoint 2',
+    stageCls: 'amber',
+    title: 'Buổi 9: Kiểm tra Checkpoint 2 — Mô hình & Data Story',
+    goal: 'Đánh giá tổng hợp kỹ năng xây dựng mô hình dự đoán đơn/đa biến, đọc sai số và hoàn thiện Data Story.',
+    topics: [
+      'Ôn tập tổng hợp Linear Regression đơn biến & đa biến',
+      'Kiểm tra kỹ năng đọc hiểu kết quả phân tích & tối ưu mô hình',
+      'Hoàn thiện tư duy kể chuyện dữ liệu chuẩn bị cho Dự án cuối khóa'
+    ],
+    links: [
+      { label: 'Ôn tập Feynman Studio', href: 'apps/feynman-studio.html', cls: 'btn-primary', download: false },
+      { label: 'Ôn Bài 6 (Data Story)', href: 'Bai_6/bai_6_interactive.html', cls: 'btn-outline', download: false }
+    ]
+  },
+  {
+    id: 10,
+    stage: 's3',
+    stageLabel: 'Chặng 3 • SPCK (GĐ 1)',
+    stageCls: 'purple',
+    title: 'Buổi 10: Dự án cuối khóa (GĐ 1) — Thiết lập Streamlit Dashboard',
+    goal: 'Chọn đề tài SPCK, xem Barem đánh giá và khởi tạo khung ứng dụng Web Dashboard bằng Streamlit.',
+    topics: [
+      'Lên ý tưởng đề tài SPCK, đặt Problem Statement & câu hỏi thống kê',
+      'Làm quen Streamlit: bố cục trang, sidebar, hiển thị bảng & chỉ số KPI',
+      'Tham khảo dự án mẫu Lettuce Growth Tracker (app.py, config.py)'
+    ],
+    links: [
+      { label: 'Barem Đánh giá SPCK (.xlsx)', href: 'SPCK_Sample/CSA_Barem_Danh_Gia_SPCK.xlsx', cls: 'btn-primary', download: true },
+      { label: 'Mẫu: app.py', href: 'SPCK_Sample/app.py', cls: 'btn-navy', download: true },
+      { label: 'Mẫu: requirements.txt', href: 'SPCK_Sample/requirements.txt', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 11,
+    stage: 's3',
+    stageLabel: 'Chặng 3 • SPCK (GĐ 2)',
+    stageCls: 'purple',
+    title: 'Buổi 11: Dự án cuối khóa (GĐ 2) — Phân tích EDA & Biểu đồ',
+    goal: 'Thu thập, làm sạch dữ liệu cho đề tài cá nhân và xây dựng trang Phân tích thăm dò (EDA) tương tác.',
+    topics: [
+      'Tiền xử lý & làm sạch tập dữ liệu riêng của học viên',
+      'Thực hiện EDA bằng pandas và vẽ biểu đồ tương quan/xu hướng',
+      'Tích hợp trang EDA lên Streamlit (tham khảo 1_Data_Analysis.py)'
+    ],
+    links: [
+      { label: 'Mẫu EDA: 1_Data_Analysis.py', href: 'SPCK_Sample/pages/1_Data_Analysis.py', cls: 'btn-navy', download: true },
+      { label: 'Mẫu: lettuce_dataset.csv', href: 'SPCK_Sample/data/lettuce_dataset.csv', cls: 'btn-outline', download: true },
+      { label: 'Mẫu: LettuceDataset.py', href: 'SPCK_Sample/datamodules/LettuceDataset.py', cls: 'btn-ghost', download: true }
+    ]
+  },
+  {
+    id: 12,
+    stage: 's3',
+    stageLabel: 'Chặng 3 • SPCK (GĐ 3)',
+    stageCls: 'purple',
+    title: 'Buổi 12: Dự án cuối khóa (GĐ 3) — Tích hợp Mô hình Dự đoán',
+    goal: 'Huấn luyện mô hình ML từ dữ liệu dự án và tạo giao diện cho người dùng nhập thông số dự đoán trực tiếp.',
+    topics: [
+      'Huấn luyện & đánh giá mô hình trên Notebook (LettuceGrowth.ipynb)',
+      'Xây dựng form nhập dữ liệu & trang dự đoán thời gian thực',
+      'Tham khảo 2_Input_Record.py và 3_Prediction.py'
+    ],
+    links: [
+      { label: 'Mẫu: LettuceGrowth.ipynb', href: 'SPCK_Sample/LettuceGrowth.ipynb', cls: 'btn-navy', download: true },
+      { label: 'Mẫu: 2_Input_Record.py', href: 'SPCK_Sample/pages/2_Input_Record.py', cls: 'btn-outline', download: true },
+      { label: 'Mẫu: 3_Prediction.py', href: 'SPCK_Sample/pages/3_Prediction.py', cls: 'btn-outline', download: true }
+    ]
+  },
+  {
+    id: 13,
+    stage: 's3',
+    stageLabel: 'Chặng 3 • SPCK (GĐ 4)',
+    stageCls: 'purple',
+    title: 'Buổi 13: Dự án cuối khóa (GĐ 4) — Đóng gói Data Story & Tổng duyệt',
+    goal: 'Hoàn thiện câu chuyện dữ liệu, kiểm tra checklist theo Barem SPCK và tổng duyệt thuyết trình.',
+    topics: [
+      'Đóng gói Data Story gắn liền với kết quả từ Dashboard Streamlit',
+      'Thiết kế slide thuyết trình cô đọng, dẫn chứng số liệu rõ ràng',
+      'Rà soát toàn bộ sản phẩm theo Barem tiêu chí đánh giá SPCK'
+    ],
+    links: [
+      { label: 'Rà soát Barem SPCK (.xlsx)', href: 'SPCK_Sample/CSA_Barem_Danh_Gia_SPCK.xlsx', cls: 'btn-primary', download: true },
+      { label: 'Hướng dẫn mẫu: README.md', href: 'SPCK_Sample/README.md', cls: 'btn-outline', download: true }
+    ]
+  },
+  {
+    id: 14,
+    stage: 's3',
+    stageLabel: 'Chặng 3 • Tốt nghiệp',
+    stageCls: 'green',
+    title: 'Buổi 14: Lễ Tốt Nghiệp & Bảo Vệ Dự Án Cuối Khóa (SPCK)',
+    goal: 'Thuyết trình báo cáo, demo trực tiếp Web Dashboard & trả lời phản biện trước Hội đồng Giám khảo.',
+    topics: [
+      'Trình bày câu chuyện dữ liệu & demo tính năng dự đoán trực tiếp',
+      'Trả lời câu hỏi phản biện về dữ liệu, biểu đồ và mô hình',
+      'Tổng kết khóa học CSA & định hướng lộ trình chuyên sâu tiếp theo'
+    ],
+    links: [
+      { label: 'Dự án mẫu: LettuceGrowth.ipynb', href: 'SPCK_Sample/LettuceGrowth.ipynb', cls: 'btn-navy', download: true },
+      { label: 'unseen_data.csv (Kiểm thử)', href: 'SPCK_Sample/data/unseen_data.csv', cls: 'btn-outline', download: true },
+      { label: 'Barem chấm điểm SPCK', href: 'SPCK_Sample/CSA_Barem_Danh_Gia_SPCK.xlsx', cls: 'btn-ghost', download: true }
+    ]
+  }
+];
+
+const DATASETS = [
+  { name: 'Billionaires.csv', desc: '2.640 tỷ phú thế giới — dùng xuyên suốt Buổi 2, 3, 4 và Mini Project 1 (Buổi 6).', href: 'data/Billionaires.csv' },
+  { name: 'spotify.csv', desc: 'Lượt nghe 5 bản hit Spotify năm 2017 (366 ngày) — dữ liệu chính Buổi 6.', href: 'data/spotify.csv' },
+  { name: 'canteen.csv', desc: 'Dữ liệu bán hàng căn-tin trường học — dùng trong Web Mind CSA (Buổi 1–4).', href: 'data/canteen.csv' },
+  { name: 'zoo.csv', desc: 'Bảng dữ liệu các loài thú trong sở thú — thực hành lọc dữ liệu Buổi 3–4.', href: 'data/zoo.csv' },
+  { name: 'zoo_new.csv', desc: 'Dữ liệu bổ sung cho bài tập nối/xử lý bảng Buổi 3–4.', href: 'data/zoo_new.csv' },
+  { name: 'ads_data.csv', desc: 'Chi phí quảng cáo & doanh số — thực hành Hồi quy đơn biến (Buổi 7).', href: 'data/ads_data.csv' },
+  { name: 'ads_data_full.csv', desc: 'Chi phí quảng cáo đa kênh (TV, Radio, Newspaper) — Hồi quy đa biến (Buổi 8).', href: 'data/ads_data_full.csv' },
+  { name: 'hockey_players_data.csv', desc: 'Chỉ số vận động viên khúc côn cầu — luyện tập trực quan hóa & phân phối.', href: 'data/hockey_players_data.csv' },
+  { name: 'car-sales-data.csv', desc: 'Dữ liệu doanh số ô tô — luyện tập tự làm sạch & thống kê (Buổi 5).', href: 'data/car-sales-data.csv' },
+  { name: 'housing_data.csv', desc: 'Dữ liệu giá nhà & diện tích — luyện tập mô hình hồi quy (Buổi 5, 7–8).', href: 'data/housing_data.csv' },
+  { name: 'hw3_data.csv', desc: 'Dữ liệu bài tập về nhà Buổi 3 (hw3.ipynb).', href: 'data/hw3_data.csv' },
+  { name: 'hw4_yob2010.txt', desc: 'Dữ liệu tên trẻ em Mỹ năm 2010 (.txt) — BTVN Buổi 4 (hw4.ipynb).', href: 'data/hw4_yob2010.txt' },
+  { name: 'hw6_tips.csv', desc: 'Dữ liệu tiền tip nhà hàng — BTVN trực quan hóa Buổi 6 (hw6.ipynb).', href: 'data/hw6_tips.csv' },
+  { name: 'hw7_cars.csv', desc: 'Thông số kỹ thuật ô tô — BTVN Hồi quy tuyến tính Buổi 7 (hw7.ipynb).', href: 'data/hw7_cars.csv' }
+];
+
+let currentStage = 'all';
+
+function renderApps() {
+  document.getElementById('apps-grid').innerHTML = APPS.map(a => `
+    <div class="app-card ${a.highlight ? 'highlight' : ''}">
+      <div>
+        <span class="tag-pill ${a.tagCls}">${a.tag}</span>
+        <h3>${a.title}</h3>
+        <p>${a.desc}</p>
+      </div>
+      <div>
+        <a class="btn ${a.highlight ? 'btn-primary' : 'btn-navy'}" href="${a.href}">${a.btnText}</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterSessions(stage, btn) {
+  currentStage = stage;
+  document.querySelectorAll('.filter-pills .pill-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderSessions();
+}
+
+function toggleSessionDetails(id, btn) {
+  const box = document.getElementById('det-' + id);
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? 'Thu gọn nội dung' : 'Xem nội dung chính';
+}
+
+function renderSessions() {
+  const q = (document.getElementById('session-search').value || '').trim().toLowerCase();
+  const list = SESSIONS.filter(s => {
+    const okStage = currentStage === 'all' || s.stage === currentStage;
+    if (!okStage) return false;
+    if (!q) return true;
+    const hay = [s.title, s.goal, s.stageLabel, ...s.topics, ...s.links.map(l => l.label)].join(' ').toLowerCase();
+    return hay.includes(q);
+  });
+
+  const grid = document.getElementById('sessions-grid');
+  if (list.length === 0) {
+    grid.innerHTML = `<div class="session-card" style="grid-column:1/-1;text-align:center;color:var(--muted);">Không tìm thấy buổi học phù hợp với từ khóa "<strong>${q.replace(/</g,'&lt;')}</strong>".</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(s => `
+    <article class="session-card">
+      <div class="session-top">
+        <span class="session-num">Buổi ${s.id}</span>
+        <span class="tag-pill ${s.stageCls}">${s.stageLabel}</span>
+      </div>
+      <h3>${s.title}</h3>
+      <p class="session-goal">${s.goal}</p>
+      <div class="btn-row">
+        ${s.links.map(l => `<a class="btn ${l.cls}" href="${l.href}" ${l.download ? 'download' : ''}>${l.label}</a>`).join('')}
+        <button type="button" class="btn btn-ghost" onclick="toggleSessionDetails(${s.id}, this)">Xem nội dung chính</button>
+      </div>
+      <div class="session-details" id="det-${s.id}">
+        <strong>Nội dung trọng tâm:</strong>
+        <ul>${s.topics.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderDatasets() {
+  document.getElementById('data-grid').innerHTML = DATASETS.map(d => `
+    <div class="data-card">
+      <div>
+        <div class="data-name">${d.name}</div>
+        <div class="data-desc">${d.desc}</div>
+      </div>
+      <div>
+        <a class="btn btn-outline" href="${d.href}" download>Tải ${d.name}</a>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderApps();
+  renderSessions();
+  renderDatasets();
+});
+</script>
 </body>
 </html>

@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b3c">
+  <title>Mind CSA | Khoa học dữ liệu</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #102b3c;
+  --deep: #0b2231;
+  --paper: #f1f6f7;
+  --line: #c9d9de;
+  --muted: #425c68;
+  --teal: #00675e;
+  --mint: #b8f3d6;
+  --gold: #f7d78e;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; line-height: 1.6; }
+a { color: var(--teal); text-underline-offset: .22em; }
+button, textarea, select { font: inherit; }
+button, select, summary { cursor: pointer; }
+:focus-visible { outline: 3px solid #147cba; outline-offset: 4px; }
+.site-header :focus-visible, .hero :focus-visible, .lesson-hero :focus-visible { outline-color: var(--gold); }
+.skip { position: absolute; top: .5rem; left: .5rem; z-index: 2; padding: .5rem; background: white; }
+.skip:not(:focus) { clip-path: inset(50%); }
+.shell { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.site-header { background: var(--deep); border-bottom: 1px solid #3c5967; }
+.top, .site-footer .shell { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.top { min-height: 4.4rem; }
+.top a { color: white; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: .65rem; flex: none; font-size: 1.08rem; }
+.logo { display: grid; place-content: center; grid-auto-flow: column; width: 2rem; height: 2rem; border: 1px solid #8abfac; color: var(--mint); font-weight: 750; border-radius: .35rem; }
+.logo span { color: var(--gold); }
+.top nav { display: flex; flex-wrap: wrap; gap: 1.45rem; font-size: .9rem; }
+.top nav a { border-bottom: 2px solid transparent; }
+.top nav a:hover, .top nav a[aria-current] { border-color: var(--mint); }
+.hero, .lesson-hero { background: var(--ink); color: white; }
+.hero-layout { display: grid; grid-template-columns: 1.06fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3rem, 7vw, 6rem); }
+.eyebrow { margin: 0 0 .7rem; color: var(--mint); font-size: .94rem; font-weight: 650; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { line-height: 1.13; }
+h1 { font-size: clamp(3.1rem, 7.3vw, 6.45rem); margin: 0 0 1.25rem; letter-spacing: -.045em; }
+h2 { font-size: clamp(1.65rem, 3.2vw, 2.55rem); margin-bottom: .75rem; letter-spacing: -.025em; }
+h3 { font-size: 1.22rem; }
+.intro { color: #d6e7ed; max-width: 44ch; font-size: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.button { display: inline-block; border: 1px solid transparent; padding: .55rem .9rem; border-radius: .45rem; text-decoration: none; font-weight: 700; }
+.accent { background: var(--mint); color: var(--deep); }
+.outline { border-color: #7491a0; color: white; }
+.primary { background: var(--teal); color: white; }
+.button:hover { box-shadow: inset 0 0 0 2px currentColor; }
+.hero-lab { background: #153748; padding: clamp(1.1rem, 3vw, 2rem); border: 1px solid #496a78; border-radius: .7rem; }
+.hero-lab h2 { font-size: clamp(1.35rem, 2.8vw, 1.92rem); }
+.hero-lab p { color: #dae8ee; }
+.hero-lab a, .back { color: var(--mint); }
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-block: .8rem 1.25rem; }
+.metric { display: flex; flex-wrap: wrap; gap: .3rem; }
+.metric button { padding: .37rem .63rem; border: 1px solid var(--line); background: white; color: var(--ink); border-radius: .3rem; }
+.metric button[aria-pressed=true] { background: var(--ink); color: white; border-color: var(--ink); }
+.hero .metric button { background: transparent; color: white; border-color: #7598a5; }
+.hero .metric button[aria-pressed=true] { background: var(--mint); color: var(--deep); border-color: var(--mint); }
+.bar-item { margin-bottom: .85rem; }
+.bar-label { display: flex; justify-content: space-between; gap: .75rem; }
+.bar-track { height: .75rem; margin-top: .2rem; border-radius: .15rem; background: #dce8eb; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--teal); }
+.bar-item:nth-child(2) .bar-fill { background: #a26018; }
+.hero .bar-track { background: #0b2534; }
+.hero .bar-fill { background: var(--mint); }
+.hero .bar-item:nth-child(2) .bar-fill { background: var(--gold); }
+.result { margin: .9rem 0; font-size: .93rem; }
+.overview { background: #e1eef0; border-block: 1px solid var(--line); }
+.overview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding-block: 1.25rem; }
+.overview-grid strong, .overview-grid span { display: block; }
+.overview-grid strong { font-size: 1.15rem; }
+.overview-grid span, .muted { color: var(--muted); }
+.roadmap { padding-block: 3.2rem 4rem; }
+.phase { margin-top: 2rem; }
+.phase h3 { margin-bottom: .6rem; }
+.lesson-row { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: .85rem; align-items: start; border-top: 1px solid var(--line); padding: .75rem 0; }
+.lesson-row .number { color: var(--teal); font-weight: 700; font-variant-numeric: tabular-nums; }
+.lesson-row summary { font-weight: 650; }
+.lesson-row .state { color: var(--muted); font-size: .88rem; }
+.lesson-row ul { margin-block: .45rem 0; }
+.lesson-hero .shell { padding-block: 2.6rem 2rem; }
+.lesson-hero .eyebrow { margin-top: 1rem; }
+.lesson-hero h1 { font-size: clamp(2.45rem, 5.5vw, 4.5rem); }
+.lesson-layout { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; padding-block: 2rem 3.5rem; }
+.lesson-nav { display: grid; gap: .35rem; position: sticky; top: 1rem; }
+.lesson-nav a { color: var(--ink); text-decoration: none; border-left: 3px solid var(--line); padding: .45rem .65rem; font-weight: 650; }
+.lesson-nav a:hover, .lesson-nav a[aria-current] { border-color: var(--teal); background: #e1eef0; }
+.lesson-body { max-width: 52rem; }
+.lesson-body section + section { margin-top: 2.5rem; }
+.lesson-body h2 { scroll-margin-top: 1rem; }
+.lesson-body li + li { margin-top: .18rem; }
+.lesson-body details { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.lesson-body details p { margin-block: .55rem 0; }
+summary { color: var(--teal); }
+.lab, fieldset, #project { background: white; border: 1px solid var(--line); padding: clamp(.8rem, 3vw, 1.35rem); border-radius: .55rem; }
+.lab select { display: block; border: 1px solid #7598a5; padding: .35rem; border-radius: .3rem; background: white; color: var(--ink); }
+.table-wrap { overflow: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 650; }
+th, td { text-align: left; padding: .45rem .55rem; border-bottom: 1px solid var(--line); }
+th { background: #e5f0f1; }
+.quiz-item { margin-block: 1.1rem; min-width: 0; }
+.quiz-item legend { font-weight: 700; max-width: 100%; }
+.quiz-options { display: grid; gap: .4rem; }
+.quiz-options label { display: flex; gap: .45rem; align-items: baseline; cursor: pointer; }
+.quiz-item .actions { margin-top: .85rem; }
+.status { margin: 0; color: var(--teal); font-weight: 650; }
+.quiz-feedback:not(:empty) { margin: .8rem 0 0; }
+#project { margin-top: 1.25rem; }
+#project label { display: block; margin-bottom: .85rem; font-weight: 650; }
+textarea { display: block; margin-top: .3rem; width: 100%; padding: .4rem; border: 1px solid #7598a5; border-radius: .3rem; resize: vertical; color: var(--ink); }
+.completion { margin-top: 1.4rem; }
+.completion input, .quiz-item input { accent-color: var(--teal); }
+.site-footer { background: var(--deep); color: #e0ebf0; padding: 1.2rem 0; font-size: .9rem; }
+@media (max-width: 760px) {
+  .hero-layout, .lesson-layout { grid-template-columns: 1fr; }
+  .lesson-layout { gap: 1.2rem; }
+  .lesson-nav { display: flex; flex-wrap: wrap; }
+}
+@media (max-width: 470px) {
+  .shell { width: calc(100% - 1.9rem); }
+  .top nav { gap: .55rem; }
+  .top { gap: .5rem; }
+  .overview-grid { grid-template-columns: 1fr; gap: .65rem; }
+  .lesson-row { grid-template-columns: 2.15rem minmax(0, 1fr); column-gap: .6rem; }
+  .lesson-row .state, .lesson-row > a { grid-column: 2; }
+  .site-footer .shell { align-items: flex-start; flex-direction: column; gap: .25rem; }
+}
+
+.pandas-sessions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.pandas-sessions a { color: white; border: 1px solid #7491a0; padding: .35rem .7rem; border-radius: .35rem; }
+.pandas-sessions a[aria-current] { background: var(--mint); color: var(--ink); font-weight: 750; }
+.concept-card { padding: 1rem 0; border-top: 1px solid var(--line); }
+.concept-card h3, .concept-card p { margin-bottom: .55rem; }
+.trace-controls { margin-top: 0; align-items: start; }
+.trace-controls label { font-weight: 650; max-width: 100%; }
+.trace-controls select { max-width: 100%; }
+.trace-steps { display: flex; flex-wrap: wrap; gap: .45rem 1.65rem; padding-left: 1.5rem; font-size: .9rem; }
+.trace-steps li { padding: .15rem .23rem; }
+.trace-steps li[aria-current] { background: #d6f4e5; color: #063f37; font-weight: 750; }
+.trace-panels { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: .85rem; }
+.trace-code { overflow: auto; margin: 0; background: var(--deep); color: #cde5ed; padding: .5rem 0; border-radius: .35rem; font-size: .87rem; }
+.trace-code span { display: block; padding: .18rem .55rem; white-space: pre-wrap; overflow-wrap: anywhere; border-left: 3px solid transparent; }
+.trace-code .active-line { color: white; background: #284d58; border-color: var(--mint); }
+.trace-caption { margin: 0 0 .55rem; font-weight: 650; }
+.trace-actions, .download-notebook { margin-top: .85rem; }
+.secondary { border-color: #73939c; background: white; color: var(--ink); }
+.button:disabled { cursor: default; opacity: .55; box-shadow: none; }
+.empty-table, .notebook-note { padding: .65rem .8rem; background: #e5f0f1; }
+.notebook-frame { margin-top: .85rem; }
+.notebook-frame iframe { width: 100%; height: 74vh; min-height: 32rem; border: 1px solid #73939c; border-radius: .35rem; }
+.practice-timing { color: var(--teal); font-weight: 750; }
+@media (max-width: 900px) {
+  .trace-panels { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="shell top">
+      <a class="brand" href="#trang-chu"><span class="logo" aria-hidden="true">C<span>·</span></span><span>Mind <strong>CSA</strong></span></a>
+      <nav aria-label="Điều hướng chính">
+        <a href="#trang-chu" data-nav="home">Trang chủ</a>
+        <a href="#lo-trinh" data-nav="roadmap">Lộ trình</a>
+        <a href="#buoi-1" data-nav="lesson">Buổi 1</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="home">
+      <section class="hero">
+        <div class="shell hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">MindX · Computer Scientist Advanced</p>
+            <h1 tabindex="-1" id="home-title">Khoa học<br>dữ liệu</h1>
+            <p class="intro">Từ câu hỏi đời thường đến bảng dữ liệu, biểu đồ và mô hình dự đoán. Học qua tình huống, thử nghiệm và dự án.</p>
+            <div class="actions">
+              <a class="button accent" id="start" href="#buoi-1">Bắt đầu Buổi 1</a>
+              <a class="button outline" href="#lo-trinh">Xem lộ trình</a>
+            </div>
+          </div>
+          <div class="hero-lab">
+            <h2>Cùng một bảng, hai kết quả?</h2>
+            <p>So sánh hai món bán ở canteen trong một ngày.</p>
+            <div id="preview"></div>
+            <a href="#buoi-1-mo-phong">Mở bảng dữ liệu và giải thích</a>
+          </div>
+        </div>
+      </section>
+      <section class="overview" aria-label="Thông tin khóa học">
+        <div class="shell overview-grid">
+          <div><strong>14 buổi</strong><span>Từ nhập môn đến bảo vệ dự án</span></div>
+          <div><strong>120 phút / buổi</strong><span>Lý thuyết, mô phỏng và thực hành</span></div>
+          <div><strong id="overview-progress">0/14 đã hoàn thành</strong><span>Tiến độ trên trình duyệt này</span></div>
+        </div>
+      </section>
+      <section class="shell roadmap" id="lo-trinh" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title" tabindex="-1">Lộ trình 14 buổi</h2>
+        <p class="muted">Buổi 1–4 đã có thể học. Các buổi tiếp theo có nội dung dự kiến.</p>
+        <div id="roadmap-list"></div>
+      </section>
+    </div>
+    <article id="lesson" hidden>
+      <header class="lesson-hero">
+        <div class="shell">
+          <a class="back" href="#lo-trinh">Về lộ trình</a>
+          <p class="eyebrow">Buổi 1 · 120 phút</p>
+          <h1 id="lesson-title" tabindex="-1">Làm quen với dữ liệu</h1>
+          <p class="intro">Đặt câu hỏi có thể khảo sát, thử phân tích bảng canteen và phác thảo Mini Project 1.</p>
+        </div>
+      </header>
+      <div class="shell lesson-layout">
+        <aside>
+          <nav class="lesson-nav" aria-label="Mục trong bài học">
+            <a href="#buoi-1-ly-thuyet">Lý thuyết</a>
+            <a href="#buoi-1-mo-phong">Mô phỏng</a>
+            <a href="#buoi-1-trac-nghiem">Trắc nghiệm</a>
+            <a href="#buoi-1-thuc-hanh">Thực hành</a>
+          </nav>
+        </aside>
+        <div class="lesson-body">
+          <section aria-labelledby="theory-title">
+            <h2 id="theory-title" tabindex="-1">Lý thuyết</h2>
+            <div id="theory"></div>
+          </section>
+          <section aria-labelledby="lab-title">
+            <h2 id="lab-title" tabindex="-1">Mô phỏng phân tích canteen</h2>
+            <p>Hãy dự đoán món nào bán được nhiều cốc hơn và món nào có doanh thu cao hơn. Sau đó chọn chỉ số và khung giờ để kiểm tra.</p>
+            <div class="lab" id="lab"></div>
+            <details><summary>Đã đủ căn cứ để quyết định giảm giá?</summary><p id="canteen-answer"></p></details>
+          </section>
+          <section aria-labelledby="quiz-title">
+            <h2 id="quiz-title" tabindex="-1">Trắc nghiệm</h2>
+            <p>Chọn đáp án để xem giải thích. Có thể thử lại từng câu.</p>
+            <div id="quiz"></div>
+          </section>
+          <section aria-labelledby="practice-title">
+            <h2 id="practice-title" tabindex="-1">Thực hành và Mini Project 1</h2>
+            <div id="practice"></div>
+            <form id="project">
+              <h3>Phiếu Mini Project 1</h3>
+              <p class="muted">Có thể lưu bản nháp trên trình duyệt này.</p>
+              <label>Phát biểu vấn đề<textarea name="problem" rows="2"></textarea></label>
+              <label>Câu hỏi thống kê 1<textarea name="questionOne" rows="2"></textarea></label>
+              <label>Câu hỏi thống kê 2<textarea name="questionTwo" rows="2"></textarea></label>
+              <label>Nguồn dự kiến, cột và đơn vị cần thu thập<textarea name="data" rows="2"></textarea></label>
+              <label>Một giới hạn của dữ liệu<textarea name="limit" rows="2"></textarea></label>
+              <div class="actions"><button class="button primary" type="submit">Lưu phiếu</button><p class="status" id="project-status" role="status"></p></div>
+            </form>
+            <div class="completion">
+              <label><input id="completed" type="checkbox"> Đánh dấu đã học xong Buổi 1</label>
+              <p class="status" id="progress-status" role="status"></p>
+              <p><a href="#buoi-2">Học tiếp Buổi 2</a></p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </article>
+    <article id="pandas-lesson" hidden></article>
+  </main>
+  <footer class="site-footer"><div class="shell"><strong>Mind CSA</strong><span>Học liệu bổ sung · Computer Scientist Advanced</span></div></footer>
+  <script id="course-data" type="application/json">{"pandasLessons":{"2":{"intro":"Thu thập, nhận diện và đọc bộ dữ liệu canteen dùng xuyên suốt ba buổi.","goals":["Chọn nguồn phù hợp với câu hỏi thống kê.","Phân biệt định tính, định lượng và mã định danh.","Đọc, kiểm tra và ghi CSV trong Jupyter."],"practice":{"timing":"25 phút · Làm theo cặp","task":"Dùng canteen.csv để khảo sát lượng bán theo ca. Đọc CSV, in shape và dtype, phân loại từng cột. Xuất một bản CSV để gửi cho bạn đối chiếu.","output":"Một notebook đã chạy, bảng phân loại 5 cột và tệp canteen_ban_sao.csv.","check":"Bảng có 7 dòng và 5 cột. ma là mã định danh. so_coc là đại lượng nhưng pandas đọc thành chuỗi vì có “chua ro”. CSV xuất ra có đúng 5 cột khi dùng index=False."},"topics":[["types","Kiểu dữ liệu và nguồn thu thập","Biến định tính biểu thị nhóm hoặc nhãn. Biến định lượng biểu thị đại lượng có thể tính toán. Kiểu pandas phản ánh cách đọc cột, có thể khác ý nghĩa của biến.","ma dùng để nhận diện bản ghi. so_coc là số đếm dù có giá trị chữ trong tệp.","Biên lai phù hợp để đo lượng bán, nhưng không cho biết vì sao khách chọn món."],["read","Đọc và ghi tệp CSV","CSV biểu diễn bảng bằng văn bản. pandas đọc hàng đầu làm tiêu đề theo mặc định, nhận diện kiểu cột và đánh dấu ô thiếu.","Dùng read_csv để đọc canteen.csv, kiểm tra shape và head rồi xuất bản sao bằng to_csv.","Nếu bỏ index=False, pandas sẽ ghi thêm cột chỉ số vào bản sao."],["numpy","NumPy và phép tính theo phần tử","Mảng NumPy hỗ trợ tính toán theo từng vị trí. Hai mảng ở ví dụ này có cùng số phần tử.","Nhân số cốc với đơn giá của hai đơn hợp lệ đầu tiên để ra doanh thu từng đơn.","Hãy dự đoán doanh thu của đơn thứ hai trước khi chuyển bước."]]},"3":{"intro":"Theo dõi pandas chọn cột, lọc dòng và tính thống kê trên các đơn đã xác minh.","goals":["Đọc nhãn của Series và hai trục của DataFrame.","So sánh mean, median và mode.","Phân biệt mặt nạ Boolean, loc và iloc."],"practice":{"timing":"30 phút · Cá nhân rồi đối chiếu theo cặp","task":"Từ 4 đơn đã xác minh, lọc các đơn từ 9 cốc trở lên. Lấy hai đơn đầu bằng iloc, rồi viết một lệnh loc cho cùng tập dòng. Tính mean, median, mode của số cốc.","output":"Một bảng đã lọc, hai lệnh chọn ra cùng hai dòng và ba kết quả thống kê trong notebook.","check":"Lọc theo ngưỡng 9 giữ A01 và A04. loc[101:103] và iloc[:2] cùng trả về A01, A02. Mean và median đều bằng 9. Tất cả bốn giá trị cùng tần suất 1, nên không có mode nổi trội."},"topics":[["series","Series và DataFrame","Series là một dãy giá trị có nhãn. DataFrame là bảng có nhãn dòng và cột. Một cặp ngoặc vuông chọn Series, hai cặp giữ kết quả ở dạng DataFrame.","So sánh df[\"so_coc\"] với df[[\"so_coc\"]]. Cả hai giữ nhãn dòng 101, 103, 107, 109.","Đổi lựa chọn để xem số chiều thay đổi dù dữ liệu vẫn là cùng một cột."],["stats","Mean, median và mode","Mean là tổng chia số lượng. Median là giá trị giữa sau khi sắp xếp, hoặc trung bình của hai giá trị giữa. Mode là các giá trị đạt tần suất cao nhất.","So sánh mẫu 12, 8, 6, 10 với mẫu thay đổi 6 thành 10 để thấy một mode nổi trội.","Khi mọi giá trị xuất hiện đúng một lần, pandas trả cả bốn giá trị qua mode()."],["mask","Lọc bằng mặt nạ Boolean","Điều kiện trên một cột tạo ra mỗi dòng một giá trị True hoặc False. pandas giữ các dòng True khi dùng mặt nạ làm bộ lọc.","Dùng ngưỡng số cốc để chọn các đơn đáng xem thêm.","Tăng ngưỡng lên 13 để quan sát bảng rỗng."],["index","Slicing, loc và iloc","loc chọn theo nhãn và lát cắt gồm nhãn cuối. iloc chọn theo vị trí bắt đầu từ 0 và dừng trước mốc cuối.","Với chỉ số 101, 103, 107, 109, so sánh loc[101:107] với iloc[0:2].","Dùng iloc[0:3] để lấy cùng các dòng như loc[101:107]."]]},"4":{"intro":"Từ bảng thô có lỗi đến bảng doanh thu theo món và kết luận có căn cứ.","goals":["Nhận diện dòng trùng, ô thiếu và giá trị sai kiểu.","Biến đổi và ghi rõ chính sách làm sạch.","Nhóm và sắp xếp bảng kết quả theo câu hỏi."],"practice":{"timing":"35 phút · Nhóm 2–3 học viên","task":"Lập nhật ký làm sạch canteen.csv. Tính doanh thu mỗi đơn, nhóm theo món và xếp hạng theo doanh thu. Lặp lại với số cốc và so sánh hai kết luận.","output":"Notebook gồm bảng trước–sau, lý do loại từng dòng, hai bảng xếp hạng và một giới hạn.","check":"4 dòng hợp lệ. Cả hai món bán 18 cốc. Cacao thu 360.000đ, trà chanh 270.000đ. Dữ liệu mẫu chưa đủ để suy rộng cho cả tháng."},"topics":[["clean","Làm sạch trùng lặp, ô thiếu và sai kiểu","Chọn quy tắc theo ngữ cảnh. Bản ghi lặp giống hệt có thể bỏ một bản. Giá trị thiếu hoặc sai chưa xác minh được cần ghi vào nhật ký trước khi loại.","Bản A04 lặp nguyên hàng. A05 thiếu số cốc và A06 mang giá trị “chua ro”.","Bản mẫu loại A05/A06 khỏi phép tính doanh thu vì không thể xác nhận số cốc."],["transform","Biến đổi bằng cột doanh thu","Cột dẫn xuất được tính từ các cột sẵn có theo một công thức áp dụng nhất quán cho từng dòng.","Tạo doanh_thu = so_coc × don_gia sau khi đã kiểm tra số cốc và đơn giá.","Kiểm tra công thức với A01 trước khi áp dụng cho toàn bảng."],["group","Tách nhóm, tính tổng, ghép kết quả","groupby chia dòng theo khóa, thực hiện phép tổng hợp trên từng nhóm rồi tạo bảng kết quả.","Tách các đơn theo món và tính tổng số cốc hoặc tổng doanh thu.","Đổi chỉ số để xem vì sao hai món có thể bằng nhau về lượng bán nhưng khác doanh thu."],["sort","Sắp xếp và xử lý đồng hạng","sort_values sắp theo một hoặc nhiều khóa. Khóa phụ tạo thứ tự xác định khi hai dòng bằng nhau ở khóa chính.","Sắp món theo doanh thu giảm dần. Nếu bằng nhau về số cốc, dùng tên món tăng dần để trình bày.","Tên món chỉ quyết định thứ tự hiển thị, hai món vẫn đồng hạng về số cốc."]]}},"notebooks":{"2":{"cells":[{"cell_type":"markdown","metadata":{},"source":"# Buổi 2 · Thu thập dữ liệu\nDùng bộ dữ liệu giả định canteen.csv. Dự đoán kiểu của so_coc trước khi xem dtype.","id":"csa-2-1"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"import pandas as pd\nraw = pd.read_csv(\"canteen.csv\")\nraw","id":"csa-2-2"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"print(\"shape:\", raw.shape)\nprint(raw.dtypes)\nprint(raw[\"so_coc\"].unique())","id":"csa-2-3"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"raw.head(3)","id":"csa-2-4"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"raw.to_csv(\"canteen_ban_sao.csv\", index=False)\npd.read_csv(\"canteen_ban_sao.csv\").shape","id":"csa-2-5"},{"cell_type":"markdown","metadata":{},"source":"## Phép tính NumPy\nKiểm tra thứ tự hai mảng trước khi nhân.","id":"csa-2-6"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"import numpy as np\ncups = np.array([12, 8])\nprices = np.array([15000, 20000])\ncups * prices","id":"csa-2-7"},{"cell_type":"markdown","metadata":{},"source":"## Thực hành tại lớp\nPhân loại năm cột theo ý nghĩa. Giải thích một giới hạn của nguồn. Xuất bản sao CSV.","id":"csa-2-8"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"# Viết lời giải ở đây","id":"csa-2-9"}],"metadata":{"kernelspec":{"display_name":"Python · Mind CSA","language":"python","name":"mind-csa"},"language_info":{"name":"python"}},"nbformat":4,"nbformat_minor":5},"3":{"cells":[{"cell_type":"markdown","metadata":{},"source":"# Buổi 3 · Đọc và lọc dữ liệu\nBốn đơn đầu đã được xác minh cho tình huống lớp. Buổi 4 sẽ xử lý đầy đủ tệp thô.","id":"csa-3-1"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"import pandas as pd\nraw = pd.read_csv(\"canteen.csv\")\ndf = raw.iloc[:4].copy()  # Bốn đơn đã xác minh trong tình huống lớp\ndf[\"so_coc\"] = pd.to_numeric(df[\"so_coc\"])\ndf.index = [101, 103, 107, 109]\ndf","id":"csa-3-2"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"s = df[\"so_coc\"]\nbang = df[[\"so_coc\"]]\nprint(type(s).__name__, s.ndim, s.shape)\nprint(type(bang).__name__, bang.ndim, bang.shape)","id":"csa-3-3"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"print(\"mean:\", s.mean())\nprint(\"median:\", s.median())\nprint(\"mode:\", s.mode().tolist())\nx = s.replace(6, 10)\nprint(\"mode khi đổi 6 thành 10:\", x.mode().tolist())","id":"csa-3-4"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"nguong = 9\nmask = df[\"so_coc\"] >= nguong\nprint(mask)\ndf[mask]","id":"csa-3-5"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"display(df.loc[101:107])\ndisplay(df.iloc[0:2])\ndisplay(df.iloc[0:3])","id":"csa-3-6"},{"cell_type":"markdown","metadata":{},"source":"## Thực hành tại lớp\nLọc theo ngưỡng 9, tìm hai cách lấy cùng hai dòng đầu và tính ba chỉ số thống kê.","id":"csa-3-7"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"# Viết lời giải ở đây","id":"csa-3-8"}],"metadata":{"kernelspec":{"display_name":"Python · Mind CSA","language":"python","name":"mind-csa"},"language_info":{"name":"python"}},"nbformat":4,"nbformat_minor":5},"4":{"cells":[{"cell_type":"markdown","metadata":{},"source":"# Buổi 4 · Nhóm và sắp xếp dữ liệu\nĐọc bảng thô và giữ nhật ký các dòng chưa đủ căn cứ để tính doanh thu.","id":"csa-4-1"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"import pandas as pd\nraw = pd.read_csv(\"canteen.csv\")\nraw","id":"csa-4-2"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"df = raw.drop_duplicates().copy()\nprint(\"Dòng lặp:\", len(raw) - len(df))\ndf[\"so_coc\"] = pd.to_numeric(df[\"so_coc\"], errors=\"coerce\")\nrejected = df[df[\"so_coc\"].isna()].copy()\nrejected","id":"csa-4-3"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"df = df.dropna(subset=[\"so_coc\"]).copy()\ndf[\"so_coc\"] = df[\"so_coc\"].astype(int)\ndf[\"doanh_thu\"] = df[\"so_coc\"] * df[\"don_gia\"]\ndf","id":"csa-4-4"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"totals = df.groupby(\"mon\", as_index=False, sort=False)[[\"so_coc\", \"doanh_thu\"]].sum()\ntotals","id":"csa-4-5"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"display(totals.sort_values([\"doanh_thu\", \"mon\"], ascending=[False, True]))\ndisplay(totals.sort_values([\"so_coc\", \"mon\"], ascending=[False, True]))","id":"csa-4-6"},{"cell_type":"markdown","metadata":{},"source":"## Thực hành tại lớp\nNộp bảng trước–sau, lý do loại bản ghi, hai xếp hạng và một giới hạn khi diễn giải.","id":"csa-4-7"},{"cell_type":"code","execution_count":null,"metadata":{},"outputs":[],"source":"# Viết lời giải ở đây","id":"csa-4-8"}],"metadata":{"kernelspec":{"display_name":"Python · Mind CSA","language":"python","name":"mind-csa"},"language_info":{"name":"python"}},"nbformat":4,"nbformat_minor":5}},"csv":"ma,mon,ca,so_coc,don_gia\nA01,Tra chanh,Sang,12,15000\nA02,Cacao,Sang,8,20000\nA03,Tra chanh,Chieu,6,15000\nA04,Cacao,Chieu,10,20000\nA04,Cacao,Chieu,10,20000\nA05,Tra chanh,Chieu,,15000\nA06,Cacao,Sang,chua ro,20000\n","lessons":[{"session":1,"topic":"Làm quen với dữ liệu","contents":["Khái niệm dữ liệu và ứng dụng của dữ liệu trong xã hội hiện đại","Vòng đời Phân tích dữ liệu (Data Analysis Life Cycle)","Phát biểu vấn đề (problem statement) và Câu hỏi thống kê (statistical questions)","Thực hành Mini Project 1: Phát biểu vấn đề và Đặt câu hỏi thống kê"]},{"session":2,"topic":"Thu thập dữ liệu","contents":["Dữ liệu Định lượng và Dữ liệu Định tính","Tìm hiểu một số nguồn dữ liệu mở (Kaggle, Open Data,...)","Thư viện khoa học dữ liệu cho Python: Thư viện pandas và numpy","Giới thiệu extension Jupyter Notebook và cài đặt môi trường","Tạo và đọc file dữ liệu (.csv, .txt,...) bằng pandas","Thực hành Mini Project 1: Thu thập dữ liệu phù hợp"]},{"session":3,"topic":"Đọc và lọc dữ liệu","contents":["Cấu trúc dữ liệu Pandas Series","Tính toán thống kê: Mean, Median, Mode trong pandas","Cấu trúc dữ liệu Pandas DataFrame","Kỹ thuật lọc dữ liệu: slicing, boolean selection, loc và iloc","Thực hành Mini Project 1: Đọc và lọc dữ liệu"]},{"session":4,"topic":"Nhóm và sắp xếp dữ liệu","contents":["Xử lý các vấn đề dữ liệu chưa sạch: thiếu dữ liệu, sai kiểu, trùng lặp","Biến đổi dữ liệu (Data Transformation)","Nhóm dữ liệu (groupby) và sắp xếp dữ liệu (sort_values)","Thực hành Mini Project 1: Nhóm và sắp xếp dữ liệu"]},{"session":5,"topic":"Kiểm tra Checkpoint 1","contents":["Kiểm tra đánh giá Checkpoint 1","Thuyết trình quá trình thực hành Mini Project 1","Trình bày kết quả và rút ra insight từ dữ liệu"]},{"session":6,"topic":"Trực quan hoá - Kể câu chuyện dữ liệu","contents":["Giới thiệu thư viện trực quan hóa: matplotlib và seaborn","Các biểu đồ trực quan hóa dữ liệu: Histogram, Scatterplot, Line Chart, Bar Chart","Thực hành vẽ biểu đồ trực quan hóa dữ liệu cho Mini Project 1","Nghệ thuật kể câu chuyện dữ liệu (Data Story) và ý nghĩa","Các bước tạo Data Story và thiết kế câu chuyện dữ liệu bằng Dashboard"]},{"session":7,"topic":"Phân tích dự đoán","contents":["Khái niệm Mô hình Tuyến tính (Linear Regression)","Hiện tượng tương quan giả mạo (Spurious Correlation)","Quy trình Huấn luyện và Đánh giá Mô hình","Làm quen thư viện học máy scikit-learn (sklearn)","Thực hành lập trình và huấn luyện Mô hình Tuyến tính đơn biến"]},{"session":8,"topic":"Phân tích dự đoán đa biến","contents":["Kỹ thuật chia tập dữ liệu Huấn luyện và Đánh giá (Train/Test Split)","Mô hình Tuyến tính Đa biến (Multivariable Linear Regression)","Biểu diễn mối quan hệ của các biến độc lập bằng matplotlib","Thực hành lập trình và huấn luyện mô hình dự đoán trên tập dữ liệu Năng lực học sinh"]},{"session":9,"topic":"Kiểm tra Checkpoint 2","contents":["Kiểm tra kiến thức Mô hình dự đoán Đơn biến và Đa biến","Kiểm tra kỹ năng đọc hiểu kết quả phân tích và hiệu chỉnh mô hình","Kiểm tra kiến thức về câu chuyện dữ liệu (Data Story)"]},{"session":10,"topic":"Thực hành xây dựng dự án cuối khoá (Phần 1)","contents":["Lên ý tưởng đề tài và lập kế hoạch thực hiện dự án cuối khóa","Giới thiệu thư viện Streamlit xây dựng web dashboard tương tác","Đặt vấn đề (Problem Statement) và xác định các câu hỏi thống kê"]},{"session":11,"topic":"Thực hành xây dựng dự án cuối khoá (Phần 2)","contents":["Thu thập và tiền xử lý dữ liệu cho đề tài cuối khóa","Thực hiện phân tích thăm dò dữ liệu (EDA) với pandas","Xây dựng các biểu đồ phân tích tương quan và xu hướng"]},{"session":12,"topic":"Thực hành xây dựng dự án cuối khoá (Phần 3)","contents":["Xây dựng mô hình máy học dự đoán và tối ưu độ chính xác","Trực quan hóa dữ liệu và tích hợp biểu đồ lên Dashboard Streamlit","Hoàn thiện các tính năng tương tác người dùng trên ứng dụng"]},{"session":13,"topic":"Thực hành xây dựng dự án cuối khoá (Phần 4)","contents":["Đóng gói câu chuyện dữ liệu (Data Story) gắn liền với mục tiêu dự án","Xây dựng bài thuyết trình (Slide) theo cấu trúc chuẩn thuyết phục","Tổng duyệt sản phẩm và chuẩn bị cho buổi bảo vệ cuối khóa"]},{"session":14,"topic":"Thuyết trình dự án cuối khoá","contents":["Thuyết trình quá trình thực hiện dự án và demo Dashboard Streamlit","Trả lời câu hỏi phản biện từ ban giám khảo và phụ huynh","Sample Project Demo tham khảo: Lettuce Growth Tracker","Tổng kết khóa học và định hướng lộ trình chuyên sâu Level Intensive (AI)"]}],"lessonOne":{"concepts":[{"title":"Dữ liệu và ứng dụng","body":"Dữ liệu là ghi nhận có ngữ cảnh. Phân tích dùng dữ liệu để trả lời câu hỏi và hỗ trợ quyết định; phân biệt mô tả, dự báo và đề xuất."},{"title":"Vòng đời dữ liệu","body":"Đặt câu hỏi → Xem xét và thu thập dữ liệu → Phân tích → Diễn giải và hành động. Quay lại khi xuất hiện câu hỏi mới hoặc dữ liệu chưa phù hợp."},{"title":"Phát biểu vấn đề và câu hỏi thống kê","body":"Phát biểu vấn đề cần đối tượng, phạm vi và mục đích. Câu hỏi thống kê xét sự biến thiên qua nhiều quan sát. Phân biệt tra cứu, tính toán, liên hệ và chưa thể trả lời từ dữ liệu hiện có."}],"goals":["Giải thích dữ liệu và ứng dụng bằng một ví dụ có ngữ cảnh.","Mô tả bốn bước vòng đời và phân biệt vai trò làm việc với dữ liệu.","Viết phát biểu vấn đề và ít nhất hai câu hỏi thống kê có thể khảo sát.","Chỉ ra dữ liệu cần có, dữ liệu còn thiếu và giới hạn của một kết luận."],"quiz":[{"question":"Từ bảng canteen một ngày, kết luận nào có đủ bằng chứng?","options":["Sữa cacao có doanh thu cao hơn trà chanh trong bảng này.","Giảm giá buổi chiều chắc chắn làm tăng lợi nhuận.","Mọi ngày học sinh đều thích cacao hơn."],"answer":0,"explanation":"Hai loại đều bán 18 cốc; cacao đạt 360.000đ, trà chanh 270.000đ. Bảng một ngày chưa đủ suy ra sở thích toàn trường hoặc hiệu quả của giảm giá."},{"question":"Vì sao bảng nhật ký chưa trả lời được áp suất lốp nào cho tốc độ cao nhất?","options":["Vì chưa dùng Python.","Vì không có dữ liệu áp suất lốp và điều kiện so sánh phù hợp.","Vì cần lấy tốc độ lớn nhất là đủ."],"answer":1,"explanation":"Thiếu biến cần thiết không thể được khắc phục chỉ bằng công cụ tính toán. Cần thu thập áp suất lốp, các yếu tố liên quan và thiết kế so sánh trước khi kết luận."}],"exercises":[{"level":"Cơ bản","title":"Sửa phát biểu vấn đề","task":"Viết lại “Tôi muốn cải thiện doanh số canteen” thành phát biểu có đối tượng, phạm vi và quyết định cần hỗ trợ. Đổi bài cho bạn và chỉ ra một chỗ còn mơ hồ.","solution":"Ví dụ: Quản lý canteen trường muốn so sánh lượng bán và doanh thu từng loại đồ uống theo khung giờ trong bốn tuần để chọn thời điểm thử ưu đãi. Cần bổ sung chi phí nếu mục tiêu là lợi nhuận.","criteria":["Nêu ai cần kết quả và quyết định nào.","Có phạm vi thời gian, đối tượng và đại lượng.","Không khẳng định trước nguyên nhân hoặc giải pháp đúng."]},{"level":"Vận dụng","title":"Câu hỏi có thể trả lời","task":"Từ bảng đạp xe, tự viết một câu tra cứu, một câu tính toán, một câu liên hệ và một câu chưa thể trả lời. Với mỗi câu, ghi rõ dùng cột nào hoặc thiếu cột nào.","solution":"Ví dụ: ngày 05/10 đi bao lâu? (thời gian, 32 phút); tổng thời gian? (182 phút); quãng đường và thời gian đi cùng nhau thế nào? (hai cột để mô tả); người đạp có ngủ đủ không? (thiếu dữ liệu giấc ngủ). Câu liên hệ cần nêu giới hạn bốn quan sát.","criteria":["Phân biệt thao tác đọc, tính và liên hệ.","Chỉ ra cột hỗ trợ hoặc biến còn thiếu.","Không suy diễn quan hệ nhân quả."]},{"level":"Mini Project","title":"Từ chủ đề đến hai câu hỏi","task":"Nhóm chọn một vấn đề, viết ít nhất hai câu hỏi thống kê và nêu dữ liệu cần có. Nhóm bạn phản hồi: câu nào rõ, câu nào chưa thể trả lời, cần sửa gì?","solution":"Ví dụ vấn đề: câu lạc bộ muốn bố trí thời gian tự học phù hợp cho học sinh khối 10 trong tháng tới. Câu 1: thời lượng tự học mỗi ngày phân bố thế nào? Câu 2: thời lượng tự học khác nhau thế nào giữa ngày thường và cuối tuần? Cần nhật ký ngày, nhóm ngày và số phút từ mẫu được phép khảo sát. Không chỉ hỏi một bạn hoặc suy rộng toàn trường từ nhóm bạn thân.","criteria":["Có phát biểu vấn đề và ít nhất hai câu hỏi xét sự biến thiên.","Nêu biến, đơn vị, đối tượng và nguồn dự kiến.","Nêu một giới hạn và một chỉnh sửa sau phản hồi."]}],"homework":"Hoàn thiện phiếu Mini Project 1 sau phản hồi: một phát biểu vấn đề, ít nhất hai câu hỏi thống kê, nguồn dự kiến, các cột/đơn vị cần có và một giới hạn. Chưa cần viết Python. Mang dữ liệu mẫu được phép sử dụng hoặc mô tả nguồn tới buổi sau.","rubric":["Có phát biểu vấn đề và ít nhất hai câu hỏi xét sự biến thiên.","Nêu biến, đơn vị, đối tượng và nguồn dự kiến.","Nêu một giới hạn và một chỉnh sửa sau phản hồi."],"context":[{"title":"Dữ liệu là những ghi nhận có ngữ cảnh","lead":"Một con số đứng riêng thường chưa đủ ý nghĩa. “30” là tuổi, nhiệt độ hay số cốc bán được?","points":["Dữ liệu có thể là số, văn bản, ảnh hoặc âm thanh; khóa này tập trung vào dữ liệu bảng để phân tích.","Một hàng: một đối tượng hoặc sự kiện được ghi nhận. Một cột: một đặc điểm của hàng đó.","Phân tích dữ liệu: tổ chức, kiểm tra và tìm hiểu dữ liệu để trả lời câu hỏi, hỗ trợ quyết định."],"answer":"","prompt":"Với bảng bán hàng, một hàng nên là một giao dịch hay một khách hàng? Vì sao?","headers":[],"rows":[]},{"title":"Ba vai trò cùng giải một bài toán","lead":"Một siêu thị muốn giảm tình trạng hết hàng. Ai sẽ làm phần nào?","points":["Data Engineer: xây luồng thu thập, lưu trữ và kiểm tra dữ liệu bán hàng.","Data Analyst: phân tích doanh số, tạo báo cáo và truyền đạt phát hiện.","Data Scientist: xây, kiểm tra mô hình hoặc phương pháp để trả lời câu hỏi phức tạp."],"answer":"Vai trò có phần giao nhau và thay đổi theo tổ chức. Kỹ thuật phần mềm, toán–thống kê và giao tiếp dữ liệu đều có ích; không nên xem sơ đồ giao nhau là ranh giới nghề nghiệp cứng.","prompt":"Bạn thích phần công việc nào? Hãy giải thích bằng một việc cụ thể.","headers":[],"rows":[]},{"title":"Từ mong muốn đến phát biểu vấn đề","lead":"“Em muốn hiểu khách hàng” chưa cho biết sẽ phân tích ai, ở đâu hoặc để làm gì.","points":["Một phát biểu hữu ích: đối tượng + bối cảnh/phạm vi + vấn đề + quyết định cần hỗ trợ.","Ví dụ: Canteen trường muốn xem doanh số theo đồ uống và khung giờ trong bốn tuần, để chọn một thời điểm thử ưu đãi.","Mục tiêu cải thiện cần có chỉ số và thời hạn; chưa được hứa trước rằng dữ liệu sẽ chứng minh giải pháp."],"answer":"","prompt":"Viết lại “Làm thế nào để học tốt hơn?” thành một vấn đề có thể khảo sát với dữ liệu.","headers":[],"rows":[]},{"title":"Câu hỏi thống kê dự kiến có sự biến thiên","lead":"“Tôi bao nhiêu tuổi?” chỉ cần một thông tin. “Độ tuổi học sinh trường này phân bố ra sao?” cần nhiều quan sát khác nhau.","points":["Nêu rõ nhóm đối tượng, đại lượng/đặc điểm và phạm vi cần tìm hiểu.","Câu hỏi thống kê cần dữ liệu và xét đến sự khác nhau giữa các quan sát.","“Cần tính toán” không tự động có nghĩa là thống kê: nhân đôi giá một sản phẩm vẫn có thể chỉ dùng một giá trị."],"answer":"","prompt":"Viết hai câu hỏi về cùng chủ đề: một câu tra cứu, một câu thống kê.","headers":[],"rows":[]},{"title":"Có thể trả lời không? · Nhật ký đạp xe","lead":"Bài tập tự biên soạn theo ý tưởng “What Questions Can You Answer?” của Bootstrap. Đây là dữ liệu giả định, không chép nguyên bảng gốc.","points":[],"answer":"A: Tra cứu, 12km. B: Tính toán, 40km. C: Liên hệ, tính tốc độ từng chuyến bằng km/phút × 60; mẫu này ngày nắng đều 15km/h, ngày mưa đều 12km/h. Chỉ mô tả bốn chuyến, chưa kết luận mưa là nguyên nhân. D: Chưa trả lời được vì không có cột áp suất lốp. Cần thêm dữ liệu và thiết kế so sánh phù hợp.","prompt":"A. Ngày 03/10 đi bao nhiêu km? B. Tổng quãng đường? C. Tốc độ trung bình mỗi chuyến khác nhau thế nào giữa ngày mưa và nắng? D. Áp suất lốp nào giúp đi nhanh nhất?","headers":["Ngày","Quãng đường (km)","Thời gian (phút)","Thời tiết"],"rows":[["01/10",10,40,"Nắng"],["03/10",12,60,"Mưa"],["05/10",8,32,"Nắng"],["07/10",10,50,"Mưa"]]}],"canteen":{"title":"Canteen trường · Đọc bảng trước khi khuyến nghị","lead":"Dữ liệu giả định trong một ngày. Mỗi hàng là tổng bán của một đồ uống trong một khung giờ.","points":[],"answer":"Trà chanh: 18 cốc, 270.000đ. Sữa cacao: 18 cốc, 360.000đ. Khung 08–10: 340.000đ; 14–16: 290.000đ. Một ngày chưa đại diện cho nhiều tuần; cần thêm ngày và thông tin chi phí/lợi nhuận. Có thể đề xuất thử nghiệm nhỏ và thu thập tiếp, chưa khẳng định giảm giá sẽ làm tăng lợi nhuận.","prompt":"Đồ uống nào nhiều cốc hơn? Loại nào có doanh thu cao hơn? Đã đủ căn cứ quyết định giảm giá chưa?","headers":["Khung giờ","Đồ uống","Số cốc","Giá/cốc (đ)"],"rows":[["08–10","Trà chanh",12,15000],["08–10","Sữa cacao",8,20000],["14–16","Trà chanh",6,15000],["14–16","Sữa cacao",10,20000]]}}}</script>
+  <script>'use strict';
+
+const { lessons, lessonOne, pandasLessons, csv, notebooks } = JSON.parse(document.querySelector('#course-data').textContent);
+const $ = (selector) => document.querySelector(selector);
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[character]);
+const list = (items, tag = 'ul') =>
+  '<' + tag + '>' + items.map((item) => '<li>' + escapeHtml(item) + '</li>').join('') + '</' + tag + '>';
+const number = new Intl.NumberFormat('vi-VN');
+const storageKey = 'mind-csa-learning-v1';
+
+function readProgress() {
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey));
+    return { completed: value?.completed === true, project: value?.project ?? {}, pandasDone: value?.pandasDone ?? {} };
+  } catch {
+    return { completed: false, project: {}, pandasDone: {} };
+  }
+}
+
+let progress = readProgress();
+
+function saveProgress(changes) {
+  try {
+    const next = { ...readProgress(), ...changes };
+    localStorage.setItem(storageKey, JSON.stringify(next));
+    progress = next;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const phases = [
+  { title: 'Đặt câu hỏi và làm việc với dữ liệu', from: 1, to: 5 },
+  { title: 'Trực quan hóa và dự đoán', from: 6, to: 9 },
+  { title: 'Xây dựng và bảo vệ dự án', from: 10, to: 14 }
+];
+
+$('#roadmap-list').innerHTML = phases.map(({ title, from, to }) => `
+  <div class="phase"><h3>${escapeHtml(title)}</h3>
+  ${lessons.filter(({ session }) => session >= from && session <= to).map(({ session, topic, contents }) => `
+    <div class="lesson-row">
+      <span class="number" aria-label="Buổi ${session}">${String(session).padStart(2, '0')}</span>
+      <details><summary>${escapeHtml(topic)}</summary>${list(contents)}</details>
+      ${session === 1 ? '<a id="roadmap-start" href="#buoi-1">Vào bài</a>' : pandasLessons[session] ? `<a href="#buoi-${session}">Vào bài</a>` : '<span class="state">Trong kế hoạch</span>'}
+    </div>`).join('')}</div>`).join('');
+
+const sectionRoutes = {
+  '#buoi-1-ly-thuyet': '#theory-title',
+  '#buoi-1-mo-phong': '#lab-title',
+  '#buoi-1-trac-nghiem': '#quiz-title',
+  '#buoi-1-thuc-hanh': '#practice-title'
+};
+
+function showRoute(moveFocus) {
+  const hash = location.hash;
+  const pandasRoute = /^#buoi-([234])(?:-(khai-niem|mo-phong|notebook|thuc-hanh))?$/.exec(hash);
+  const inLesson = hash === '#buoi-1' || Object.hasOwn(sectionRoutes, hash);
+  const area = inLesson ? 'lesson' : hash === '#lo-trinh' ? 'roadmap' : 'home';
+  $('#home').hidden = inLesson || Boolean(pandasRoute);
+  $('#pandas-lesson').hidden = !pandasRoute;
+  $('#lesson').hidden = !inLesson;
+  document.title = inLesson ? 'Buổi 1 · Làm quen với dữ liệu | Mind CSA' : 'Mind CSA | Khoa học dữ liệu';
+  if (pandasRoute) {
+    showPandasLesson(Number(pandasRoute[1]), pandasRoute[2], moveFocus);
+    return;
+  }
+  document.querySelectorAll('[data-nav], .lesson-nav a').forEach((link) => {
+    if (link.dataset.nav === area || (inLesson && link.getAttribute('href') === hash)) {
+      link.setAttribute('aria-current', link.dataset.nav ? 'page' : 'location');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+  if (moveFocus || hash === '#lo-trinh' || Object.hasOwn(sectionRoutes, hash)) {
+    const target = $(sectionRoutes[hash] || '#' + area + '-title');
+    if (moveFocus) target.focus({ preventScroll: true });
+    const jumpToHeading = area === 'roadmap' || Object.hasOwn(sectionRoutes, hash);
+    if (jumpToHeading) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+}
+
+$('#theory').innerHTML = '<h3>Mục tiêu buổi học</h3>' + list(lessonOne.goals) +
+  lessonOne.concepts.map(({ title, body }) => `<h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p>`).join('') +
+  lessonOne.context.map(({ title, lead, points, headers, rows, answer }) => `
+    <details><summary>${escapeHtml(title)}</summary>
+      <p>${escapeHtml(lead)}</p>${points.length ? list(points) : ''}
+      ${headers.length ? makeTable(headers, rows, 'Nhật ký đạp xe') : ''}
+      ${answer ? '<p>' + escapeHtml(answer) + '</p>' : ''}
+    </details>`).join('');
+
+function makeTable(headers, rows, caption) {
+  return `<div class="table-wrap"><table><caption>${escapeHtml(caption)}</caption>
+    <thead><tr>${headers.map((heading) => '<th scope="col">' + escapeHtml(heading) + '</th>').join('')}</tr></thead>
+    <tbody>${rows.map((row) => '<tr>' + row.map((cell) =>
+      '<td>' + escapeHtml(typeof cell === 'number' ? number.format(cell) : cell) + '</td>'
+    ).join('') + '</tr>').join('')}</tbody></table></div>`;
+}
+
+const { headers, rows, answer } = lessonOne.canteen;
+const products = [...new Set(rows.map((row) => row[1]))];
+const timeSlots = [...new Set(rows.map((row) => row[0]))];
+$('#canteen-answer').textContent = answer;
+
+function totalsFor(source, metric) {
+  return products.map((product) => source.reduce((total, [, name, cups, price]) =>
+    name === product ? total + (metric === 'cups' ? cups : cups * price) : total, 0));
+}
+
+function mountCanteen(root, detailed) {
+  const label = detailed ? 'Chỉ số mô phỏng' : 'Chỉ số trên biểu đồ mở đầu';
+  root.innerHTML = `
+    <div class="controls">
+      <div class="metric" role="group" aria-label="${label}">
+        <button type="button" data-metric="cups" aria-pressed="true">Số cốc</button>
+        <button type="button" data-metric="revenue" aria-pressed="false">Doanh thu</button>
+      </div>
+      ${detailed ? '<label>Khung giờ<select><option value="">Cả ngày</option>' +
+        timeSlots.map((slot) => '<option value="' + escapeHtml(slot) + '">' + escapeHtml(slot) + '</option>').join('') + '</select></label>' : ''}
+    </div>
+    <div class="bars" role="group" aria-label="Biểu đồ so sánh đồ uống"></div>
+    <p class="result" role="status"></p>
+    ${detailed ? `<div class="input-table"></div>
+      <details class="canteen-walkthrough"><summary>Mô phỏng code tổng hợp</summary>
+        <p aria-live="polite" class="canteen-step"></p><pre class="trace-code"><span class="active-line"></span></pre>
+        <div class="canteen-output"></div>
+        <div class="actions trace-actions">
+          <button type="button" class="button secondary canteen-prev">Bước trước</button>
+          <button type="button" class="button primary canteen-next">Bước tiếp</button>
+        </div>
+      </details>` : ''}`;
+
+  const buttons = [...root.querySelectorAll('[data-metric]')];
+  const filter = root.querySelector('select');
+  let metric = 'cups';
+  let step = 0;
+  const previous = root.querySelector('.canteen-prev');
+  const next = root.querySelector('.canteen-next');
+
+  function renderSteps(selected, totals, slot) {
+    const column = metric === 'cups' ? 'so_coc' : 'doanh_thu';
+    const measure = metric === 'cups' ? 'so_coc' : 'so_coc * don_gia';
+    const steps = [
+      ['Lọc khung giờ', slot ? 'Chỉ giữ giao dịch thuộc khung ' + slot + '.' : 'Giữ tất cả giao dịch trong ngày.',
+        'dong_chon = [r for r in du_lieu if not khung_chon or r[0] == khung_chon]', headers, selected],
+      ['Tính giá trị từng dòng', 'Lấy số cốc hoặc nhân số cốc với đơn giá.',
+        'gia_tri = [(mon, ' + measure + ') for _, mon, so_coc, don_gia in dong_chon]',
+        ['Món', column], selected.map(([, item, cups, price]) => [item, metric === 'cups' ? cups : cups * price])],
+      ['Cộng theo món', 'Cộng các giá trị cùng món để so sánh.',
+        'tong = {mon: sum(v for m, v in gia_tri if m == mon) for mon in danh_sach_mon}',
+        ['Món', column], products.map((product, index) => [product, totals[index]])]
+    ];
+    const [title, note, code, headings, values] = steps[step];
+    root.querySelector('.canteen-step').textContent = `Bước ${step + 1}/${steps.length} · ${title}. ${note}`;
+    root.querySelector('.active-line').textContent = code;
+    root.querySelector('.canteen-output').innerHTML = makeTable(headings, values, title);
+    previous.disabled = step === 0;
+    next.disabled = step === steps.length - 1;
+  }
+
+  function render() {
+    const slot = filter?.value;
+    const selected = slot ? rows.filter((row) => row[0] === slot) : rows;
+    const totals = totalsFor(selected, metric);
+    const scale = Math.max(1, ...totalsFor(rows, metric));
+    const unit = metric === 'cups' ? ' cốc' : ' đ';
+    root.querySelector('.bars').innerHTML = products.map((product, index) => `
+      <div class="bar-item">
+        <div class="bar-label"><span>${escapeHtml(product)}</span><strong>${number.format(totals[index])}${unit}</strong></div>
+        <div class="bar-track" aria-hidden="true"><div class="bar-fill" style="width:${totals[index] / scale * 100}%"></div></div>
+      </div>`).join('');
+    const difference = totals[0] - totals[1];
+    root.querySelector('.result').textContent = difference === 0
+      ? 'Hai món bằng nhau theo chỉ số đang xem.'
+      : products[difference > 0 ? 0 : 1] + ' cao hơn ' + number.format(Math.abs(difference)) + unit + '.';
+    if (detailed) {
+      const withRevenue = selected.map((row) => [...row, row[2] * row[3]]);
+      root.querySelector('.input-table').innerHTML =
+        makeTable([...headers, 'Doanh thu (đ)'], withRevenue, 'Giao dịch tổng hợp · ' + (slot || 'Cả ngày'));
+      renderSteps(selected, totals, slot);
+    }
+  }
+
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    metric = button.dataset.metric;
+    buttons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    render();
+  }));
+  filter?.addEventListener('change', render);
+  previous?.addEventListener('click', () => { step -= 1; render(); if (previous.disabled) next.focus(); });
+  next?.addEventListener('click', () => { step += 1; render(); if (next.disabled) previous.focus(); });
+  render();
+}
+
+mountCanteen($('#preview'), false);
+mountCanteen($('#lab'), true);
+
+lessonOne.quiz.forEach(({ question, options, answer, explanation }, index) => {
+  const field = document.createElement('fieldset');
+  field.className = 'quiz-item';
+  field.innerHTML = `<legend>${index + 1}. ${escapeHtml(question)}</legend>
+    <div class="quiz-options">${options.map((option, number) =>
+      `<label><input type="radio" name="quiz-${index}" value="${number}"><span>${escapeHtml(option)}</span></label>`).join('')}</div>
+    <div class="actions"><button class="button primary" type="button">Kiểm tra câu ${index + 1}</button></div>
+    <p class="quiz-feedback" role="status"></p>`;
+
+  const feedback = field.querySelector('[role="status"]');
+  field.addEventListener('change', () => { feedback.textContent = ''; });
+  field.querySelector('button').addEventListener('click', () => {
+    const chosen = field.querySelector('input:checked');
+    feedback.textContent = chosen
+      ? (Number(chosen.value) === answer ? 'Đúng. ' : 'Chưa đúng. ') + explanation
+      : 'Hãy chọn một đáp án.';
+  });
+  $('#quiz').append(field);
+});
+
+$('#practice').innerHTML = lessonOne.exercises.map(({ level, title, task, solution, criteria }) => `
+  <details><summary>${escapeHtml(level + ' · ' + title)}</summary>
+    <p>${escapeHtml(task)}</p>${criteria.length ? list(criteria) : ''}
+    <details><summary>Xem lời giải gợi ý</summary><p>${escapeHtml(solution)}</p></details>
+  </details>`).join('') + `<details><summary>Bài về nhà và tiêu chí tự kiểm tra</summary>
+  <p>${escapeHtml(lessonOne.homework)}</p>${list(lessonOne.rubric)}</details>`;
+
+const project = $('#project');
+const projectStatus = $('#project-status');
+for (const field of project.querySelectorAll('textarea')) {
+  const value = progress.project[field.name];
+  if (typeof value === 'string') field.value = value;
+}
+project.addEventListener('input', () => { projectStatus.textContent = 'Có thay đổi chưa lưu.'; });
+project.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const values = Object.fromEntries(new FormData(project));
+  projectStatus.textContent = saveProgress({ project: values })
+    ? 'Đã lưu phiếu trên trình duyệt này.'
+    : 'Trình duyệt không lưu được phiếu. Hãy sao chép nội dung trước khi đóng trang.';
+});
+
+const completed = $('#completed');
+function showProgress() {
+  completed.checked = progress.completed;
+  $('#overview-progress').textContent = (Number(progress.completed) + [2, 3, 4].filter((session) => progress.pandasDone[session] === true).length) + '/14 đã hoàn thành';
+  $('#start').textContent = progress.completed ? 'Ôn lại Buổi 1' : 'Bắt đầu Buổi 1';
+  $('#roadmap-start').textContent = progress.completed ? 'Ôn lại' : 'Vào bài';
+}
+completed.addEventListener('change', () => {
+  const saved = saveProgress({ completed: completed.checked });
+  showProgress();
+  $('#progress-status').textContent = saved
+    ? (progress.completed ? 'Đã lưu tiến độ.' : 'Đã bỏ đánh dấu hoàn thành.')
+    : 'Trình duyệt không lưu được tiến độ.';
+});
+
+$('.skip').addEventListener('click', (event) => {
+  event.preventDefault();
+  $('#main').focus();
+});
+
+
+
+const columns = ['ma', 'mon', 'ca', 'so_coc', 'don_gia'];
+const rawRows = csv.trim().split('\n').slice(1).map((line) => line.split(','));
+const verified = rawRows.slice(0, 4).map(([id, item, shift, cups, price]) =>
+  [id, item, shift, Number(cups), Number(price)]);
+const labels = [101, 103, 107, 109];
+const indexed = verified.map((row, index) => [labels[index], ...row]);
+const indexedColumns = ['index', ...columns];
+const numericRows = [...verified, ['A05', 'Tra chanh', 'Chieu', 'NaN', 15000], ['A06', 'Cacao', 'Sang', 'NaN', 20000]];
+const withMoney = verified.map((row) => [...row, row[3] * row[4]]);
+const moneyColumns = [...columns, 'doanh_thu'];
+const frame = (code, title, note, headings, rows) => ({ code, title, note, headings, rows });
+
+const traceOptions = {
+  series: ['Series · một cặp ngoặc', 'DataFrame · hai cặp ngoặc'],
+  stats: ['Dữ liệu gốc', 'Đổi giá trị 6 thành 10'],
+  mask: ['Từ 9 cốc', 'Từ 11 cốc', 'Từ 13 cốc'],
+  index: ['loc[101:107]', 'iloc[0:2]', 'iloc[0:3]'],
+  group: ['Doanh thu', 'Số cốc'],
+  sort: ['Doanh thu', 'Số cốc']
+};
+
+const traces = {
+  types: () => [
+    frame('df = pd.read_csv("canteen.csv")', 'Quan sát một dòng', 'Mỗi hàng mô tả một lượt bán. Mã A01 dùng để tra cứu lượt bán.', columns, rawRows.slice(0, 1)),
+    frame('df.dtypes', 'Phân biệt ý nghĩa và kiểu đọc', 'Kiểm tra cột so_coc trước khi tính trung bình.', ['Cột', 'Ý nghĩa', 'Pandas 3 đọc CSV'], [
+      ['ma', 'Mã định danh', 'str'], ['mon', 'Định tính', 'str'], ['ca', 'Định tính', 'str'],
+      ['so_coc', 'Định lượng rời rạc', 'str'], ['don_gia', 'Định lượng', 'int64']
+    ]),
+    frame('df["so_coc"].unique()', 'Tìm giá trị gây lẫn kiểu', 'Ô trống được nhận là giá trị thiếu; chuỗi “chua ro” khiến cột không được đọc là số.', ['Giá trị phân biệt'], [...new Set(rawRows.map((row) => row[3] || 'NaN'))].map((value) => [value]))
+  ],
+  read: () => [
+    frame('from pathlib import Path\nPath("canteen.csv").read_text()', 'Xem dòng văn bản gốc', 'Dấu phẩy tách trường. Hàng đầu chứa tên cột.', ['Dòng CSV'], csv.trim().split('\n').slice(0, 4).map((line) => [line])),
+    frame('df = pd.read_csv("canteen.csv")', 'Tách các trường thành cột', 'Ô so_coc bỏ trống ở A05 xuất hiện dưới dạng NaN.', columns, rawRows.map((row) => row.map((v) => v || 'NaN'))),
+    frame('df.shape\ndf.head(3)', 'Kiểm tra kích thước và xem trước', 'shape là (7, 5). head(3) trả về ba dòng đầu.', columns, rawRows.slice(0, 3)),
+    frame('df.to_csv("canteen_ban_sao.csv", index=False)', 'Ghi lại bản CSV', 'index=False giữ đúng năm cột của tệp gốc.', ['Dòng CSV sau khi ghi'], csv.trim().split('\n').slice(0, 3).map((line) => [line]))
+  ],
+  numpy: () => [
+    frame('cups = np.array([12, 8])\nprice = np.array([15000, 20000])', 'Xếp hai mảng cùng vị trí', 'Vị trí 0 và 1 tương ứng với A01 và A02.', ['Vị trí', 'cups', 'price'], [[0, 12, 15000], [1, 8, 20000]]),
+    frame('revenue = cups * price', 'Nhân theo từng vị trí', 'Mỗi số cốc được nhân với đơn giá cùng vị trí.', ['Vị trí', 'Phép tính', 'Doanh thu'], [[0, '12 × 15.000', 180000], [1, '8 × 20.000', 160000]])
+  ],
+  series: (choice) => [
+    frame('df', 'Xem hai trục của bảng', 'index là nhãn dòng. so_coc là một nhãn cột.', indexedColumns, indexed),
+    frame(choice ? 'result = df[["so_coc"]]' : 'result = df["so_coc"]', 'Chọn cùng một cột', 'Các nhãn dòng được giữ nguyên.', ['index', 'so_coc'], indexed.map((row) => [row[0], row[4]])),
+    frame('type(result).__name__, result.ndim, result.shape', 'Kiểm tra cấu trúc', 'Một cặp ngoặc trả về Series. Hai cặp ngoặc giữ cấu trúc DataFrame.', ['Kiểu', 'Số chiều', 'shape'], [choice ? ['DataFrame', 2, '(4, 1)'] : ['Series', 1, '(4,)']])
+  ],
+  stats: (choice) => {
+    const values = verified.map((row, index) => choice && index === 2 ? 10 : row[3]);
+    const sorted = [...values].sort((a, b) => a - b);
+    const sum = values.reduce((a, b) => a + b, 0);
+    const frequencies = [...new Set(sorted)].map((value) => [value, values.filter((item) => item === value).length]);
+    const max = Math.max(...frequencies.map((row) => row[1]));
+    return [
+      frame(`s = pd.Series([${values.join(', ')}])`, 'Đọc dữ liệu đầu vào', 'Mỗi giá trị là số cốc của một đơn.', ['Vị trí', 'Số cốc'], values.map((value, index) => [index, value])),
+      frame('s.sum(); s.mean()', 'Tính mean', `${sum} ÷ ${values.length} = ${number.format(sum / values.length)}.`, ['Tổng', 'Số lượng', 'Mean'], [[sum, values.length, sum / values.length]]),
+      frame('s.sort_values(); s.median()', 'Tính median', `Hai giá trị giữa là ${sorted[1]} và ${sorted[2]}.`, ['Dãy đã sắp', 'Median'], [[sorted.join(', '), (sorted[1] + sorted[2]) / 2]]),
+      frame('s.value_counts(); s.mode()', 'Đếm tần suất và tìm mode', 'Mode theo pandas: ' + frequencies.filter((row) => row[1] === max).map((row) => row[0]).join(', ') + '.', ['Số cốc', 'Tần suất'], frequencies)
+    ];
+  },
+  mask: (choice) => {
+    const threshold = [9, 11, 13][choice];
+    return [
+      frame('df[["ma", "so_coc"]]', 'Chọn cột dùng trong điều kiện', 'Mỗi dòng sẽ được so với cùng một ngưỡng.', ['ma', 'so_coc'], verified.map((row) => [row[0], row[3]])),
+      frame(`mask = df["so_coc"] >= ${threshold}`, 'Tạo mặt nạ Boolean', 'True đánh dấu dòng đạt ngưỡng.', ['ma', 'so_coc', 'mask'], verified.map((row) => [row[0], row[3], row[3] >= threshold ? 'True' : 'False'])),
+      frame('df[mask]', 'Giữ dòng True', 'Nhãn dòng của bảng gốc được giữ lại.', indexedColumns, indexed.filter((row) => row[4] >= threshold))
+    ];
+  },
+  index: (choice) => {
+    const end = choice === 1 ? 2 : 3;
+    const expression = ['df.loc[101:107]', 'df.iloc[0:2]', 'df.iloc[0:3]'][choice];
+    return [
+      frame('df.index', 'Đọc nhãn và vị trí', 'Vị trí do thứ tự dòng quyết định, bắt đầu từ 0.', ['Vị trí', 'Nhãn', 'ma'], indexed.map((row, index) => [index, row[0], row[1]])),
+      frame(expression, 'Áp dụng quy tắc lát cắt', choice === 0 ? 'Giữ cả dòng nhãn 107.' : `Dừng trước vị trí ${end}.`, ['Vị trí', 'Nhãn', 'Giữ dòng'], indexed.map((row, index) => [index, row[0], index < end ? 'Có' : 'Không'])),
+      frame(expression, 'Xem bảng kết quả', 'Đối chiếu mã đơn và nhãn của dòng cuối.', indexedColumns, indexed.slice(0, end))
+    ];
+  },
+  clean: () => [
+    frame('raw = pd.read_csv("canteen.csv")', 'Xem bảng thô', 'Đếm 7 dòng trước khi xử lý.', columns, rawRows.map((row) => row.map((v) => v || 'NaN'))),
+    frame('df = raw.drop_duplicates().copy()', 'Bỏ dòng lặp giống hệt', 'Giữ bản A04 đầu tiên. Còn 6 dòng.', columns, rawRows.filter((row, index) => index !== 4).map((row) => row.map((v) => v || 'NaN'))),
+    frame('df["so_coc"] = pd.to_numeric(df["so_coc"], errors="coerce")', 'Đưa cột về dạng số', 'A05 đã thiếu số cốc. A06 chuyển thành NaN vì không đọc được thành số.', columns, numericRows),
+    frame('rejected = df[df["so_coc"].isna()]', 'Ghi lại dòng chưa xác minh', 'Có thể quay lại hỏi người cung cấp dữ liệu.', columns, numericRows.slice(-2)),
+    frame('df = df.dropna(subset=["so_coc"]).copy()', 'Giữ dữ liệu đủ điều kiện', 'Bảng dùng để tính doanh thu có 4 dòng.', columns, verified)
+  ],
+  transform: () => [
+    frame('df[["so_coc", "don_gia"]]', 'Đọc đầu vào của công thức', 'Chỉ dùng các dòng đã xác minh ở bước làm sạch.', ['ma', 'so_coc', 'don_gia'], verified.map((row) => [row[0], row[3], row[4]])),
+    frame('df["doanh_thu"] = df["so_coc"] * df["don_gia"]', 'Nhân theo từng dòng', 'A01 có 12 × 15.000 = 180.000 đồng.', moneyColumns, withMoney)
+  ],
+  group: (choice) => groupingFrames(choice, false),
+  sort: (choice) => groupingFrames(choice, true)
+};
+
+function groupingFrames(choice, sorting) {
+  const metric = choice ? 'so_coc' : 'doanh_thu';
+  const index = choice ? 3 : 5;
+  const names = [...new Set(withMoney.map((row) => row[1]))];
+  const totals = names.map((name) => [name, withMoney.filter((row) => row[1] === name).reduce((sum, row) => sum + row[index], 0)]);
+  const code = `totals = df.groupby("mon", as_index=False, sort=False)["${metric}"].sum()`;
+  if (!sorting) {
+    return [
+      frame('df', 'Đọc dữ liệu đã làm sạch', 'Chọn mon làm khóa nhóm.', ['ma', 'mon', metric], withMoney.map((row) => [row[0], row[1], row[index]])),
+      frame(`groups = df.groupby("mon", sort=False)["${metric}"]`, 'Tách các dòng thành nhóm', 'Các dòng cùng tên món được gom về chung một nhóm.', ['mon', 'Giá trị trong nhóm'], names.map((name) => [name, withMoney.filter((row) => row[1] === name).map((row) => number.format(row[index])).join(' + ')])),
+      frame(code, 'Tính tổng và ghép kết quả', 'Mỗi món còn một dòng trong bảng tổng hợp.', ['mon', metric], totals)
+    ];
+  }
+  const sorted = [...totals].sort(([a, x], [b, y]) => y - x || a.localeCompare(b, 'vi'));
+  return [
+    frame(code, 'Xem thứ tự xuất hiện ban đầu', 'sort=False giữ thứ tự nhóm xuất hiện trong bảng gốc.', ['mon', metric], totals),
+    frame(`totals.sort_values(["${metric}", "mon"], ascending=[False, True])`, 'Áp dụng khóa chính rồi khóa phụ', choice ? 'Cùng 18 cốc. Tên món tăng dần quyết định thứ tự hiển thị.' : 'Xếp từ doanh thu cao xuống thấp.', ['mon', metric], sorted)
+  ];
+}
+
+function mountTrace(root, topics) {
+  let topic = topics[0][0];
+  let choice = 0;
+  let step = 0;
+  const select = root.querySelector('[name="trace-topic"]');
+  const options = root.querySelector('[name="trace-choice"]');
+  const previous = root.querySelector('[data-step="previous"]');
+  const next = root.querySelector('[data-step="next"]');
+  function draw() {
+    const frames = traces[topic](choice);
+    const current = frames[step];
+    root.querySelector('.trace-steps').innerHTML = frames.map(({ title }, index) =>
+      `<li${index === step ? ' aria-current="step"' : ''}>${escapeHtml(title)}</li>`).join('');
+    root.querySelector('.trace-code').innerHTML = frames.map(({ code }, index) =>
+      `<span class="${step === index ? 'active-line' : ''}">${escapeHtml(code)}</span>`).join('');
+    root.querySelector('.trace-caption').textContent = `Bước ${step + 1}/${frames.length} · ${current.title}. ${current.note}`;
+    root.querySelector('.trace-output').innerHTML = current.rows.length
+      ? makeTable(current.headings, current.rows, 'Trạng thái dữ liệu')
+      : '<p class="empty-table">0 dòng phù hợp với điều kiện.</p>';
+    previous.disabled = step === 0;
+    next.disabled = step === frames.length - 1;
+  }
+  function updateOptions() {
+    options.innerHTML = (traceOptions[topic] ?? []).map((label, index) =>
+      `<option value="${index}">${escapeHtml(label)}</option>`).join('');
+    options.parentElement.hidden = !traceOptions[topic];
+  }
+  function selectTopic(value) {
+    topic = value;
+    choice = 0;
+    step = 0;
+    select.value = value;
+    updateOptions();
+    draw();
+  }
+  select.addEventListener('change', () => selectTopic(select.value));
+  options.addEventListener('change', () => { choice = Number(options.value); step = 0; draw(); });
+  previous.addEventListener('click', () => { step -= 1; draw(); if (previous.disabled) next.focus(); });
+  next.addEventListener('click', () => { step += 1; draw(); if (next.disabled) previous.focus(); });
+  updateOptions();
+  draw();
+  return selectTopic;
+}
+
+const panes = {
+  'khai-niem': 'Khái niệm và ví dụ',
+  'mo-phong': 'Mô phỏng code',
+  notebook: 'Jupyter Notebook',
+  'thuc-hanh': 'Thực hành tại lớp'
+};
+const mountedPandas = new Map();
+const embeddedJupyter = document.documentElement.dataset.runtime === 'jupyter';
+
+function downloadText(filename, content, mimeType) {
+  const url = URL.createObjectURL(new Blob([content], { type: mimeType }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function mountPandasLesson(session) {
+  const { intro, goals, practice, topics } = pandasLessons[session];
+  const { topic } = lessons.find((item) => item.session === session);
+  const view = document.createElement('div');
+  const href = '#buoi-' + session;
+  const sectionId = (part) => 'pandas-' + session + '-' + part;
+  const nav = Object.entries(panes).map(([part, title]) => `<a href="${href}-${part}">${title}</a>`).join('');
+  const concepts = topics.map(([key, title, concept, example, prompt]) => `
+    <div class="concept-card">
+      <h3>${escapeHtml(title)}</h3><p>${escapeHtml(concept)}</p>
+      <p><strong>Ví dụ.</strong> ${escapeHtml(example)}</p><p class="muted">${escapeHtml(prompt)}</p>
+      <a data-topic="${key}" href="${href}-mo-phong">Mô phỏng ví dụ này</a>
+    </div>`).join('');
+  const notebookName = `CSA_Buoi_${String(session).padStart(2, '0')}.ipynb`;
+  const notebookUrl = `../lab/workspaces/mind-csa-${session}/tree/${notebookName}`;
+
+  view.innerHTML = `
+    <header class="lesson-hero"><div class="shell">
+      <a class="back" href="#lo-trinh">Về lộ trình</a><p class="eyebrow">Buổi ${session} · 120 phút</p>
+      <h1 tabindex="-1" id="${sectionId('title')}">${escapeHtml(topic)}</h1><p class="intro">${escapeHtml(intro)}</p>
+      <nav class="pandas-sessions" aria-label="Các buổi đã mở">${[1, 2, 3, 4].map((item) =>
+        `<a href="#buoi-${item}"${item === session ? ' aria-current="page"' : ''}>Buổi ${item}</a>`).join('')}</nav>
+    </div></header>
+    <div class="shell lesson-layout"><aside><nav class="lesson-nav" aria-label="Mục trong bài học">${nav}</nav></aside>
+    <div class="lesson-body">
+      <section><h2 tabindex="-1" id="${sectionId('khai-niem')}">Khái niệm và ví dụ</h2>
+      <h3>Mục tiêu buổi học</h3>${list(goals)}${concepts}</section>
+      <section><h2 tabindex="-1" id="${sectionId('mo-phong')}">Mô phỏng code từng bước</h2>
+      <p>Chọn thao tác, dự đoán kết quả rồi xem từng bước biến đổi. Đoạn code đang xét được tô sáng bên cạnh trạng thái bảng.</p>
+      <div class="lab trace">
+        <div class="controls trace-controls">
+          <label>Thao tác<select name="trace-topic">${topics.map(([key, title]) =>
+            `<option value="${key}">${escapeHtml(title)}</option>`).join('')}</select></label>
+          <label>Lựa chọn đầu vào<select name="trace-choice"></select></label>
+        </div>
+        <ol class="trace-steps" aria-label="Các bước"></ol>
+        <div class="trace-panels"><pre class="trace-code" aria-label="Mã Python"></pre>
+        <div><p class="trace-caption" role="status"></p><div class="trace-output"></div></div></div>
+        <div class="actions trace-actions"><button class="button secondary" type="button" data-step="previous">Bước trước</button>
+        <button class="button primary" type="button" data-step="next">Bước tiếp</button></div>
+      </div></section>
+      <section><h2 tabindex="-1" id="${sectionId('notebook')}">Jupyter Notebook local</h2>
+      <p>Sửa ô code và nhấn Shift + Enter để chạy Python/pandas. Các ô dùng chung biến trong cùng kernel. Dùng nút lưu của JupyterLab để ghi vào tệp notebook.</p>
+      ${embeddedJupyter ? `<div class="actions"><button class="button primary open-notebook" type="button">Tải notebook vào trang</button>
+        <a href="${notebookUrl}" target="_blank" rel="noopener">Mở JupyterLab ở tab riêng</a></div><div class="notebook-frame"></div>` :
+        '<p class="notebook-note">Mở Mo_Mind_CSA.command trong bộ Mind CSA Local để chạy notebook ngay trên trang. Các mô phỏng vẫn dùng được trong tệp HTML này.</p>'}
+      <button class="button secondary download-notebook" type="button">Tải notebook mẫu (.ipynb)</button>
+      </section>
+      <section><h2 tabindex="-1" id="${sectionId('thuc-hanh')}">Thực hành tại lớp</h2>
+      <p class="practice-timing">${escapeHtml(practice.timing)}</p>
+      <p>${escapeHtml(practice.task)}</p><p><strong>Sản phẩm cần nộp.</strong> ${escapeHtml(practice.output)}</p>
+      <button class="button secondary download-csv" type="button">Tải canteen.csv</button>
+      <details><summary>Đối chiếu sau khi làm</summary><p>${escapeHtml(practice.check)}</p></details>
+      <div class="completion"><label><input type="checkbox" class="pandas-completed"> Đánh dấu đã học xong Buổi ${session}</label>
+      <p class="status" role="status"></p></div>
+      </section>
+    </div></div>`;
+  $('#pandas-lesson').append(view);
+  const selectTopic = mountTrace(view.querySelector('.trace'), topics);
+  view.querySelectorAll('[data-topic]').forEach((link) =>
+    link.addEventListener('click', () => selectTopic(link.dataset.topic)));
+  view.querySelector('.download-csv').addEventListener('click', () =>
+    downloadText('canteen.csv', csv, 'text/csv;charset=utf-8'));
+  view.querySelector('.download-notebook').addEventListener('click', () =>
+    downloadText(notebookName, JSON.stringify(notebooks[session], null, 2), 'application/x-ipynb+json'));
+  view.querySelector('.open-notebook')?.addEventListener('click', (event) => {
+    const iframe = document.createElement('iframe');
+    iframe.title = 'JupyterLab Buổi ' + session;
+    iframe.src = notebookUrl;
+    view.querySelector('.notebook-frame').append(iframe);
+    event.currentTarget.disabled = true;
+    event.currentTarget.textContent = 'Đã mở notebook bên dưới';
+    iframe.focus();
+  });
+  const checkbox = view.querySelector('.pandas-completed');
+  checkbox.checked = progress.pandasDone[session] === true;
+  checkbox.addEventListener('change', () => {
+    const saved = saveProgress({ pandasDone: { ...readProgress().pandasDone, [session]: checkbox.checked } });
+    checkbox.checked = progress.pandasDone[session] === true;
+    view.querySelector('.completion .status').textContent = saved ? 'Đã lưu tiến độ.' : 'Trình duyệt không lưu được tiến độ.';
+    showProgress();
+  });
+  return { view, topic };
+}
+
+function showPandasLesson(session, section, moveFocus) {
+  if (!mountedPandas.has(session)) mountedPandas.set(session, mountPandasLesson(session));
+  const { view, topic } = mountedPandas.get(session);
+  mountedPandas.forEach(({ view }, key) => { view.hidden = key !== session; });
+  document.title = `Buổi ${session} · ${topic} | Mind CSA`;
+  document.querySelectorAll('[data-nav], .lesson-nav a').forEach((link) => {
+    if (view.contains(link) && link.getAttribute('href') === location.hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  const heading = $(`#pandas-${session}-${section ?? 'title'}`);
+  if (moveFocus) heading.focus({ preventScroll: true });
+  if (section) heading.scrollIntoView();
+  else window.scrollTo(0, 0);
+}
+
+showProgress();
+showRoute(false);
+window.addEventListener('hashchange', () => showRoute(true));
+</script>
+</body>
+</html>

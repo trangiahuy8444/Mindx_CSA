@@ -1,0 +1,311 @@
+/* MindX CSA Unified Theme & Global Topbar */
+:root {
+  --csa-navy-dark: #102440;
+  --csa-navy: #1B365D;
+  --csa-navy-mid: #244C7E;
+  --csa-teal: #2E86AB;
+  --csa-teal-dark: #236B8A;
+  --csa-teal-light: #EBF5FA;
+  --csa-bg: #F1F5F9;
+  --csa-card: #FFFFFF;
+  --csa-text: #1E293B;
+  --csa-muted: #64748B;
+  --csa-border: #E2E8F0;
+  --csa-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ==================== GLOBAL TOPBAR ==================== */
+.csa-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  height: 44px;
+  background: var(--csa-navy-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--csa-font);
+  font-size: 13px;
+  color: #FFFFFF;
+}
+.csa-topbar-inner {
+  max-width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.csa-topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-weight: 800;
+  font-size: 12.5px;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.csa-topbar-badge {
+  background: rgba(46, 134, 171, 0.35);
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  color: #E0F2FE;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.csa-topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.csa-topbar-nav::-webkit-scrollbar { display: none; }
+.csa-nav-link {
+  flex: 0 0 auto;
+  color: #CBD5E1 !important;
+  text-decoration: none !important;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+.csa-nav-link:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF !important;
+}
+.csa-nav-link.active {
+  background: #FFFFFF;
+  color: var(--csa-navy) !important;
+  font-weight: 700;
+}
+
+/* ==================== 1. PORTAL (index.html) ==================== */
+body.csa-app-home {
+  font-family: var(--csa-font);
+  background: var(--csa-bg);
+  color: var(--csa-text);
+}
+
+/* ==================== 2. BAI 6 (Bai_6/bai_6_interactive.html) ==================== */
+body.csa-app-bai6 {
+  font-family: var(--csa-font);
+  background: var(--csa-bg);
+  color: var(--csa-text);
+}
+body.csa-app-bai6 header {
+  top: 44px;
+}
+@media (max-width: 640px) {
+  body.csa-app-bai6 header {
+    position: relative;
+    top: 0;
+  }
+}
+
+/* ==================== 3. MIND CSA (apps/mind-csa.html) ==================== */
+html.csa-app-mind,
+body.csa-app-mind {
+  --ink: var(--csa-navy);
+  --deep: var(--csa-navy-dark);
+  --paper: var(--csa-bg);
+  --line: var(--csa-border);
+  --muted: var(--csa-muted);
+  --teal: var(--csa-teal);
+  --mint: #BAE6FD;
+  --gold: #FDE68A;
+  font-family: var(--csa-font);
+  color: var(--csa-text);
+  background: var(--csa-bg);
+}
+body.csa-app-mind .site-header {
+  background: var(--csa-navy);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+body.csa-app-mind .hero,
+body.csa-app-mind .lesson-hero {
+  background: linear-gradient(135deg, var(--csa-navy-dark), var(--csa-navy) 60%, var(--csa-navy-mid));
+  color: #FFFFFF;
+}
+body.csa-app-mind .hero-lab {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+}
+body.csa-app-mind .button.accent {
+  background: var(--csa-teal);
+  color: #FFFFFF;
+}
+body.csa-app-mind .button.primary {
+  background: var(--csa-navy);
+  color: #FFFFFF;
+}
+body.csa-app-mind .card,
+body.csa-app-mind .panel,
+body.csa-app-mind .quiz-card,
+body.csa-app-mind .lab-box {
+  border-radius: 12px;
+  border-color: var(--csa-border);
+}
+body.csa-app-mind .site-footer {
+  background: var(--csa-navy-dark);
+  color: #CBD5E1;
+}
+
+/* ==================== 4. BILLIONAIRES (apps/billionaires-2-3-4.html) ==================== */
+html.csa-app-billionaires,
+body.csa-app-billionaires {
+  --blue: var(--csa-teal);
+  --border: var(--csa-border);
+  font-family: var(--csa-font);
+  color: var(--csa-text);
+  background: var(--csa-bg);
+}
+body.csa-app-billionaires header {
+  background: linear-gradient(135deg, var(--csa-navy-dark), var(--csa-navy) 60%, var(--csa-navy-mid));
+  border-bottom: none;
+  color: #FFFFFF;
+}
+body.csa-app-billionaires .brand {
+  color: #FFFFFF;
+}
+body.csa-app-billionaires .brand span {
+  color: #BAE6FD;
+}
+body.csa-app-billionaires .top-actions {
+  color: #E2E8F0;
+}
+body.csa-app-billionaires .top-actions button {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+body.csa-app-billionaires .top-actions button:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+body.csa-app-billionaires aside {
+  top: 44px;
+  max-height: calc(100vh - 44px);
+  border-right-color: var(--csa-border);
+}
+body.csa-app-billionaires #lessons a {
+  border-color: var(--csa-border);
+  border-radius: 9px;
+}
+body.csa-app-billionaires #lessons a.active {
+  background: var(--csa-teal-light);
+  border-color: var(--csa-teal);
+  color: var(--csa-navy);
+}
+body.csa-app-billionaires #steps a.active {
+  border-color: var(--csa-teal);
+  background: var(--csa-teal-light);
+  color: var(--csa-navy);
+}
+body.csa-app-billionaires .lesson-goal {
+  border-left-color: var(--csa-teal);
+  color: var(--csa-navy);
+}
+body.csa-app-billionaires .prediction,
+body.csa-app-billionaires .output {
+  border-radius: 12px;
+  border-color: var(--csa-border);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+body.csa-app-billionaires .feedback:not(:empty) {
+  background: var(--csa-teal-light);
+  color: var(--csa-navy);
+}
+body.csa-app-billionaires .code-box {
+  background: var(--csa-navy-dark);
+  border-radius: 10px;
+}
+body.csa-app-billionaires .primary {
+  background: var(--csa-teal);
+  border-color: var(--csa-teal);
+  color: #FFFFFF;
+}
+body.csa-app-billionaires .primary:hover {
+  background: var(--csa-teal-dark);
+}
+@media (max-width: 900px) {
+  body.csa-app-billionaires aside {
+    position: static;
+    max-height: none;
+  }
+}
+
+/* ==================== 5. FEYNMAN STUDIO (apps/feynman-studio.html) ==================== */
+html.csa-app-feynman {
+  scroll-padding-top: 134px;
+}
+html.csa-app-feynman,
+body.csa-app-feynman {
+  --ink: var(--csa-navy);
+  --muted: var(--csa-muted);
+  --blue: var(--csa-teal);
+  --line: var(--csa-border);
+  --bg: var(--csa-bg);
+  font-family: var(--csa-font);
+  color: var(--csa-text);
+  background: var(--csa-bg);
+}
+body.csa-app-feynman #sidebar {
+  top: 44px;
+  border-right-color: var(--csa-border);
+}
+body.csa-app-feynman .lesson-outline {
+  top: 132px;
+}
+body.csa-app-feynman .brand-icon {
+  background: linear-gradient(135deg, var(--csa-navy), var(--csa-teal));
+}
+body.csa-app-feynman #progress-bar {
+  background: var(--csa-teal);
+}
+body.csa-app-feynman .nav-item:hover,
+body.csa-app-feynman .nav-item.active {
+  background: var(--csa-teal-light);
+  color: var(--csa-navy);
+}
+body.csa-app-feynman .workspace > header {
+  top: 44px;
+  background: linear-gradient(135deg, var(--csa-navy-dark), var(--csa-navy) 60%, var(--csa-navy-mid));
+  color: #FFFFFF;
+  border-bottom: none;
+}
+body.csa-app-feynman .workspace > header .breadcrumb,
+body.csa-app-feynman .workspace > header .breadcrumb span {
+  color: #E2E8F0;
+}
+body.csa-app-feynman .workspace > header #menu {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+}
+body.csa-app-feynman .workspace > header .header-link {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+body.csa-app-feynman .workspace > header .header-link:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+body.csa-app-feynman .pandas-code,
+body.csa-app-feynman .feynman-step {
+  background: var(--csa-teal-light);
+  border-left-color: var(--csa-teal);
+}
+body.csa-app-feynman .pandas-stage h3,
+body.csa-app-feynman .feynman h3 {
+  color: var(--csa-navy);
+}
